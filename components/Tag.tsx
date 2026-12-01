@@ -34,6 +34,8 @@ type TagProps = {
   /** Toont een sluitkruisje i.p.v. tekst-only. In Figma alleen bevestigd voor color=neutral. */
   removable?: boolean;
   onRemove?: () => void;
+  /** Onderstreept de tekst. Niet in de Tag-component zelf, maar een instance-override in Figma (Autoverzekering, "Hulp nodig met kiezen?", node 9358:1018). */
+  underline?: boolean;
   className?: string;
 };
 
@@ -96,6 +98,7 @@ export function Tag({
   iconName,
   removable = false,
   onRemove,
+  underline = false,
   className,
 }: TagProps) {
   const status = statusIcon[color];
@@ -105,6 +108,7 @@ export function Tag({
   const textClass = [
     "whitespace-nowrap leading-[1.5] text-black",
     compact ? "text-sm" : "text-base",
+    underline ? "underline" : "",
   ].join(" ");
   const textStyle = { fontFamily: "var(--font-avenir-medium)" };
 
