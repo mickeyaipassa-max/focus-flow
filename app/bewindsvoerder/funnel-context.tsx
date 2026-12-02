@@ -58,7 +58,10 @@ export type BewindState = {
   einddatumTekst: string;
   beschikking: File[];
   identiteitsbewijs: File[];
-  betaalvoorkeur: Betaalvoorkeur;
+  /** "Wil je betalingen doen of ontvangen?" (Figma stap 2); bepaalt of Betaalvoorkeur en Rekeningnummer getoond en gevraagd worden. */
+  betalingen: JaNee;
+  /** Leeg tot er gekozen is (Figma: Betaalvoorkeur begint zonder gekozen optie). */
+  betaalvoorkeur: Betaalvoorkeur | "";
   iban: string;
   kenmerk: string;
   // Stap 3: Klant
@@ -76,7 +79,7 @@ export type BewindState = {
   klantAdresGevonden: boolean;
 };
 
-/** Particulier/Zakelijk is bij binnenkomst niet gekozen; Automatische incasso staat in Figma voorgeselecteerd. */
+/** Particulier/Zakelijk, "Betalingen doen of ontvangen" en Betaalvoorkeur zijn bij binnenkomst niet gekozen (Figma). */
 export const LEGE_STATE: BewindState = {
   viaStapkiezer: false,
   soort: "",
@@ -108,7 +111,8 @@ export const LEGE_STATE: BewindState = {
   einddatumTekst: "",
   beschikking: [],
   identiteitsbewijs: [],
-  betaalvoorkeur: "incasso",
+  betalingen: "",
+  betaalvoorkeur: "",
   iban: "",
   kenmerk: "",
   klantVoornamen: "",

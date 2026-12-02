@@ -178,8 +178,12 @@ export function valideerBewindgegevens(s: BewindState): Fouten {
   else if (s.einddatum && s.startdatum && fromIsoDatum(s.einddatum) <= fromIsoDatum(s.startdatum)) f.einddatum = FOUT.einddatumVoorStart;
   if (!s.beschikking.length) f.beschikking = FOUT.beschikkingLeeg;
   if (s.soort === "particulier" && !s.identiteitsbewijs.length) f.identiteitsbewijs = FOUT.identiteitsbewijsLeeg;
-  if (!s.iban.trim()) f.iban = FOUT.ibanLeeg;
-  else if (!isNederlandseIban(s.iban)) f.iban = FOUT.ibanOngeldig;
+  if (!s.betalingen) f.betalingen = FOUT.jaNeeLeeg;
+  else if (s.betalingen === "ja") {
+    if (!s.betaalvoorkeur) f.betaalvoorkeur = FOUT.betaalvoorkeurLeeg;
+    if (!s.iban.trim()) f.iban = FOUT.ibanLeeg;
+    else if (!isNederlandseIban(s.iban)) f.iban = FOUT.ibanOngeldig;
+  }
   return f;
 }
 

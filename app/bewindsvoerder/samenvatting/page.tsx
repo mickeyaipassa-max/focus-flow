@@ -18,6 +18,8 @@ const NIET_INGEVULD = "Nog niet ingevuld";
 const datum = (iso: string) => (iso ? formatDatum(fromIsoDatum(iso)) : NIET_INGEVULD);
 const tekst = (waarde: string) => waarde.trim() || NIET_INGEVULD;
 const naam = (...delen: string[]) => tekst(delen.map((d) => d.trim()).filter(Boolean).join(" "));
+const betaalvoorkeurTekst = (waarde: BewindState["betaalvoorkeur"]) =>
+  waarde === "email" ? "Zelf overmaken, rekening via e-mail" : waarde === "incasso" ? "Automatisch betalen" : NIET_INGEVULD;
 const bestanden = (files: File[]) => (files.length ? files.map((f) => f.name).join(", ") : NIET_INGEVULD);
 
 /** Postbus: drie losse rijen (Figma "4 Samenvatting – variant Postbusadres"); anders één rij "Postadres". */
@@ -39,7 +41,8 @@ function adres(straat: string, huisnummer: string, toevoeging: string, postcode:
 
 /**
  * Stap 4, "Controleren en verzenden" (Figma frame "4 Samenvatting" en de varianten): één "Card Details" per
- * stap, met de rijen die bij de gemaakte keuzes horen (soort bewindvoerder, e-mailadres correspondentie). "Wijzig" gaat
+ * stap, met de rijen die bij de gemaakte keuzes horen (soort bewindvoerder, e-mailadres correspondentie, betalingen doen of
+ * ontvangen: bij "Nee" vervallen Betaalvoorkeur en Rekeningnummer). "Wijzig" gaat
  * terug naar de juiste stap; alles wat is ingevuld blijft staan. Onderaan staat de verplichte bevestiging (Figma
  * "Checkbox Group" "Bevestiging"); "Indienen" werkt pas als die is aangevinkt.
  */
@@ -76,8 +79,13 @@ export default function SamenvattingPage() {
     { label: "Einddatum bewind", value: datum(s.einddatum) },
     { label: "Beschikking", value: bestanden(s.beschikking) },
     ...(particulier ? [{ label: "Identiteitsbewijs", value: bestanden(s.identiteitsbewijs) }] : []),
-    { label: "Betaalvoorkeur", value: s.betaalvoorkeur === "email" ? "Zelf overmaken, rekening via e-mail" : "Automatisch betalen" },
-    { label: "Rekeningnummer", value: tekst(s.iban) },
+    { label: "Betalingen doen of ontvangen", value: s.betalingen === "ja" ? "Ja" : s.betalingen === "nee" ? "Nee" : NIET_INGEVULD },
+    ...(s.betalingen === "ja"
+      ? [
+          { label: "Betaalvoorkeur", value: betaalvoorkeurTekst(s.betaalvoorkeur) },
+          { label: "Rekeningnummer", value: tekst(s.iban) },
+        ]
+      : []),
     { label: "Klantnaam, klantnummer of dossiernummer", value: tekst(s.kenmerk) },
   ];
 

@@ -9,7 +9,7 @@ import { InputFile } from "@/components/InputFile";
 import { RadioGroup } from "@/components/RadioGroup";
 import { fromIsoDatum, toIsoDatum } from "@/lib/datum";
 import { BewindScherm, useStap, VerplichteVelden } from "../delen";
-import { ROUTES, type Betaalvoorkeur } from "../funnel-context";
+import { ROUTES, type Betaalvoorkeur, type JaNee } from "../funnel-context";
 import { isGeldig, valideerBewindgegevens } from "../validatie";
 
 /** Helpertekst van "Input File" letterlijk uit Figma. */
@@ -18,7 +18,17 @@ const UPLOAD_TEKST = "Je documenten mogen samen niet groter dan 20MB zijn. Zorg 
 /** Knoptekst van "Input File" in Figma. */
 const UPLOAD_KNOP = "Kies documenten";
 
-/** Label van het rekeningnummer volgt de betaalvoorkeur (Figma: variant "Betaalmail" versus de andere frames). */
+/** Antwoorden op "Wil je betalingen doen of ontvangen?" (Figma: horizontale, gekaderde radio's). */
+const JA_NEE = [
+  { value: "ja", label: "Ja" },
+  { value: "nee", label: "Nee" },
+];
+
+/** Helpertekst van de vraag "Wil je betalingen doen of ontvangen?" letterlijk uit Figma. */
+const BETALINGEN_TEKST =
+  "Kies ‘Ja’ als je als bewindvoerder namens de persoon onder bewind betalingen wilt doen of ontvangen. Kies ‘Nee’ als je dat niet wilt.";
+
+/** Label van het rekeningnummer volgt de betaalvoorkeur (Figma: variant "Betaalmail" versus de andere frames). Zonder keuze het label van "Automatisch betalen". */
 const REKENINGNUMMER_LABEL: Record<Betaalvoorkeur, string> = {
   incasso: "Rekeningnummer voor betalingen en om geld op te ontvangen",
   email: "Rekeningnummer om geld op te ontvangen",
@@ -28,8 +38,10 @@ const REKENINGNUMMER_LABEL: Record<Betaalvoorkeur, string> = {
 const UPLOAD_REGELS = { multiple: true, accept: ".doc,.docx,.jpg,.pdf", maxFileSizeTotal: 20 } as const;
 
 /**
- * Stap 2, "Bewindgegevens" (Figma frames "2 Bewindgegevens" en de varianten "Betaalmail", "Zakelijk" en
- * "Zakelijk + Betaalmail"). "Upload Identiteitsbewijs" staat er alleen bij een particuliere bewindvoerder;
+ * Stap 2, "Bewindgegevens" (Figma frames "2 Bewindgegevens" en de varianten "Betaalmail", "Zakelijk", "Zakelijk + Betaalmail",
+ * "Betalingen Ja" en "Betalingen Nee"). "Upload Identiteitsbewijs" staat er alleen bij een particuliere bewindvoerder.
+ * Eerst volgt de vraag "Wil je betalingen doen of ontvangen?", zonder voorselectie. Betaalvoorkeur (ook zonder voorselectie)
+ * en Rekeningnummer staan er alleen bij "Ja"; een eerder ingevulde waarde blijft bewaard als je tussendoor "Nee" kiest.
  * Bij Betaalvoorkeur "Zelf overmaken, rekening via e-mail" wordt geen e-mailadres meer gevraagd: dat staat al in stap 1.
  */
 export default function BewindgegevensPage() {
@@ -113,26 +125,41 @@ export default function BewindgegevensPage() {
       )}
 
       <RadioGroup
-        labelText="Betaalvoorkeur"
-        options={[
-          { value: "incasso", label: "Automatisch betalen" },
-          { value: "email", label: "Zelf overmaken, rekening via e-mail" },
-        ]}
-        value={state.betaalvoorkeur}
-        onChange={(value) => wijzig({ betaalvoorkeur: value as Betaalvoorkeur })}
+        labelText="Wil je betalingen doen of ontvangen?"
+        description={BETALINGEN_TEKST}
+        horizontal
+        options={JA_NEE}
+        value={state.betalingen}
+        error={fouten.betalingen}
+        onChange={(value) => wijzig({ betalingen: value as JaNee })}
       />
 
-      <Input
-        labelText={REKENINGNUMMER_LABEL[state.betaalvoorkeur]}
-        description="Bijvoorbeeld NL12BANK0123456789"
-        className="flex w-full flex-col items-start gap-2"
-        fieldClassName="max-w-72"
-        autoComplete="off"
-        maxLength={22}
-        value={state.iban}
-        error={fouten.iban}
-        onChange={(value) => wijzig({ iban: value })}
-      />
+      {state.betalingen === "ja" && (
+        <>
+          <RadioGroup
+            labelText="Betaalvoorkeur"
+            options={[
+              { value: "incasso", label: "Automatisch betalen" },
+              { value: "email", label: "Zelf overmaken, rekening via e-mail" },
+            ]}
+            value={state.betaalvoorkeur}
+            error={fouten.betaalvoorkeur}
+            onChange={(value) => wijzig({ betaalvoorkeur: value as Betaalvoorkeur })}
+          />
+
+          <Input
+            labelText={REKENINGNUMMER_LABEL[state.betaalvoorkeur || "incasso"]}
+            description="Bijvoorbeeld NL12BANK0123456789"
+            className="flex w-full flex-col items-start gap-2"
+            fieldClassName="max-w-72"
+            autoComplete="off"
+            maxLength={22}
+            value={state.iban}
+            error={fouten.iban}
+            onChange={(value) => wijzig({ iban: value })}
+          />
+        </>
+      )}
 
       <Input
         labelText="Klantnaam, klantnummer of dossiernummer"
