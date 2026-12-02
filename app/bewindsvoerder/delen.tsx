@@ -108,6 +108,7 @@ function Feedback() {
  * Zonder `terugLabel` en `navigation` (de succespagina) heeft de kaart geen terug-link en geen navigatiebalk.
  */
 export function BewindScherm({
+  steps = BEWIND_STEPS,
   activeStep,
   terugLabel,
   onTerug,
@@ -115,6 +116,8 @@ export function BewindScherm({
   feedback = false,
   children,
 }: {
+  /** Namen van de stappen in de indicator; standaard die van het aanmeldformulier. */
+  steps?: string[];
   activeStep: number;
   terugLabel?: string;
   onTerug?: () => void;
@@ -145,14 +148,14 @@ export function BewindScherm({
         <section className="flex w-full justify-center bg-[#fff8e3] py-10">
           <div className="flex w-full max-w-[1440px] flex-col items-center gap-10 min-[600px]:px-12 min-[900px]:px-16 min-[1200px]:px-32">
             <StepIndicator
-              steps={BEWIND_STEPS}
+              steps={steps}
               activeStep={activeStep}
               animationKey="bewindsvoerder"
               mobile
               className="flex w-full items-start justify-center px-6 min-[900px]:hidden"
             />
             <StepIndicator
-              steps={BEWIND_STEPS}
+              steps={steps}
               activeStep={activeStep}
               animationKey="bewindsvoerder"
               className="hidden w-full items-start justify-center min-[900px]:flex min-[1200px]:pl-10"

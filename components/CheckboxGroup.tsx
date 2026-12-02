@@ -8,6 +8,8 @@ export type CheckboxOption = { value: string; label: string };
 
 type CheckboxGroupProps = {
   labelText: string;
+  /** Optionele toelichting onder het label, bv. "Je kunt meerdere jaren kiezen" (zelfde patroon als RadioGroup). */
+  description?: string;
   options: CheckboxOption[];
   values: string[];
   onChange?: (values: string[]) => void;
@@ -34,6 +36,7 @@ type CheckboxGroupProps = {
  */
 export function CheckboxGroup({
   labelText,
+  description,
   options,
   values,
   onChange,
@@ -62,6 +65,11 @@ export function CheckboxGroup({
           </span>
         )}
       </legend>
+      {description && (
+        <p className="mb-1 w-full text-[#2a292e] text-base leading-[1.5]" style={{ fontFamily: "var(--font-avenir-book)" }}>
+          {description}
+        </p>
+      )}
 
       <div className="flex w-full flex-col items-start gap-2">
         {options.map((option) => (
