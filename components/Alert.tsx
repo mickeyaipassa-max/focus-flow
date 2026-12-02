@@ -17,6 +17,8 @@ type AlertProps = {
    * De linktekst zelf is vaste Figma-copy — geen tekst-override-property in het component, dus geen prop hiervoor.
    */
   action?: boolean;
+  /** Tekst van de actielink; standaard Figma's "Go to this link". */
+  actionLabel?: string;
   onActionClick?: () => void;
   /**
    * Toont de sluitknop. Bevestigd via verse mcp-analyse van alle 4 varianten: de
@@ -66,6 +68,7 @@ export function Alert({
   type = "info",
   showTitle = true,
   action = false,
+  actionLabel = "Go to this link",
   onActionClick,
   closable = true,
   onClose,
@@ -108,7 +111,7 @@ export function Alert({
                 className="whitespace-nowrap font-[350] text-[#0064a8] text-base leading-[1.5]"
                 style={{ fontFamily: "var(--font-avenir-book)" }}
               >
-                Go to this link
+                {actionLabel}
               </span>
             </button>
           )}
