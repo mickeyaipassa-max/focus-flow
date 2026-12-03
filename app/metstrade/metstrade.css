@@ -1543,3 +1543,219 @@ a.yp-glass:hover {
     padding: 112px 0;
   }
 }
+
+/* ---------- Join the Club (/metstrade/join) ---------- */
+.yp-join {
+  min-height: 100vh;
+  padding: 180px 0 120px;
+  background-color: var(--abyss);
+}
+.yp-join::before {
+  background: linear-gradient(90deg, rgba(4, 20, 29, 0.9) 0%, rgba(4, 20, 29, 0.7) 50%, rgba(4, 20, 29, 0.55) 100%);
+}
+.yp-join__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 480px;
+  gap: 64px;
+  align-items: start;
+}
+.yp-join__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding-top: 24px;
+}
+.yp-join__perks {
+  margin-top: 12px;
+  font-size: 17px;
+  color: rgba(255, 255, 255, 0.92);
+}
+.yp-join-card {
+  background: var(--white);
+  color: var(--ink);
+  border-radius: var(--r-lg);
+  padding: 36px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+.yp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.yp-join-card h2 {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--deep);
+}
+.yp-form__lead {
+  margin-top: -10px;
+  color: #5b6b78;
+  font-size: 15px;
+}
+.yp-input {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.yp-input em,
+.yp-choices em {
+  font-style: normal;
+  font-weight: 500;
+  color: #5b6b78;
+}
+.yp-input input,
+.yp-input select {
+  appearance: none;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--white);
+  font: inherit;
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink);
+}
+.yp-input select {
+  padding-right: 44px;
+  cursor: pointer;
+}
+.yp-input input:focus,
+.yp-input select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(70, 86, 162, 0.18);
+}
+.yp-input [aria-invalid="true"],
+.yp-choice [aria-invalid="true"] {
+  border-color: var(--coral);
+  outline-color: var(--coral);
+}
+.yp-input .yp-select__field {
+  position: relative;
+  display: block;
+}
+.yp-input .yp-select__field svg {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.yp-choices {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.yp-choices legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.yp-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.yp-choice input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.yp-choice--consent {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+}
+.yp-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.yp-form__error {
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: #fff0ef;
+  color: #b3261e;
+  font-size: 14px;
+  font-weight: 600;
+}
+.yp-form__submit {
+  justify-content: center;
+  width: 100%;
+  height: 52px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.yp-form__submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.yp-form__privacy {
+  font-size: 12px;
+  color: #5b6b78;
+  text-align: center;
+}
+.yp-join-done {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.yp-join-done__icon .yp-check {
+  width: 48px;
+  height: 48px;
+  margin: 0 0 4px;
+}
+.yp-join-done__icon .yp-check svg {
+  width: 22px;
+  height: 22px;
+}
+.yp-join-done__sub {
+  margin-top: 8px;
+  font-weight: 700;
+  color: var(--deep);
+}
+.yp-join-done__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+@media (max-width: 1000px) {
+  .yp-join__grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .yp-join-card {
+    max-width: 560px;
+  }
+}
+@media (max-width: 680px) {
+  .yp-join {
+    padding: 150px 0 64px;
+  }
+  .yp-join-card {
+    padding: 24px 20px;
+  }
+}
+.yp-community .yp-lift-actions {
+  justify-content: center;
+}

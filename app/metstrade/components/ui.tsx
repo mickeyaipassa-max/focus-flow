@@ -101,7 +101,7 @@ export function Nav() {
           <Link href={`${BASE}/careers`}>Explore Careers</Link>
           <Link href={`${BASE}/stories`}>Career Stories</Link>
         </div>
-        <Button href={`${BASE}/community`}>Join the Community</Button>
+        <Button href={`${BASE}/join`}>Join the Club</Button>
       </nav>
     </header>
   );
@@ -127,7 +127,8 @@ export function Footer() {
           </div>
           <div className="yp-footer__col">
             <p className="yp-eyebrow">Community</p>
-            <Link href={`${BASE}/community`}>Join the Community</Link>
+            <Link href={`${BASE}/join`}>Join the Club</Link>
+            <Link href={`${BASE}/community`}>Community</Link>
             <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">
               LinkedIn group
             </a>
@@ -325,8 +326,8 @@ export function NextStepButtons() {
   return (
     <Buttons>
       <Button href={`${BASE}/careers`}>Explore Careers</Button>
-      <Button href={`${BASE}/community`} variant="secondary">
-        Join the Community
+      <Button href={`${BASE}/join`} variant="secondary">
+        Join the Club
       </Button>
     </Buttons>
   );

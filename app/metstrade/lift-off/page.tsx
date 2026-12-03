@@ -140,9 +140,9 @@ export default function LiftOff() {
           <h2>Curious where your skills could take you?</h2>
           <p>Find your place in the maritime industry.</p>
           <div className="yp-lift-actions">
-            <Button href={`${BASE}/careers`}>Explore Careers</Button>
-            <Button href={`${BASE}/community`} variant="on-dark">
-              Join the Community
+            <Button href={`${BASE}/join`}>Join the Club</Button>
+            <Button href={`${BASE}/careers`} variant="on-dark">
+              Explore Careers
             </Button>
           </div>
         </div>

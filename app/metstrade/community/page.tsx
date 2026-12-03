@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LINKEDIN, img } from "../data";
+import { BASE, LINKEDIN, img } from "../data";
 import { BackLink, Button, Nav } from "../components/ui";
 
 export const metadata: Metadata = { title: "Join the Community" };
@@ -23,7 +23,12 @@ export default function JoinCommunity() {
         <p className="yp-hero__intro">
           Meet people working in boating, ask about routes into the industry and explore your next career step with peers.
         </p>
-        <Button href={LINKEDIN}>Visit the LinkedIn group</Button>
+        <div className="yp-lift-actions">
+          <Button href={`${BASE}/join`}>Join the Club</Button>
+          <Button href={LINKEDIN} variant="on-dark">
+            Visit the LinkedIn group
+          </Button>
+        </div>
         <ul className="yp-points">
           {POINTS.map((p, i) => (
             <li key={p} className="yp-glass">
