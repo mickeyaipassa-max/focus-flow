@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { BASE, FIELDS, LINKEDIN } from "../data";
-import { Arrow, Check } from "../components/ui";
+import { Arrow } from "../components/ui";
 import { INTERESTS, STATUSES } from "./options";
 
 /** Where to send people next, per field of work (index in FIELDS). */
@@ -27,6 +27,17 @@ declare global {
   }
 }
 
+function LinkedInIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"
+      />
+    </svg>
+  );
+}
+
 function Chevron() {
   return (
     <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
@@ -45,6 +56,14 @@ export function JoinForm({ initialField = "" }: { initialField?: string }) {
   const [website, setWebsite] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
+  const doneRef = useRef<HTMLDivElement>(null);
+
+  // Na aanmelden: success-kaart in beeld (op mobiel staat hij onder de intro) en focus voor screenreaders.
+  useEffect(() => {
+    if (state !== "done" || !doneRef.current) return;
+    doneRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    doneRef.current.focus({ preventScroll: true });
+  }, [state]);
 
   const toggle = (i: string) => setInterests((cur) => (cur.includes(i) ? cur.filter((x) => x !== i) : [...cur, i]));
 
@@ -84,31 +103,68 @@ export function JoinForm({ initialField = "" }: { initialField?: string }) {
 
   if (state === "done") {
     const next = NEXT[field];
+    const trackLinkedIn = () =>
+      window.dataLayer?.push({ event: "join_linkedin_group", form: "yp_club", field: field ? FIELDS[Number(field)] : "" });
     return (
-      <div className="yp-join-card yp-join-done" role="status">
-        <span className="yp-join-done__icon">
-          <Check />
-        </span>
-        <h2>Welcome aboard, {name.trim().split(" ")[0]}!</h2>
-        <p>
-          We’ve sent a confirmation email to <strong>{email}</strong>. Click the link in it to complete your sign-up.
-        </p>
-        <p className="yp-join-done__sub">While you wait:</p>
-        <div className="yp-join-done__links">
-          {next ? (
-            <Link className="yp-link" href={next.href}>
-              <span>{next.label}</span>
-              <Arrow />
-            </Link>
-          ) : null}
-          <Link className="yp-link" href={field ? `${BASE}?field=${field}#directory` : `${BASE}/careers`}>
-            <span>{field ? `Explore ${FIELDS[Number(field)]}` : "Explore careers"}</span>
-            <Arrow />
-          </Link>
-          <a className="yp-link" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+      <div className="yp-join-card yp-join-done" role="status" ref={doneRef} tabIndex={-1}>
+        <ol className="yp-steps" aria-label="Your progress">
+          <li className="yp-steps__item is-done">
+            <span className="yp-steps__dot" aria-hidden="true">
+              <svg viewBox="0 0 22 22" width="22" height="22">
+                <path d="M6.5 11.3l3 3 6-6.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            Signed up
+          </li>
+          <li className="yp-steps__line" aria-hidden="true" />
+          <li className="yp-steps__item is-next">
+            <span className="yp-steps__dot" aria-hidden="true">2</span>
+            Join on LinkedIn
+          </li>
+        </ol>
+
+        <div className="yp-join-done__head">
+          <h2>Welcome aboard, {name.trim().split(" ")[0]}!</h2>
+          <p>
+            Check <strong>{email}</strong> and click the link to confirm your sign-up.
+          </p>
+        </div>
+
+        <div className="yp-join-li">
+          <p className="yp-join-li__eyebrow">One more step</p>
+          <h3>Meet the club on LinkedIn</h3>
+          <p>
+            This is where the club talks: ask questions, meet people working in boating and see new stories and
+            invitations first.
+          </p>
+          <a
+            className="yp-btn yp-btn--primary yp-join-li__btn"
+            href={LINKEDIN}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={trackLinkedIn}
+          >
+            <LinkedInIcon />
             <span>Join the LinkedIn group</span>
             <Arrow />
           </a>
+          <p className="yp-join-li__note">Opens LinkedIn in a new tab · free to join</p>
+        </div>
+
+        <div className="yp-join-done__more">
+          <p>Or keep exploring</p>
+          <div className="yp-join-done__links">
+            {next ? (
+              <Link className="yp-link" href={next.href}>
+                <span>{next.label}</span>
+                <Arrow />
+              </Link>
+            ) : null}
+            <Link className="yp-link" href={field ? `${BASE}?field=${field}#directory` : `${BASE}/careers`}>
+              <span>{field ? `Explore ${FIELDS[Number(field)]}` : "Explore careers"}</span>
+              <Arrow />
+            </Link>
+          </div>
         </div>
       </div>
     );
