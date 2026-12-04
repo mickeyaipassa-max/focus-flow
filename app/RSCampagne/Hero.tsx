@@ -1,0 +1,144 @@
+import Knop from "./Knop";
+import Stage from "./Stage";
+import { EYEBROW, asset } from "./stijl";
+
+/** Podium-coördinaten: y is in het ontwerp gemeten vanaf de bovenkant van de hero; het podium begint op y = 497. */
+const Y0 = 497;
+
+type Foto = {
+  naam: string;
+  alt: string;
+  x: number;
+  y: number;
+  b: number;
+  /** Uitsnede van het (vierkante) beeld binnen het kader, in procenten */
+  beeldLinks: number;
+  beeldBreedte: number;
+};
+
+const FOTOS: Record<string, Foto> = {
+  t2: { naam: "team-2.png", alt: "", x: 222, y: 509, b: 464, beeldLinks: 1.29, beeldBreedte: 107.76 },
+  t3: { naam: "team-3.png", alt: "", x: 536, y: 509, b: 432, beeldLinks: -8.33, beeldBreedte: 115.74 },
+  t4: { naam: "team-4.png", alt: "", x: 831, y: 532, b: 521, beeldLinks: -2.26, beeldBreedte: 91.65 },
+  t5: { naam: "team-5.png", alt: "", x: 1200, y: 509, b: 300, beeldLinks: -9.54, beeldBreedte: 119.08 },
+  t6: { naam: "team-6.png", alt: "", x: 1471, y: 509, b: 329, beeldLinks: -21.58, beeldBreedte: 151.98 },
+  t7: { naam: "team-7.png", alt: "", x: 1720, y: 509, b: 380, beeldLinks: 7.89, beeldBreedte: 105.26 },
+  t1: { naam: "team-1.png", alt: "", x: 0, y: 497, b: 382, beeldLinks: -26.18, beeldBreedte: 130.89 },
+};
+
+function Teamfoto({ foto }: { foto: Foto }) {
+  return (
+    <div
+      className="pointer-events-none absolute h-[500px] overflow-hidden"
+      style={{ left: foto.x, top: foto.y - Y0, width: foto.b }}
+    >
+      <img
+        src={asset(foto.naam)}
+        alt={foto.alt}
+        className="absolute top-0 h-full max-w-none"
+        style={{ left: `${foto.beeldLinks}%`, width: `${foto.beeldBreedte}%` }}
+      />
+    </div>
+  );
+}
+
+type Pijl = {
+  naam: string;
+  x: number;
+  y: number;
+  b: number;
+  h: number;
+  /** inset van de afbeelding binnen het (lijn)kader, zoals Figma 'm levert */
+  inset: string;
+};
+
+const PIJLEN: Pijl[] = [
+  { naam: "pijl-1.svg", x: 130, y: 862.5, b: 92, h: 0, inset: "-14.73px -2.17% -14.73px 0" },
+  { naam: "pijl-2.svg", x: 521, y: 862.5, b: 239, h: 48.5, inset: "-4.12% -6.16% -4.12% 0" },
+  { naam: "pijl-3.svg", x: 867, y: 894, b: 193, h: 48.5, inset: "-4.12% -7.63% -4.12% 0" },
+  { naam: "pijl-4.svg", x: 1281, y: 862.5, b: 219, h: 48.5, inset: "-4.12% -6.73% -4.12% 0" },
+  { naam: "pijl-5.svg", x: 1646, y: 824, b: 194, h: 118.5, inset: "-1.69% -7.59% -1.69% 0" },
+];
+
+const LABEL =
+  "absolute whitespace-nowrap rounded-lg px-5 py-3 text-[19px] font-bold uppercase leading-[normal] tracking-[0.02em] shadow-[0_8px_20px_rgba(0,0,0,0.14)]";
+
+export default function Hero() {
+  return (
+    <section className="relative overflow-hidden bg-[#fffaf3] pt-[clamp(56px,4.76vw,100px)]">
+      <div className="mx-auto flex w-full max-w-[1450px] flex-col items-center gap-7 px-6 text-center">
+        <p className={`${EYEBROW} text-[#fc682e]`}>
+          Voor recruitmentteams in de publieke sector
+        </p>
+        <h1 className="font-black uppercase leading-none tracking-[-0.02em] text-[clamp(36px,4.8vw,84px)]">
+          <span className="text-black">Voor welke functies zoeken jullie</span>{" "}
+          <span className="text-[#fc682e]">volgend jaar opnieuw?</span>
+        </h1>
+        <p className="max-w-[900px] text-[clamp(17px,1vw,21px)] leading-[1.55] text-[rgba(29,29,29,0.72)]">
+          Bouw vandaag aan het netwerk dat je bij de volgende vacature nodig hebt.
+          Wij brengen één functiegroep in kaart, benaderen professionals en houden
+          contact tot de timing klopt.
+        </p>
+        <div className="flex flex-wrap justify-center gap-4">
+          <Knop href="#functiegroepkaart">Ontvang de functiegroepkaart</Knop>
+          <Knop href="#sourcinggesprek" variant="outline">
+            Bespreek jullie wervingsvraag
+          </Knop>
+        </div>
+      </div>
+
+      <Stage
+        width={2100}
+        height={500}
+        className="mt-12 min-[2000px]:-mt-[13px]"
+      >
+        <div id="team" className="absolute inset-0">
+          {(["t2", "t3", "t4", "t5", "t6", "t7"] as const).map((k) => (
+            <Teamfoto key={k} foto={FOTOS[k]} />
+          ))}
+
+          <img
+            src={asset("start.svg")}
+            alt=""
+            className="absolute size-[40px]"
+            style={{ left: 90, top: 842 - Y0 }}
+          />
+          {PIJLEN.map((p) => (
+            <div
+              key={p.naam}
+              className="absolute"
+              style={{ left: p.x, top: p.y - Y0, width: p.b, height: p.h }}
+            >
+              <div className="absolute" style={{ inset: p.inset }}>
+                <img
+                  src={asset(p.naam)}
+                  alt=""
+                  className="block size-full max-w-none"
+                />
+              </div>
+            </div>
+          ))}
+
+          <span className={`${LABEL} bg-white text-[#1d1d1d]`} style={{ left: 720, top: 919 - Y0 }}>
+            Benaderd
+          </span>
+          <span className={`${LABEL} bg-[#fff2e9] text-[#fc682e]`} style={{ left: 1000, top: 839 - Y0 }}>
+            Timing klopt nog niet
+          </span>
+          <span className={`${LABEL} bg-[#ee7203] text-white`} style={{ left: 1440, top: 919 - Y0 }}>
+            Warm contact
+          </span>
+          <span className={`${LABEL} bg-[#fc682e] text-white`} style={{ left: 1720, top: 769 - Y0 }}>
+            Opnieuw in beeld
+          </span>
+
+          <Teamfoto foto={FOTOS.t1} />
+
+          <span className={`${LABEL} bg-black text-white`} style={{ left: 230, top: 839 - Y0 }}>
+            Functiegroep in kaart
+          </span>
+        </div>
+      </Stage>
+    </section>
+  );
+}
