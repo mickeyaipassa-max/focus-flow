@@ -1,0 +1,56 @@
+"use client";
+
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+
+/**
+ * Houdt een met absolute coördinaten opgebouwd ontwerp (zoals de teamfoto's
+ * in de hero of het resultatendashboard) op de ontworpen verhoudingen: het
+ * "podium" is `width` × `height` px groot en wordt verkleind zodra de
+ * beschikbare breedte smaller is. Breder dan het ontwerp wordt gecentreerd.
+ */
+export default function Stage({
+  width,
+  height,
+  className = "",
+  children,
+}: {
+  width: number;
+  height: number;
+  className?: string;
+  children: ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [schaal, setSchaal] = useState<number | null>(null);
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const meet = () => setSchaal(Math.min(1, el.clientWidth / width));
+    meet();
+    const waarnemer = new ResizeObserver(meet);
+    waarnemer.observe(el);
+    return () => waarnemer.disconnect();
+  }, [width]);
+
+  const s = schaal ?? 1;
+
+  return (
+    <div
+      ref={ref}
+      className={`relative w-full ${className}`}
+      style={{ height: height * s }}
+    >
+      <div
+        className="absolute left-1/2 top-0 origin-top"
+        style={{
+          width,
+          height,
+          transform: `translateX(-50%) scale(${s})`,
+          visibility: schaal === null ? "hidden" : "visible",
+        }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
