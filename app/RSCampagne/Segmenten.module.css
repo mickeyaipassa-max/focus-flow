@@ -7,53 +7,56 @@
 /* Raket + uitlaat zweven samen; de uitlaat hangt eraan vast. */
 .vlucht {
   transform-origin: 50% 100%;
-  animation: zweef 4.2s ease-in-out infinite;
+  animation: zweef 3.6s ease-in-out infinite;
   will-change: transform;
 }
 
 /* Uitlaat: flakkert licht in lengte en breedte, vastgezet aan de raket. */
 .uitlaat {
   transform-origin: 50% 0;
-  animation: flakker 1.1s ease-in-out infinite;
+  animation: flakker 0.9s ease-in-out infinite;
   will-change: transform;
 }
 
 /*
- * Wolken ademen vanuit de rechteronderhoek. Zo blijven de randen van de foto
- * gevuld en ontstaan er geen gaten, en ze lopen uit fase (verschillende duur).
+ * Wolken zetten uit en trekken weer samen vanuit de plek waar de uitlaat in de
+ * wolken verdwijnt. Daardoor blijft de uitlaat aansluiten, en omdat de schaal
+ * nooit onder 1 komt ontstaan er geen gaten aan de randen. De twee lagen lopen
+ * uit fase (verschillende duur).
  */
 .wolkWit {
-  transform-origin: 100% 100%;
-  animation: adem-wit 6.5s ease-in-out infinite;
+  transform-origin: 76.5% 15%;
+  animation: adem-wit 5s ease-in-out infinite;
   will-change: transform;
 }
 
 .wolkBlauw {
-  transform-origin: 100% 100%;
-  animation: adem-blauw 5s ease-in-out infinite;
+  transform-origin: 76.5% 15%;
+  animation: adem-blauw 4s ease-in-out infinite;
   will-change: transform;
 }
 
 @keyframes zweef {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) rotate(-0.5deg);
+    transform: translate3d(0, 0, 0) rotate(-1.2deg);
   }
   50% {
-    transform: translate3d(0, -1.3%, 0) rotate(0.5deg);
+    transform: translate3d(0, -3.5%, 0) rotate(1.2deg);
   }
 }
 
+/* Schaal blijft >= 1 zodat de uitlaat altijd onder de wolken doorloopt. */
 @keyframes flakker {
   0%,
   100% {
     transform: scale(1, 1);
   }
   35% {
-    transform: scale(0.96, 1.025);
+    transform: scale(0.94, 1.07);
   }
   70% {
-    transform: scale(1.03, 0.985);
+    transform: scale(1.06, 1.02);
   }
 }
 
@@ -63,14 +66,14 @@
     transform: scale(1);
   }
   50% {
-    transform: scale(1.025);
+    transform: scale(1.06);
   }
 }
 
 @keyframes adem-blauw {
   0%,
   100% {
-    transform: scale(1.02);
+    transform: scale(1.08);
   }
   50% {
     transform: scale(1);

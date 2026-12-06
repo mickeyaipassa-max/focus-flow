@@ -79,13 +79,13 @@ export default function Segmenten() {
                   src={asset("segmenten-wolken-wit.png")}
                   alt=""
                   className={`absolute max-w-none ${styles.wolkWit}`}
-                  style={{ left: "45.0833%", top: "63.6565%", width: "54.9167%", height: "36.3435%" }}
+                  style={{ left: "45.0833%", top: "60.6959%", width: "54.9167%", height: "39.3041%" }}
                 />
                 <img
                   src={asset("segmenten-wolken-blauw.png")}
                   alt=""
                   className={`absolute max-w-none ${styles.wolkBlauw}`}
-                  style={{ left: "45.0833%", top: "63.6565%", width: "54.9167%", height: "36.3435%" }}
+                  style={{ left: "45.0833%", top: "60.6959%", width: "54.9167%", height: "39.3041%" }}
                 />
                 <div
                   className={`absolute ${styles.vlucht}`}
