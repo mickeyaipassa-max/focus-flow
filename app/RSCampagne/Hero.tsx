@@ -1,5 +1,7 @@
+import type { CSSProperties } from "react";
 import Knop from "./Knop";
 import Stage from "./Stage";
+import styles from "./Hero.module.css";
 import { asset } from "./stijl";
 
 /** Podium-coördinaten: y is in het ontwerp gemeten vanaf de bovenkant van de hero; het podium begint op y = 497. */
@@ -68,6 +70,42 @@ const PIJLEN: Pijl[] = [
 const LABEL =
   "absolute whitespace-nowrap text-[length:calc(16px/var(--s))] px-[calc(20px/var(--s))] py-[calc(12px/var(--s))] rounded-[calc(8px/var(--s))] min-[1800px]:rounded-lg min-[1800px]:px-5 min-[1800px]:py-3 min-[1800px]:text-[19px] font-bold uppercase leading-[normal] tracking-[0.02em] shadow-[0_8px_20px_rgba(0,0,0,0.14)]";
 
+const WIT = "bg-white text-[#1d1d1d]";
+const ZACHT = "bg-[#fff2e9] text-[#fc682e]";
+
+/**
+ * De keten, in volgorde van links naar rechts. Voeg een regel toe of haal er
+ * een weg; de animatie (verschijnen, pijl tekenen, puls) volgt vanzelf.
+ */
+const KETEN = [
+  { tekst: "Functiegroep in kaart", kleur: "bg-black text-white", x: 230, y: 839 - Y0 },
+  { tekst: "Benaderd", kleur: WIT, x: 720, y: 919 - Y0 },
+  { tekst: "Timing klopt nog niet", kleur: ZACHT, x: 1000, y: 839 - Y0 },
+  { tekst: "Warm contact", kleur: "bg-[#ee7203] text-white", x: 1440, y: 919 - Y0 },
+  { tekst: "Opnieuw in beeld", kleur: "bg-[#fc682e] text-white", x: 1720, y: 769 - Y0 },
+];
+
+/**
+ * Extra statussen die steeds even in beeld komen en weer verdwijnen. Per plek
+ * (x, y) wisselen er meerdere af: `d` is de startvertraging in seconden; twee
+ * statussen op dezelfde plek staan 7s uit elkaar. Zet de teksten kort, zodat
+ * ze niet over de keten heen lopen.
+ */
+const EXTRA = [
+  { tekst: "Referentie gevraagd", kleur: WIT, x: 270, y: 448, d: 4 },
+  { tekst: "Gesprek gepland", kleur: ZACHT, x: 270, y: 448, d: 11 },
+  { tekst: "Reageert niet", kleur: ZACHT, x: 1110, y: 452, d: 6 },
+  { tekst: "Wacht op budget", kleur: WIT, x: 1110, y: 452, d: 13 },
+  { tekst: "Interesse", kleur: WIT, x: 1870, y: 345, d: 8 },
+  { tekst: "Afspraak", kleur: ZACHT, x: 1870, y: 345, d: 15 },
+  { tekst: "Vacature opent", kleur: ZACHT, x: 640, y: 285, d: 10 },
+  { tekst: "Netwerk uitgebreid", kleur: WIT, x: 640, y: 285, d: 17 },
+];
+
+/** Seconden als CSS-waarde; en een stijlobject met CSS-variabelen. */
+const sec = (n: number) => `${n.toFixed(2)}s`;
+const vars = (o: Record<string, string>) => o as CSSProperties;
+
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-[#fffaf3] pt-[clamp(56px,4.76vw,100px)] min-[1240px]:pt-[100px] min-[1800px]:pt-[clamp(56px,4.76vw,100px)]">
@@ -105,16 +143,19 @@ export default function Hero() {
           <img
             src={asset("start.svg")}
             alt=""
-            className="absolute size-[40px]"
-            style={{ left: 90, top: 842 - Y0 }}
+            className={`absolute size-[40px] ${styles.status}`}
+            style={vars({ left: "90px", top: `${842 - Y0}px`, "--p": sec(2.7) })}
           />
-          {PIJLEN.map((p) => (
+          {PIJLEN.map((p, i) => (
             <div
               key={p.naam}
               className="absolute"
               style={{ left: p.x, top: p.y - Y0, width: p.b, height: p.h }}
             >
-              <div className="absolute" style={{ inset: p.inset }}>
+              <div
+                className={`absolute ${styles.pijl}`}
+                style={vars({ inset: p.inset, "--d": sec(0.2 + 0.6 * i) })}
+              >
                 <img
                   src={asset(p.naam)}
                   alt=""
@@ -124,24 +165,33 @@ export default function Hero() {
             </div>
           ))}
 
-          <span className={`${LABEL} bg-white text-[#1d1d1d]`} style={{ left: 720, top: 919 - Y0 }}>
-            Benaderd
-          </span>
-          <span className={`${LABEL} bg-[#fff2e9] text-[#fc682e]`} style={{ left: 1000, top: 839 - Y0 }}>
-            Timing klopt nog niet
-          </span>
-          <span className={`${LABEL} bg-[#ee7203] text-white`} style={{ left: 1440, top: 919 - Y0 }}>
-            Warm contact
-          </span>
-          <span className={`${LABEL} bg-[#fc682e] text-white`} style={{ left: 1720, top: 769 - Y0 }}>
-            Opnieuw in beeld
-          </span>
-
           <Teamfoto foto={FOTOS.t1} />
 
-          <span className={`${LABEL} bg-black text-white`} style={{ left: 230, top: 839 - Y0 }}>
-            Functiegroep in kaart
-          </span>
+          {KETEN.map((k, i) => (
+            <span
+              key={k.tekst}
+              className={`${LABEL} ${k.kleur} ${styles.status}`}
+              style={vars({
+                left: `${k.x}px`,
+                top: `${k.y}px`,
+                "--d": sec(0.5 + 0.6 * i),
+                "--p": sec(3.8 + 1.1 * i),
+              })}
+            >
+              {k.tekst}
+            </span>
+          ))}
+
+          {EXTRA.map((e) => (
+            <span
+              key={e.tekst}
+              aria-hidden
+              className={`${LABEL} ${e.kleur} ${styles.extra}`}
+              style={vars({ left: `${e.x}px`, top: `${e.y}px`, "--d": sec(e.d) })}
+            >
+              {e.tekst}
+            </span>
+          ))}
         </div>
       </Stage>
     </section>
