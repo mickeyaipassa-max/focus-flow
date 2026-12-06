@@ -1,6 +1,6 @@
 import Knop from "./Knop";
 import Stage from "./Stage";
-import { EYEBROW, asset } from "./stijl";
+import { asset } from "./stijl";
 
 /** Podium-coördinaten: y is in het ontwerp gemeten vanaf de bovenkant van de hero; het podium begint op y = 497. */
 const Y0 = 497;
@@ -60,21 +60,26 @@ const PIJLEN: Pijl[] = [
   { naam: "pijl-5.svg", x: 1646, y: 824, b: 194, h: 118.5, inset: "-1.69% -7.59% -1.69% 0" },
 ];
 
+/**
+ * Labels: in het 2100-frame 19px (schalen mee met het podium); in de frames
+ * 1440 en 1240 staan ze op vaste schermmaat (16px, padding 20/12, radius 8),
+ * ook al schaalt het podium eromheen. `--s` is de schaal van het podium.
+ */
 const LABEL =
-  "absolute whitespace-nowrap rounded-lg px-5 py-3 text-[19px] font-bold uppercase leading-[normal] tracking-[0.02em] shadow-[0_8px_20px_rgba(0,0,0,0.14)]";
+  "absolute whitespace-nowrap text-[length:calc(16px/var(--s))] px-[calc(20px/var(--s))] py-[calc(12px/var(--s))] rounded-[calc(8px/var(--s))] min-[1800px]:rounded-lg min-[1800px]:px-5 min-[1800px]:py-3 min-[1800px]:text-[19px] font-bold uppercase leading-[normal] tracking-[0.02em] shadow-[0_8px_20px_rgba(0,0,0,0.14)]";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#fffaf3] pt-[clamp(56px,4.76vw,100px)]">
-      <div className="mx-auto flex w-full max-w-[1450px] flex-col items-center gap-7 px-6 text-center">
-        <p className={`${EYEBROW} text-[#fc682e]`}>
+    <section className="relative overflow-hidden bg-[#fffaf3] pt-[clamp(56px,4.76vw,100px)] min-[1240px]:pt-[100px] min-[1800px]:pt-[clamp(56px,4.76vw,100px)]">
+      <div className="mx-auto flex w-full flex-col items-center gap-7 px-6 text-center min-[1240px]:w-[1112px] min-[1240px]:px-0 min-[1440px]:w-[1300px] min-[1800px]:w-[1450px]">
+        <p className="text-[clamp(17px,4.6vw,22px)] font-semibold leading-[normal] text-[#fc682e] min-[1240px]:text-[22px] min-[1800px]:text-[clamp(18px,1.05vw,22px)]">
           Voor recruitmentteams in de publieke sector
         </p>
-        <h1 className="font-black uppercase leading-none tracking-[-0.02em] text-[clamp(36px,4.8vw,84px)]">
+        <h1 className="text-[clamp(32px,6vw,58px)] font-black uppercase leading-none tracking-[-0.02em] min-[1240px]:text-[58px] min-[1440px]:text-[68px] min-[1800px]:text-[clamp(68px,4.8vw,84px)]">
           <span className="text-black">Voor welke functies zoeken jullie</span>{" "}
           <span className="text-[#fc682e]">volgend jaar opnieuw?</span>
         </h1>
-        <p className="max-w-[900px] text-[clamp(17px,1vw,21px)] leading-[1.55] text-[rgba(29,29,29,0.72)]">
+        <p className="max-w-[900px] text-[17px] leading-[1.55] text-[rgba(29,29,29,0.72)] min-[1240px]:text-[18px] min-[1800px]:text-[clamp(18px,1vw,21px)]">
           Bouw vandaag aan het netwerk dat je bij de volgende vacature nodig hebt.
           Wij brengen één functiegroep in kaart, benaderen professionals en houden
           contact tot de timing klopt.
@@ -90,7 +95,7 @@ export default function Hero() {
       <Stage
         width={2100}
         height={500}
-        className="mt-12 min-[2000px]:-mt-[13px]"
+        className="mt-12 min-[1240px]:mt-[62px] min-[1440px]:mt-[70px] min-[1800px]:mt-12 min-[2000px]:-mt-[13px]"
       >
         <div id="team" className="absolute inset-0">
           {(["t2", "t3", "t4", "t5", "t6", "t7"] as const).map((k) => (

@@ -1,136 +1,151 @@
-import { CONTAINER, GLAS_LICHT, H2, VERLOOP, asset } from "./stijl";
+import { CONTAINER, asset } from "./stijl";
 
 const KAARTEN = [
   {
-    nummer: "01",
-    titel: "Rijksdiensten & uitvoeringsorganisaties",
+    titel: "Rijksdiensten & uitvoerders",
     tekst:
       "Werven jullie IT- en informatiespecialisten voor meerdere directies tegelijk? Wij benaderen ze actief, zodat jullie team de gesprekken kan voeren.",
-    chips: ["Informatiebeveiliging", "Informatiebeheer", "IT-architectuur"],
+    chips: ["Informatiebeveiliging", "Informatiebeheer", "IT-architectuur", "Adviseur informatievoorziening"],
+    knop: "Bespreek jullie IT-functies",
     achtergrond: "bg-white/[0.42]",
-    actief: false,
   },
   {
-    nummer: "02",
     titel: "Gemeenten & provincies",
     tekst:
       "Steeds opnieuw op zoek naar privacy-, data- of informatiespecialisten? We bouwen een netwerk dat klaarstaat, ook voor samenwerkingsorganisaties.",
-    chips: ["Privacy & AVG", "Data & BI", "Informatiehuishouding"],
+    chips: ["Privacy & AVG", "Data & BI", "Informatiehuishouding", "Data steward"],
+    knop: "Bespreek jullie privacy- en datarollen",
     achtergrond: "bg-white/60",
-    actief: true,
   },
   {
-    nummer: "03",
     titel: "Waterschappen & infra",
     tekst:
       "Moeten de volgende projecten snel bemand zijn? We houden contact met technische en digitale specialisten, zodat jullie niet bij nul beginnen.",
-    chips: ["Assetmanagement", "Procestechnologie", "Digitalisering"],
+    chips: ["Assetmanagement", "Procestechnologie", "Digitalisering", "Specialist procesautomatisering"],
+    knop: "Bespreek jullie technische projecten",
     achtergrond: "bg-white/[0.42]",
-    actief: false,
   },
 ];
+
+/**
+ * Decoratieve laag per Figma-frame: een canvas dat op de viewport gecentreerd
+ * staat, met foto (x, y, b, h) en twee bogen (x, y, maat).
+ */
+const DECOR = [
+  {
+    canvas: 2100,
+    zicht: "hidden min-[1800px]:block",
+    foto: [937, 19, 1213, 1080],
+    b1: [980, -260, 1500],
+    b2: [1180, -80, 1200],
+  },
+  {
+    canvas: 1440,
+    zicht: "hidden min-[1440px]:max-[1799px]:block",
+    foto: [592, 84, 882, 786],
+    b1: [903, -208, 1028.571],
+    b2: [809.14, -80, 822.857],
+  },
+  {
+    canvas: 1240,
+    zicht: "hidden min-[1240px]:max-[1439px]:block",
+    foto: [509.78, 84, 759.75, 676.83],
+    b1: [777.58, -208, 885.714],
+    b2: [696.76, -80, 708.571],
+  },
+] as const;
 
 export default function Segmenten() {
   return (
     <section
       id="segmenten"
-      className="relative overflow-hidden bg-linear-to-r from-[#fffaf3] to-[#ffe6d3] pb-[clamp(96px,11vw,231px)] pt-[clamp(72px,7.14vw,150px)]"
+      className="relative overflow-hidden bg-linear-to-r from-[#fffaf3] to-[#ffe6d3] py-[72px]"
     >
-      {/* Decoratieve laag: ontworpen op een 2100px breed canvas, gecentreerd */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 hidden overflow-hidden min-[1100px]:block">
-        <div className="absolute left-1/2 top-0 h-full w-[2100px] -translate-x-1/2">
-          <div className="absolute left-[937px] top-[104px] h-[1080px] w-[1213px] overflow-hidden">
-            <img
-              src={asset("segmenten-foto.png")}
-              alt=""
-              className="absolute top-0 h-full max-w-none"
-              style={{ left: "-58.22%", width: "158.24%" }}
-            />
-          </div>
-          <div className="absolute left-[980px] top-[-260px] size-[1500px]">
-            <div className="absolute inset-[-3.33%]">
-              <img src={asset("segmenten-boog-1.svg")} alt="" className="block size-full max-w-none" />
+      {DECOR.map((d) => (
+        <div
+          key={d.canvas}
+          aria-hidden
+          className={`pointer-events-none absolute inset-0 overflow-hidden ${d.zicht}`}
+        >
+          <div className="absolute left-1/2 top-0 h-full -translate-x-1/2" style={{ width: d.canvas }}>
+            <div
+              className="absolute overflow-hidden"
+              style={{ left: d.foto[0], top: d.foto[1], width: d.foto[2], height: d.foto[3] }}
+            >
+              <img
+                src={asset("segmenten-foto.png")}
+                alt=""
+                className="absolute top-0 h-full max-w-none"
+                style={{ left: "-58.22%", width: "158.24%" }}
+              />
             </div>
-          </div>
-          <div className="absolute left-[1180px] top-[-80px] size-[1200px]">
-            <div className="absolute inset-[-1.67%]">
-              <img src={asset("segmenten-boog-2.svg")} alt="" className="block size-full max-w-none" />
+            <div className="absolute" style={{ left: d.b1[0], top: d.b1[1], width: d.b1[2], height: d.b1[2] }}>
+              <div className="absolute inset-[-3.33%]">
+                <img src={asset("segmenten-boog-1.svg")} alt="" className="block size-full max-w-none" />
+              </div>
             </div>
-          </div>
-          <div className="absolute left-[700px] top-[800px] h-[280px] w-[700px]">
-            <div className="absolute inset-[-50%_-20%]">
-              <img src={asset("segmenten-gloed.svg")} alt="" className="block size-full max-w-none" />
+            <div className="absolute" style={{ left: d.b2[0], top: d.b2[1], width: d.b2[2], height: d.b2[2] }}>
+              <div className="absolute inset-[-1.67%]">
+                <img src={asset("segmenten-boog-2.svg")} alt="" className="block size-full max-w-none" />
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      ))}
 
       <div className={`${CONTAINER} relative flex flex-col items-center gap-12`}>
-        <div className="flex w-full max-w-[1150px] flex-col items-center gap-6 text-center">
-          <div className="flex items-center gap-[10px] rounded-full border border-solid border-white bg-white/60 px-4 py-2">
+        {/* Kop: 1150px breed, gecentreerd op de kolom (steekt bij 800px uit) */}
+        <div className="relative left-1/2 flex w-[1150px] max-w-[calc(100vw-48px)] -translate-x-1/2 flex-col items-center gap-4 text-center">
+          <p className="flex items-center gap-[10px] rounded-full border border-solid border-white bg-white/60 px-4 py-2 text-base font-semibold leading-[normal] text-[#1d1d1d]">
             <img src={asset("search.svg")} alt="" width={14} height={14} className="size-[14px]" />
-            <span className="text-base font-semibold leading-[normal]">Herkenbaar?</span>
-          </div>
-          <h2 className={`${H2} leading-[0.96] tracking-[-0.02em]`}>
+            Herkenbaar?
+          </p>
+          <h2 className="text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[0.96] tracking-[-0.02em] text-[#1d1d1d]">
             <span className="block">Elke keer weer</span>
             <span className="block text-[#fc682e]">dezelfde zoektocht?</span>
           </h2>
-          <p className="max-w-[944px] text-[clamp(17px,0.95vw,20px)] leading-[1.55] text-black">
-            Jullie team werft steeds opnieuw voor dezelfde specialistische functies.
-            Kies jullie type organisatie en zie welke functies we vaak samen in
-            beeld brengen.
+          <p className="max-w-[944px] text-base leading-[1.55] text-black">
+            Jullie team werft steeds opnieuw voor dezelfde specialistische functies.{" "}
+            <br className="hidden min-[1240px]:block" />
+            Kies jullie type organisatie en zie welke functies we vaak samen in beeld brengen.
           </p>
         </div>
 
-        <ul className="grid w-full grid-cols-1 gap-6 min-[1100px]:grid-cols-3">
+        <div className="flex w-full flex-col gap-4 min-[1440px]:flex-row">
           {KAARTEN.map((k) => (
-            <li
-              key={k.nummer}
-              className={`flex min-h-[500px] flex-col justify-between rounded-[36px] p-9 backdrop-blur-[18px] min-[1100px]:h-[500px] ${GLAS_LICHT} ${k.achtergrond}`}
+            <article
+              key={k.titel}
+              className={`flex min-w-0 flex-1 flex-col items-start gap-6 overflow-clip rounded-[36px] px-6 py-9 shadow-[0_30px_60px_rgba(0,0,0,0.08)] backdrop-blur-[18px] border-[1.5px] border-solid border-white/95 ${k.achtergrond}`}
             >
-              <div className="flex items-start justify-between whitespace-nowrap">
-                <p className="text-sm font-medium leading-[1.4] text-[rgba(29,29,29,0.55)]">
-                  Functiegroep {k.nummer} /<br />
-                  Publieke sector
-                </p>
-                <a href="#sourcinggesprek" className="text-[15px] font-semibold leading-[normal]">
-                  +Bespreek
-                </a>
-              </div>
-              <div className="flex flex-col gap-4">
-                <h3 className="text-[34px] font-semibold leading-[1.15] tracking-[-0.02em]">
-                  {k.titel}
-                </h3>
-                <p className="text-[17px] leading-[1.55] text-[rgba(29,29,29,0.72)]">
-                  {k.tekst}
-                </p>
-                <ul className="flex flex-wrap gap-2">
+              <div className="flex w-full flex-col gap-4">
+                <ul className="flex flex-wrap content-start gap-1">
                   {k.chips.map((c) => (
                     <li
                       key={c}
-                      className="whitespace-nowrap rounded-full border border-solid border-[rgba(29,29,29,0.12)] bg-white/[0.55] px-[14px] py-2 text-[13px] font-medium leading-[normal]"
+                      className="whitespace-nowrap rounded-full border border-solid border-[rgba(29,29,29,0.12)] bg-white/55 px-[14px] py-2 text-xs font-medium leading-[normal] text-[#1d1d1d]"
                     >
                       {c}
                     </li>
                   ))}
                 </ul>
+                <h3 className="text-2xl font-semibold leading-[1.15] tracking-[-0.48px] text-[#1d1d1d]">
+                  {k.titel}
+                </h3>
+                <p className="text-base leading-[1.55] text-[rgba(29,29,29,0.72)]">{k.tekst}</p>
               </div>
-              <div>
+              <div className="mt-auto flex w-full flex-col items-start gap-[10px] whitespace-nowrap leading-[normal] min-[1440px]:items-center">
                 <a
                   href="#sourcinggesprek"
-                  aria-label={`Bespreek ${k.titel}`}
-                  className={`flex size-14 items-center justify-center rounded-full text-[22px] font-semibold leading-[normal] ${
-                    k.actief
-                      ? `${VERLOOP} text-white`
-                      : "border-2 border-solid border-[#1d1d1d] text-[#1d1d1d]"
-                  }`}
+                  className="flex h-14 items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#ee7203] to-[#d93b09] pl-5 pr-4 font-semibold text-white transition-opacity hover:opacity-90 min-[1440px]:w-full"
                 >
-                  →
+                  <span className="text-[15px]">{k.knop}</span>
+                  <span aria-hidden className="text-[22px]">→</span>
                 </a>
+                <p className="text-base text-[#1d1d1d]">Vrijblijvende sourcingcall</p>
               </div>
-            </li>
+            </article>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );

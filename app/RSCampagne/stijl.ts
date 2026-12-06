@@ -6,8 +6,21 @@
  *  ink #1d1d1d · muted rgba(29,29,29,.72) · line #e4e4e4
  */
 
-/** Inhoudsbreedte van 1600px; in Figma staat die op 250px marge in een 2100px-frame. */
-export const CONTAINER = "mx-auto w-full max-w-[1600px] px-6 min-[1700px]:px-0";
+/**
+ * Inhoudsbreedte per Figma-viewport: 1600px (frame 2100, vanaf 1800px),
+ * 1200px (frame 1440, 1440–1799px) en 800px (frame 1240, 1240–1439px).
+ * Onder 1240px valt de pagina terug op een vloeibare variant van de 1240-opzet.
+ */
+export const CONTAINER =
+  "mx-auto w-full px-6 min-[1240px]:w-[800px] min-[1240px]:px-0 min-[1440px]:w-[1200px] min-[1800px]:w-[1600px]";
+
+/** Brede variant (Resultaten): 1600 / 1200 / 1112 (64px marge bij 1240). */
+export const CONTAINER_WIDE =
+  "mx-auto w-full px-6 min-[1240px]:w-[1112px] min-[1240px]:px-0 min-[1440px]:w-[1200px] min-[1800px]:w-[1600px]";
+
+/** Breedte van de header: 1600 / 1300 (70px marge) / 1112 (64px marge). */
+export const CONTAINER_HEADER =
+  "mx-auto w-full px-6 min-[1240px]:w-[1112px] min-[1240px]:px-0 min-[1440px]:w-[1300px] min-[1800px]:w-[1600px]";
 
 /** Oranje verloop van CTA's en accenten. */
 export const VERLOOP = "bg-linear-to-r from-[#ee7203] to-[#d93b09]";

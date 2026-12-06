@@ -1,66 +1,102 @@
 import Knop from "./Knop";
-import Stage from "./Stage";
-import { CONTAINER, asset, donkerVerloop } from "./stijl";
+import { CONTAINER_WIDE, asset, donkerVerloop } from "./stijl";
+
+/** Verloophoek per Figma-frame (2100 / 1440 / 1240). */
+const VERLOPEN = [
+  { hoek: 160.008, zicht: "hidden min-[1800px]:block" },
+  { hoek: 155.781, zicht: "hidden min-[1440px]:max-[1799px]:block" },
+  { hoek: 155.122, zicht: "hidden min-[1240px]:max-[1439px]:block" },
+] as const;
+
+/** Gloed linksonder: 2100-canvas en de (gedeelde) 1440/1240-maat. */
+const GLOEDEN = [
+  { canvas: 2100, zicht: "hidden min-[1800px]:block", x: -450, maat: 800 },
+  { canvas: 1440, zicht: "hidden min-[1240px]:max-[1799px]:block", x: -308.57, maat: 548.571 },
+] as const;
+
+/** Fotocollage ontworpen op 620px; de kleinere frames zijn een uniforme schaal daarvan. */
+const FOTOS = [
+  {
+    src: "team-3.png",
+    box: "left-0 top-[60px] h-[380px] w-[290px] bg-linear-to-r from-[#ee7203] to-[#d93b09]",
+    img: { height: "117.65%", left: "-27.08%", top: "-2.35%", width: "154.16%" },
+  },
+  {
+    src: "team-2.png",
+    box: "left-[320px] top-0 size-[300px] bg-[#fff2e9]",
+    img: { height: "142.86%", left: "-21.43%", top: "-2.86%", width: "142.86%" },
+  },
+  {
+    src: "team-7.png",
+    box: "left-[320px] top-[330px] h-[290px] w-[300px] bg-[#ececec]",
+    img: { height: "142.86%", left: "-5.24%", top: "-2.86%", width: "110.48%" },
+  },
+] as const;
 
 export default function SlotCta() {
   return (
-    <section
-      className="relative overflow-hidden py-[clamp(64px,6.19vw,130px)] text-white"
-      style={{ backgroundImage: donkerVerloop(157.26) }}
-    >
-      <div aria-hidden className="pointer-events-none absolute inset-0 hidden overflow-hidden min-[1100px]:block">
-        <div className="absolute left-1/2 top-0 h-full w-[2100px] -translate-x-1/2">
-          <div className="absolute left-[-450px] top-[520px] size-[800px]">
-            <div className="absolute inset-[-27.5%]">
-              <img src={asset("slot-glow.svg")} alt="" className="block size-full max-w-none" />
+    <section className="relative overflow-hidden bg-black py-[72px] text-white">
+      {VERLOPEN.map((v) => (
+        <div
+          key={v.hoek}
+          aria-hidden
+          className={`pointer-events-none absolute inset-0 ${v.zicht}`}
+          style={{ backgroundImage: donkerVerloop(v.hoek) }}
+        />
+      ))}
+      {GLOEDEN.map((g) => (
+        <div
+          key={g.canvas}
+          aria-hidden
+          className={`pointer-events-none absolute inset-0 overflow-hidden ${g.zicht}`}
+        >
+          <div className="absolute left-1/2 top-0 h-full -translate-x-1/2" style={{ width: g.canvas }}>
+            <div className="absolute top-[520px]" style={{ left: g.x, width: g.maat, height: g.maat }}>
+              <div className="absolute inset-[-27.5%]">
+                <img src={asset("slot-glow.svg")} alt="" className="block size-full max-w-none" />
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      ))}
 
       <div
-        className={`${CONTAINER} relative flex flex-col items-center gap-12 min-[1100px]:flex-row min-[1100px]:gap-[100px]`}
+        className={`${CONTAINER_WIDE} relative flex flex-col items-start gap-12 min-[1240px]:flex-row min-[1240px]:items-center min-[1240px]:gap-8`}
       >
-        <div className="flex flex-1 flex-col items-start gap-8">
-          <h2 className="font-black uppercase leading-none tracking-[-0.01em] text-[clamp(40px,3.81vw,80px)]">
-            Welke functie komt bij jullie{" "}
-            <span className="text-[#fc682e]">steeds terug?</span>
+        <div className="flex min-w-0 flex-1 flex-col items-start gap-8">
+          <h2 className="text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-none tracking-[-0.56px]">
+            Welke functie <br className="hidden min-[1240px]:block" />
+            komt bij jullie <span className="text-[#fc682e]">steeds terug?</span>
           </h2>
-          <p className="text-[clamp(18px,1.05vw,22px)] leading-[1.55] text-[rgba(255,255,255,0.72)]">
-            Neem één functiegroep mee. We bespreken waar jullie team tijd kwijt
-            is, welk sourcingwerk we kunnen overnemen en waar de overdracht het
-            beste past.
+          <p className="text-base leading-[1.55]">
+            Denk aan één functie waarvoor jullie vaak mensen zoeken. In een
+            vrijblijvend gesprek kijken we samen wat veel tijd kost, welk
+            zoekwerk wij kunnen overnemen en wanneer jullie het contact met
+            kandidaten overnemen.
           </p>
-          <Knop href="#sourcinggesprek">Bespreek jullie wervingsvraag</Knop>
+          <Knop href="#sourcinggesprek">Vraag een gesprek aan</Knop>
         </div>
 
-        <Stage width={620} height={620} className="max-w-[620px] min-[1100px]:w-[620px] min-[1100px]:shrink-0">
-          {/* Fotocollage: dezelfde teamfoto's als in de hero, andere uitsnede */}
-          <div className="absolute left-0 top-[60px] h-[380px] w-[290px] overflow-hidden rounded-[28px] bg-linear-to-r from-[#ee7203] to-[#d93b09]">
-            <img
-              src={asset("team-3.png")}
-              alt=""
-              className="absolute max-w-none"
-              style={{ height: "117.65%", left: "-27.08%", top: "-2.35%", width: "154.16%" }}
-            />
+        <div
+          aria-hidden
+          className="relative size-[431px] shrink-0 max-[1239px]:self-center min-[1440px]:size-[503.75px] min-[1800px]:size-[620px]"
+        >
+          <div className="absolute left-0 top-0 size-[620px] origin-top-left scale-[0.6952] min-[1440px]:scale-[0.8125] min-[1800px]:scale-100">
+            {FOTOS.map((f) => (
+              <div
+                key={f.src}
+                className={`absolute overflow-hidden rounded-[28px] ${f.box}`}
+              >
+                <img
+                  src={asset(f.src)}
+                  alt=""
+                  className="absolute max-w-none"
+                  style={f.img}
+                />
+              </div>
+            ))}
           </div>
-          <div className="absolute left-[320px] top-0 size-[300px] overflow-hidden rounded-[28px] bg-[#fff2e9]">
-            <img
-              src={asset("team-2.png")}
-              alt=""
-              className="absolute max-w-none"
-              style={{ height: "142.86%", left: "-21.43%", top: "-2.86%", width: "142.86%" }}
-            />
-          </div>
-          <div className="absolute left-[320px] top-[330px] h-[290px] w-[300px] overflow-hidden rounded-[28px] bg-[#ececec]">
-            <img
-              src={asset("team-7.png")}
-              alt=""
-              className="absolute max-w-none"
-              style={{ height: "142.86%", left: "-5.24%", top: "-2.86%", width: "110.48%" }}
-            />
-          </div>
-        </Stage>
+        </div>
       </div>
     </section>
   );

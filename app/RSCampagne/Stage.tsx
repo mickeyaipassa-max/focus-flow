@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 /**
  * Houdt een met absolute coördinaten opgebouwd ontwerp (zoals de teamfoto's
@@ -25,7 +25,10 @@ export default function Stage({
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const meet = () => setSchaal(Math.min(1, el.clientWidth / width));
+    const meet = () => {
+      if (el.clientWidth === 0) return; // verborgen variant (andere viewport)
+      setSchaal(Math.min(1, el.clientWidth / width));
+    };
     meet();
     const waarnemer = new ResizeObserver(meet);
     waarnemer.observe(el);
@@ -47,7 +50,9 @@ export default function Stage({
           height,
           transform: `translateX(-50%) scale(${s})`,
           visibility: schaal === null ? "hidden" : "visible",
-        }}
+          // actuele schaal, zodat elementen (zoals labels) op vaste schermmaat kunnen blijven
+          "--s": s,
+        } as CSSProperties}
       >
         {children}
       </div>

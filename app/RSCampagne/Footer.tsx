@@ -1,4 +1,4 @@
-import { CONTAINER } from "./stijl";
+import { CONTAINER_HEADER as CONTAINER } from "./stijl";
 
 const KOP = "text-sm font-semibold uppercase leading-[normal] tracking-[0.06em] text-[#fc682e]";
 const LINK = "text-base leading-[normal] text-[#1d1d1d] hover:underline";
@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="flex flex-col gap-10 min-[900px]:flex-row min-[900px]:gap-20">
           <div className="flex flex-1 flex-col gap-[10px] leading-[normal]">
             <p className="text-[30px] font-black text-[#1d1d1d]">RocketSourcers</p>
-            <p className="text-[17px] text-[rgba(29,29,29,0.72)]">
+            <p className="text-base text-[rgba(29,29,29,0.72)] min-[1800px]:text-[17px]">
               Grip op instroom. Grip op groei.
             </p>
           </div>
