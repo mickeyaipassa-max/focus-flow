@@ -1,4 +1,5 @@
 import { CONTAINER, asset } from "./stijl";
+import styles from "./Segmenten.module.css";
 
 const KAARTEN = [
   {
@@ -72,12 +73,38 @@ export default function Segmenten() {
               className="absolute overflow-hidden"
               style={{ left: d.foto[0], top: d.foto[1], width: d.foto[2], height: d.foto[3] }}
             >
-              <img
-                src={asset("segmenten-foto.png")}
-                alt=""
-                className="absolute top-0 h-full max-w-none"
-                style={{ left: "-58.22%", width: "158.24%" }}
-              />
+              {/* Foto (2400 x 1351) in lagen, zodat raket en rook los kunnen bewegen */}
+              <div className="absolute top-0 h-full" style={{ left: "-58.22%", width: "158.24%" }}>
+                <img
+                  src={asset("segmenten-wolken-wit.png")}
+                  alt=""
+                  className={`absolute max-w-none ${styles.wolkWit}`}
+                  style={{ left: "45.0833%", top: "63.6565%", width: "54.9167%", height: "36.3435%" }}
+                />
+                <img
+                  src={asset("segmenten-wolken-blauw.png")}
+                  alt=""
+                  className={`absolute max-w-none ${styles.wolkBlauw}`}
+                  style={{ left: "45.0833%", top: "63.6565%", width: "54.9167%", height: "36.3435%" }}
+                />
+                <div
+                  className={`absolute ${styles.vlucht}`}
+                  style={{ left: "81.9167%", top: "4.7372%", width: "10.1667%", height: "61.2879%" }}
+                >
+                  <img
+                    src={asset("segmenten-uitlaat.png")}
+                    alt=""
+                    className={`absolute max-w-none ${styles.uitlaat}`}
+                    style={{ left: "24.1803%", top: "46.0145%", width: "55.3279%", height: "53.9855%" }}
+                  />
+                  <img
+                    src={asset("segmenten-raket.png")}
+                    alt=""
+                    className="absolute left-0 top-0 max-w-none"
+                    style={{ width: "100%", height: "46.1353%" }}
+                  />
+                </div>
+              </div>
             </div>
             <div className="absolute" style={{ left: d.b1[0], top: d.b1[1], width: d.b1[2], height: d.b1[2] }}>
               <div className="absolute inset-[-3.33%]">
