@@ -1,14 +1,14 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="940" height="940" viewBox="0 0 940 940" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="Gloed" opacity="0.35" filter="url(#filter0_f_0_92)">
-<circle cx="470" cy="470" r="310" fill="url(#paint0_linear_0_92)"/>
+<g id="Gloed" opacity="0.35" filter="url(#filter0_f_0_13)">
+<path d="M780 470C780 641.208 641.208 780 470 780C298.792 780 160 641.208 160 470C160 298.792 298.792 160 470 160C641.208 160 780 298.792 780 470Z" fill="url(#paint0_linear_0_13)"/>
 </g>
 <defs>
-<filter id="filter0_f_0_92" x="0" y="0" width="940" height="940" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="filter0_f_0_13" x="0" y="0" width="940" height="940" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feFlood flood-opacity="0" result="BackgroundImageFix"/>
 <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
-<feGaussianBlur stdDeviation="80" result="effect1_foregroundBlur_0_92"/>
+<feGaussianBlur stdDeviation="80" result="effect1_foregroundBlur_0_13"/>
 </filter>
-<linearGradient id="paint0_linear_0_92" x1="160" y1="474.247" x2="780" y2="474.247" gradientUnits="userSpaceOnUse">
+<linearGradient id="paint0_linear_0_13" x1="542" y1="452.246" x2="1162" y2="452.246" gradientUnits="userSpaceOnUse">
 <stop stop-color="#EE7203"/>
 <stop offset="1" stop-color="#D93B09"/>
 </linearGradient>

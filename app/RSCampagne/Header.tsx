@@ -1,13 +1,18 @@
-import { CONTAINER, asset } from "./stijl";
+import { CONTAINER_HEADER as CONTAINER, asset } from "./stijl";
 
 const NAV_ITEM = "flex items-start p-[10px] text-base leading-[18px] text-black";
 
 function Vink() {
   return (
-    <span className="relative h-[10px] w-[14px] shrink-0">
-      <span className="absolute inset-[-10%_-7.14%]">
+    <span className="relative h-[10px] w-[3px] shrink-0 min-[1800px]:w-[14px]">
+      <span className="absolute inset-[-10%_-7.14%] hidden min-[1800px]:block">
         <img src={asset("vink.svg")} alt="" className="block size-full max-w-none" />
       </span>
+      <img
+        src={asset("vink-md.svg")}
+        alt=""
+        className="absolute left-1/2 top-1/2 block h-3 w-[3px] max-w-none -translate-x-1/2 -translate-y-1/2 min-[1800px]:hidden"
+      />
     </span>
   );
 }
@@ -26,7 +31,7 @@ export default function Header() {
   return (
     <header className="relative">
       {/* Bovenbalk: USP's links, secundaire links rechts */}
-      <div className="relative z-10 hidden h-[38px] border-b border-solid border-[#e9e9e9] bg-white min-[1100px]:block">
+      <div className="relative z-10 hidden h-[38px] border-b border-solid border-[#e9e9e9] bg-white min-[1240px]:block">
         <div className={`${CONTAINER} flex h-full items-center justify-between`}>
           <ul className="flex items-center gap-10">
             {[
