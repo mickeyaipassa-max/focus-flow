@@ -88,18 +88,19 @@ const KETEN = [
 /**
  * Extra statussen die steeds even in beeld komen en weer verdwijnen. Per plek
  * (x, y) wisselen er meerdere af: `d` is de startvertraging in seconden; twee
- * statussen op dezelfde plek staan 7s uit elkaar. Zet de teksten kort, zodat
+ * statussen op dezelfde plek staan 7s uit elkaar en alle starttijden liggen
+ * 1,75s van elkaar, zodat er steeds ongeveer twee tegelijk in beeld zijn. Zet de teksten kort, zodat
  * ze niet over de keten heen lopen.
  */
 const EXTRA = [
-  { tekst: "Referentie gevraagd", kleur: WIT, x: 270, y: 448, d: 4 },
-  { tekst: "Gesprek gepland", kleur: ZACHT, x: 270, y: 448, d: 11 },
-  { tekst: "Reageert niet", kleur: ZACHT, x: 1110, y: 452, d: 6 },
-  { tekst: "Wacht op budget", kleur: WIT, x: 1110, y: 452, d: 13 },
-  { tekst: "Interesse", kleur: WIT, x: 1870, y: 345, d: 8 },
-  { tekst: "Afspraak", kleur: ZACHT, x: 1870, y: 345, d: 15 },
-  { tekst: "Vacature opent", kleur: ZACHT, x: 640, y: 285, d: 10 },
-  { tekst: "Netwerk uitgebreid", kleur: WIT, x: 640, y: 285, d: 17 },
+  { tekst: "Referentie gevraagd", kleur: WIT, x: 270, y: 448, d: 3 },
+  { tekst: "Gesprek gepland", kleur: ZACHT, x: 270, y: 448, d: 10 },
+  { tekst: "Reageert niet", kleur: ZACHT, x: 1110, y: 452, d: 4.75 },
+  { tekst: "Wacht op budget", kleur: WIT, x: 1110, y: 452, d: 11.75 },
+  { tekst: "Interesse", kleur: WIT, x: 1870, y: 345, d: 6.5 },
+  { tekst: "Afspraak", kleur: ZACHT, x: 1870, y: 345, d: 13.5 },
+  { tekst: "Vacature opent", kleur: ZACHT, x: 640, y: 285, d: 8.25 },
+  { tekst: "Netwerk uitgebreid", kleur: WIT, x: 640, y: 285, d: 15.25 },
 ];
 
 /** Seconden als CSS-waarde; en een stijlobject met CSS-variabelen. */
