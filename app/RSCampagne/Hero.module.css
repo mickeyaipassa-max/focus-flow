@@ -10,14 +10,9 @@
     puls 6.6s ease-in-out var(--p, 0s) infinite;
 }
 
-/* Pijl wordt van links naar rechts "getekend" (eenmalig). */
-.pijl {
-  animation: tekenen 0.4s ease-out var(--d, 0s) backwards;
-}
-
 /* Extra statussen komen en gaan: in beeld, even blijven staan, weer weg. */
 .extra {
-  animation: komt 14s ease-in-out var(--d, 0s) infinite backwards;
+  animation: komt 21s ease-in-out var(--d, 0s) infinite backwards;
 }
 
 @keyframes binnen {
@@ -42,18 +37,10 @@
   }
 }
 
-@keyframes tekenen {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
+/* Percentages horen bij een cyclus van 21s: ~0,6s erin, tot ~3,6s zichtbaar, ~4,2s weg. */
 @keyframes komt {
   0%,
-  30%,
+  20%,
   100% {
     opacity: 0;
   }
@@ -61,13 +48,13 @@
     translate: 0 12px;
     scale: 0.9;
   }
-  4%,
-  26% {
+  3%,
+  17% {
     opacity: 1;
     translate: 0 0;
     scale: 1;
   }
-  30% {
+  20% {
     translate: 0 -10px;
     scale: 0.95;
   }
@@ -77,8 +64,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .status,
-  .pijl {
+  .status {
     animation: none;
   }
   .extra {
