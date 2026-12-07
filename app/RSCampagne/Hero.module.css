@@ -3,6 +3,38 @@
  * Per element stuurt `--d` de startvertraging en `--p` de vertraging van de puls.
  */
 
+/*
+ * Rij vanaf de onderkant: de onderste rij (--rij: 0) eindigt 72px boven de
+ * onderkant van de sectie, elke rij erboven schuift een kaartjeshoogte plus
+ * 14px op. `--s` is de schaal van het podium (zie Stage.tsx): maten in
+ * schermpixels worden daardoor gedeeld, kaartjes op vaste schermmaat (onder
+ * 1800px) zijn ~44px hoog, in het 2100-frame 47px. Onder 1240px is het podium
+ * te laag voor 72px marge; daar volstaat 12px.
+ */
+.rij {
+  --mr: 72px;
+  --ch: calc(44px / var(--s, 1));
+  --b: calc(var(--mr) / var(--s, 1) + var(--rij, 0) * (var(--ch) + 14px / var(--s, 1)));
+  bottom: min(var(--b), calc(100% - var(--ch)));
+}
+
+/* Startpunt van de keten (40px): verticaal gecentreerd op het eerste kaartje. */
+.punt {
+  bottom: min(calc(var(--b) + (var(--ch) - 40px) / 2), calc(100% - var(--ch)));
+}
+
+@media (min-width: 1800px) {
+  .rij {
+    --ch: 47px;
+  }
+}
+
+@media (max-width: 1239px) {
+  .rij {
+    --mr: 12px;
+  }
+}
+
 /* Keten: kaartje verschijnt (eenmalig), daarna loopt er een puls doorheen. */
 .status {
   animation:

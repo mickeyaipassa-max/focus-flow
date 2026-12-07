@@ -56,15 +56,20 @@ const WIT = "bg-white text-[#1d1d1d]";
 const ZACHT = "bg-[#fff2e9] text-[#fc682e]";
 
 /**
+ * Alle statussen staan in rijen vanaf de onderkant van de hero (`rij` 0 is de
+ * onderste): de onderste rij eindigt altijd 72px boven de onderkant van de
+ * sectie, de rijen erboven volgen daar met een vaste tussenruimte op (zie
+ * `.rij` in Hero.module.css). Zo vallen ze op elke schermbreedte binnen beeld.
+ *
  * De keten, in volgorde van links naar rechts. Voeg een regel toe of haal er
  * een weg; de animatie (verschijnen, puls) volgt vanzelf.
  */
 const KETEN = [
-  { tekst: "Weer bij nul beginnen", kleur: "bg-black text-white", x: 230, y: 839 - Y0 },
-  { tekst: "Benaderd", kleur: WIT, x: 720, y: 919 - Y0 },
-  { tekst: "Timing klopt nog niet", kleur: ZACHT, x: 1000, y: 839 - Y0 },
-  { tekst: "Warm contact", kleur: "bg-[#ee7203] text-white", x: 1440, y: 919 - Y0 },
-  { tekst: "Opnieuw in beeld", kleur: "bg-[#fc682e] text-white", x: 1720, y: 769 - Y0 },
+  { tekst: "Weer bij nul beginnen", kleur: "bg-black text-white", x: 230, rij: 1 },
+  { tekst: "Benaderd", kleur: WIT, x: 720, rij: 0 },
+  { tekst: "Timing klopt nog niet", kleur: ZACHT, x: 1000, rij: 1 },
+  { tekst: "Warm contact", kleur: "bg-[#ee7203] text-white", x: 1440, rij: 0 },
+  { tekst: "Opnieuw in beeld", kleur: "bg-[#fc682e] text-white", x: 1720, rij: 2 },
 ];
 
 /**
@@ -73,27 +78,29 @@ const KETEN = [
  * alle chips staan even ver uit elkaar binnen één cyclus (CYCLUS, gelijk aan de
  * duur van `komt` in Hero.module.css). Zet chips op dezelfde plek minstens
  * 5s uit elkaar (dus bij 11 chips: niet meer dan drie per plek, niet direct na
- * elkaar) en houd de teksten kort, zodat ze niet over de keten heen lopen.
+ * elkaar). Houd de teksten kort, zodat ze niet over de keten of de plek ernaast
+ * heen lopen: plek 0, 1 en 2 vragen kortere teksten dan plek 3 en 4.
  */
 const CYCLUS = 21;
 const PLEKKEN = [
-  { x: 270, y: 448 },
-  { x: 1110, y: 452 },
-  { x: 1870, y: 345 },
-  { x: 640, y: 285 },
+  { x: 60, rij: 0 },
+  { x: 1010, rij: 0 },
+  { x: 1650, rij: 1 },
+  { x: 640, rij: 2 },
+  { x: 60, rij: 2 },
 ];
 const EXTRA = [
+  { tekst: "Kandidaat niet bereikbaar", kleur: WIT, plek: 3 },
   { tekst: "Referentie gevraagd", kleur: WIT, plek: 0 },
   { tekst: "Reageert niet", kleur: ZACHT, plek: 1 },
-  { tekst: "Interesse", kleur: WIT, plek: 2 },
-  { tekst: "Vacature opent", kleur: ZACHT, plek: 3 },
-  { tekst: "Kandidaat niet bereikbaar", kleur: WIT, plek: 0 },
-  { tekst: "Wacht op budget", kleur: WIT, plek: 1 },
   { tekst: "Afspraak", kleur: ZACHT, plek: 2 },
   { tekst: "Zelfde profiel, nieuwe zoektocht", kleur: ZACHT, plek: 3 },
+  { tekst: "Netwerk uitgebreid", kleur: WIT, plek: 4 },
   { tekst: "Gesprek gepland", kleur: ZACHT, plek: 0 },
-  { tekst: "Vacature staat open, netwerk leeg", kleur: WIT, plek: 1 },
-  { tekst: "Netwerk uitgebreid", kleur: WIT, plek: 2 },
+  { tekst: "Interesse", kleur: WIT, plek: 1 },
+  { tekst: "Vacature staat open, netwerk leeg", kleur: WIT, plek: 3 },
+  { tekst: "Wacht op budget", kleur: WIT, plek: 2 },
+  { tekst: "Vacature opent", kleur: ZACHT, plek: 4 },
 ];
 
 /** Seconden als CSS-waarde; en een stijlobject met CSS-variabelen. */
@@ -137,18 +144,18 @@ export default function Hero() {
           <img
             src={asset("start.svg")}
             alt=""
-            className={`absolute size-[40px] ${styles.status}`}
-            style={vars({ left: "90px", top: `${842 - Y0}px`, "--p": sec(2.7) })}
+            className={`absolute size-[40px] ${styles.rij} ${styles.punt} ${styles.status}`}
+            style={vars({ left: "90px", "--rij": "1", "--p": sec(2.7) })}
           />
           <Teamfoto foto={FOTOS.t1} />
 
           {KETEN.map((k, i) => (
             <span
               key={k.tekst}
-              className={`${LABEL} ${k.kleur} ${styles.status}`}
+              className={`${LABEL} ${k.kleur} ${styles.rij} ${styles.status}`}
               style={vars({
                 left: `${k.x}px`,
-                top: `${k.y}px`,
+                "--rij": String(k.rij),
                 "--d": sec(0.5 + 0.6 * i),
                 "--p": sec(3.8 + 1.1 * i),
               })}
@@ -161,10 +168,10 @@ export default function Hero() {
             <span
               key={e.tekst}
               aria-hidden
-              className={`${LABEL} ${e.kleur} ${styles.extra}`}
+              className={`${LABEL} ${e.kleur} ${styles.rij} ${styles.extra}`}
               style={vars({
                 left: `${PLEKKEN[e.plek].x}px`,
-                top: `${PLEKKEN[e.plek].y}px`,
+                "--rij": String(PLEKKEN[e.plek].rij),
                 "--d": sec(3 + (i * CYCLUS) / EXTRA.length),
               })}
             >
