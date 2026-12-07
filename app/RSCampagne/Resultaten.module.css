@@ -1,0 +1,91 @@
+/*
+ * Oplopende cijfers en grafieken in Resultaten: pure CSS-transities. Alles
+ * staat op 0 tot de sectie `data-aan` krijgt (zie Onthul.tsx). Per element
+ * regelt `--v` de vertraging; `--tot`, `--w`, `--h` zijn de eindwaarden.
+ */
+
+@property --n {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --hoek {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+/* Cijfer: telt op van 0 tot --tot; --na is het achtervoegsel (+, %, /53). */
+.tel {
+  --n: 0;
+  counter-reset: n var(--n);
+  transition: --n 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--v, 0s);
+}
+.tel::after {
+  content: counter(n) var(--na, "");
+}
+[data-aan] .tel {
+  --n: var(--tot);
+}
+
+/* Horizontale balk vult zich tot --w. */
+.balk {
+  width: 0;
+  transition: width 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) var(--v, 0s);
+}
+[data-aan] .balk {
+  width: var(--w);
+}
+
+/* Staafje groeit omhoog tot --h. */
+.staaf {
+  height: 0;
+  transition: height 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) var(--v, 0s);
+}
+[data-aan] .staaf {
+  height: var(--h);
+}
+
+/* Halve cirkel: de gekleurde boog loopt open van links naar rechts. */
+.vul {
+  --hoek: 0deg;
+  -webkit-mask-image: conic-gradient(from -90deg at 50% 100%, #000 var(--hoek), transparent 0);
+  mask-image: conic-gradient(from -90deg at 50% 100%, #000 var(--hoek), transparent 0);
+  transition: --hoek 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--v, 0s);
+}
+[data-aan] .vul {
+  --hoek: 154deg;
+}
+
+/* Avatars poppen even op. */
+.pop {
+  scale: 0;
+  transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.4) var(--v, 0s);
+}
+[data-aan] .pop {
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tel {
+    --n: var(--tot);
+    transition: none;
+  }
+  .balk {
+    width: var(--w);
+    transition: none;
+  }
+  .staaf {
+    height: var(--h);
+    transition: none;
+  }
+  .vul {
+    --hoek: 154deg;
+    transition: none;
+  }
+  .pop {
+    scale: 1;
+    transition: none;
+  }
+}

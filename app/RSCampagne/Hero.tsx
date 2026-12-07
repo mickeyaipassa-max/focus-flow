@@ -44,24 +44,6 @@ function Teamfoto({ foto }: { foto: Foto }) {
   );
 }
 
-type Pijl = {
-  naam: string;
-  x: number;
-  y: number;
-  b: number;
-  h: number;
-  /** inset van de afbeelding binnen het (lijn)kader, zoals Figma 'm levert */
-  inset: string;
-};
-
-const PIJLEN: Pijl[] = [
-  { naam: "pijl-1.svg", x: 130, y: 862.5, b: 92, h: 0, inset: "-14.73px -2.17% -14.73px 0" },
-  { naam: "pijl-2.svg", x: 521, y: 862.5, b: 239, h: 48.5, inset: "-4.12% -6.16% -4.12% 0" },
-  { naam: "pijl-3.svg", x: 867, y: 894, b: 193, h: 48.5, inset: "-4.12% -7.63% -4.12% 0" },
-  { naam: "pijl-4.svg", x: 1281, y: 862.5, b: 219, h: 48.5, inset: "-4.12% -6.73% -4.12% 0" },
-  { naam: "pijl-5.svg", x: 1646, y: 824, b: 194, h: 118.5, inset: "-1.69% -7.59% -1.69% 0" },
-];
-
 /**
  * Labels: in het 2100-frame 19px (schalen mee met het podium); in de frames
  * 1440 en 1240 staan ze op vaste schermmaat (16px, padding 20/12, radius 8),
@@ -75,10 +57,10 @@ const ZACHT = "bg-[#fff2e9] text-[#fc682e]";
 
 /**
  * De keten, in volgorde van links naar rechts. Voeg een regel toe of haal er
- * een weg; de animatie (verschijnen, pijl tekenen, puls) volgt vanzelf.
+ * een weg; de animatie (verschijnen, puls) volgt vanzelf.
  */
 const KETEN = [
-  { tekst: "Functiegroep in kaart", kleur: "bg-black text-white", x: 230, y: 839 - Y0 },
+  { tekst: "Weer bij nul beginnen", kleur: "bg-black text-white", x: 230, y: 839 - Y0 },
   { tekst: "Benaderd", kleur: WIT, x: 720, y: 919 - Y0 },
   { tekst: "Timing klopt nog niet", kleur: ZACHT, x: 1000, y: 839 - Y0 },
   { tekst: "Warm contact", kleur: "bg-[#ee7203] text-white", x: 1440, y: 919 - Y0 },
@@ -86,21 +68,32 @@ const KETEN = [
 ];
 
 /**
- * Extra statussen die steeds even in beeld komen en weer verdwijnen. Per plek
- * (x, y) wisselen er meerdere af: `d` is de startvertraging in seconden; twee
- * statussen op dezelfde plek staan 7s uit elkaar en alle starttijden liggen
- * 1,75s van elkaar, zodat er steeds ongeveer twee tegelijk in beeld zijn. Zet de teksten kort, zodat
- * ze niet over de keten heen lopen.
+ * Extra statussen die steeds even in beeld komen en weer verdwijnen. Per chip
+ * kies je de plek (`plek`, een index in PLEKKEN); de starttijd volgt vanzelf:
+ * alle chips staan even ver uit elkaar binnen één cyclus (CYCLUS, gelijk aan de
+ * duur van `komt` in Hero.module.css). Zet chips op dezelfde plek minstens
+ * 5s uit elkaar (dus bij 11 chips: niet meer dan drie per plek, niet direct na
+ * elkaar) en houd de teksten kort, zodat ze niet over de keten heen lopen.
  */
+const CYCLUS = 21;
+const PLEKKEN = [
+  { x: 270, y: 448 },
+  { x: 1110, y: 452 },
+  { x: 1870, y: 345 },
+  { x: 640, y: 285 },
+];
 const EXTRA = [
-  { tekst: "Referentie gevraagd", kleur: WIT, x: 270, y: 448, d: 3 },
-  { tekst: "Gesprek gepland", kleur: ZACHT, x: 270, y: 448, d: 10 },
-  { tekst: "Reageert niet", kleur: ZACHT, x: 1110, y: 452, d: 4.75 },
-  { tekst: "Wacht op budget", kleur: WIT, x: 1110, y: 452, d: 11.75 },
-  { tekst: "Interesse", kleur: WIT, x: 1870, y: 345, d: 6.5 },
-  { tekst: "Afspraak", kleur: ZACHT, x: 1870, y: 345, d: 13.5 },
-  { tekst: "Vacature opent", kleur: ZACHT, x: 640, y: 285, d: 8.25 },
-  { tekst: "Netwerk uitgebreid", kleur: WIT, x: 640, y: 285, d: 15.25 },
+  { tekst: "Referentie gevraagd", kleur: WIT, plek: 0 },
+  { tekst: "Reageert niet", kleur: ZACHT, plek: 1 },
+  { tekst: "Interesse", kleur: WIT, plek: 2 },
+  { tekst: "Vacature opent", kleur: ZACHT, plek: 3 },
+  { tekst: "Kandidaat niet bereikbaar", kleur: WIT, plek: 0 },
+  { tekst: "Wacht op budget", kleur: WIT, plek: 1 },
+  { tekst: "Afspraak", kleur: ZACHT, plek: 2 },
+  { tekst: "Zelfde profiel, nieuwe zoektocht", kleur: ZACHT, plek: 3 },
+  { tekst: "Gesprek gepland", kleur: ZACHT, plek: 0 },
+  { tekst: "Vacature staat open, netwerk leeg", kleur: WIT, plek: 1 },
+  { tekst: "Netwerk uitgebreid", kleur: WIT, plek: 2 },
 ];
 
 /** Seconden als CSS-waarde; en een stijlobject met CSS-variabelen. */
@@ -147,25 +140,6 @@ export default function Hero() {
             className={`absolute size-[40px] ${styles.status}`}
             style={vars({ left: "90px", top: `${842 - Y0}px`, "--p": sec(2.7) })}
           />
-          {PIJLEN.map((p, i) => (
-            <div
-              key={p.naam}
-              className="absolute"
-              style={{ left: p.x, top: p.y - Y0, width: p.b, height: p.h }}
-            >
-              <div
-                className={`absolute ${styles.pijl}`}
-                style={vars({ inset: p.inset, "--d": sec(0.2 + 0.6 * i) })}
-              >
-                <img
-                  src={asset(p.naam)}
-                  alt=""
-                  className="block size-full max-w-none"
-                />
-              </div>
-            </div>
-          ))}
-
           <Teamfoto foto={FOTOS.t1} />
 
           {KETEN.map((k, i) => (
@@ -183,12 +157,16 @@ export default function Hero() {
             </span>
           ))}
 
-          {EXTRA.map((e) => (
+          {EXTRA.map((e, i) => (
             <span
               key={e.tekst}
               aria-hidden
               className={`${LABEL} ${e.kleur} ${styles.extra}`}
-              style={vars({ left: `${e.x}px`, top: `${e.y}px`, "--d": sec(e.d) })}
+              style={vars({
+                left: `${PLEKKEN[e.plek].x}px`,
+                top: `${PLEKKEN[e.plek].y}px`,
+                "--d": sec(3 + (i * CYCLUS) / EXTRA.length),
+              })}
             >
               {e.tekst}
             </span>

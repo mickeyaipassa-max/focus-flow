@@ -1,4 +1,7 @@
+import type { CSSProperties } from "react";
+import Onthul from "./Onthul";
 import Stage from "./Stage";
+import styles from "./Resultaten.module.css";
 import { CONTAINER_WIDE, VERLOOP, asset } from "./stijl";
 
 const GLAS_DONKER =
@@ -46,6 +49,24 @@ function pos(k: { l: number; t: number; w: number; h: number }) {
   return { left: k.l, top: k.t, width: k.w, height: k.h };
 }
 
+/** Cijfer dat oploopt van 0 tot `waarde`; `na` is het achtervoegsel, `v` de vertraging in seconden. */
+function Tel({ waarde, na = "", v = 0, className }: { waarde: number; na?: string; v?: number; className?: string }) {
+  return (
+    <span className={className}>
+      <span className="sr-only">
+        {waarde}
+        {na}
+      </span>
+      <span
+        aria-hidden
+        data-tel
+        className={styles.tel}
+        style={{ "--tot": waarde, "--na": JSON.stringify(na), "--v": `${v}s` } as CSSProperties}
+      />
+    </span>
+  );
+}
+
 function Dashboard({ v }: { v: "lg" | "md" }) {
   const m = MAAT[v];
   const lg = v === "lg";
@@ -83,12 +104,13 @@ function Dashboard({ v }: { v: "lg" | "md" }) {
           <div key={r.label} className="flex flex-col gap-[10px]">
             <div className="flex items-center justify-between whitespace-nowrap">
               <span className={`${DIM} ${lg ? "text-[15px]" : "text-[16px]"}`}>{r.label}</span>
-              <span className="text-[18px] font-bold leading-[normal]">{r.waarde}</span>
+              <Tel waarde={r.waarde} v={0.15 * i} className="text-[18px] font-bold leading-[normal]" />
             </div>
             <div className="h-[10px] overflow-clip rounded-full bg-white/10">
               <div
-                className={`h-[10px] rounded-full ${VERLOOP}`}
-                style={{ width: m.connex.balken[i] }}
+                data-bar
+                className={`h-[10px] rounded-full ${VERLOOP} ${styles.balk}`}
+                style={{ "--w": `${m.connex.balken[i]}px`, "--v": `${0.15 * i}s` } as CSSProperties}
               />
             </div>
           </div>
@@ -110,7 +132,7 @@ function Dashboard({ v }: { v: "lg" | "md" }) {
         <div className="flex flex-col gap-[6px] rounded-[20px] bg-white/[0.06] p-[22px] leading-[normal]">
           <p className="whitespace-nowrap text-sm font-medium">De uitdaging bij Connex</p>
           <p className="flex items-baseline gap-[10px]">
-            <span className="text-[44px] font-bold tracking-[-1.32px] text-[#fc682e]">12+</span>
+            <Tel waarde={12} na="+" v={0.7} className="text-[44px] font-bold tracking-[-1.32px] text-[#fc682e]" />
             <span className={`font-medium ${lg ? "text-[15px]" : "text-[16px]"}`}>
               vacatures tegelijk open
             </span>
@@ -122,10 +144,24 @@ function Dashboard({ v }: { v: "lg" | "md" }) {
       <article className={`${GLAS_DONKER} flex flex-col justify-between`} style={pos(m.vaste)}>
         <p className={`text-[17px] ${DIM}`}>Openbaar Ministerie</p>
         <div className="flex items-end justify-between">
-          <span className="text-[72px] font-bold leading-[normal] tracking-[-2.16px]">2</span>
+          <Tel waarde={2} v={0.3} className="text-[72px] font-bold leading-[normal] tracking-[-2.16px]" />
           <span className="flex">
-            <img src={asset("avatar-1.png")} alt="" width={60} height={60} className="mr-[-14px] size-[60px]" />
-            <img src={asset("avatar-2.png")} alt="" width={60} height={60} className="size-[60px]" />
+            <img
+              src={asset("avatar-1.png")}
+              alt=""
+              width={60}
+              height={60}
+              className={`mr-[-14px] size-[60px] ${styles.pop}`}
+              style={{ "--v": "0.5s" } as CSSProperties}
+            />
+            <img
+              src={asset("avatar-2.png")}
+              alt=""
+              width={60}
+              height={60}
+              className={`size-[60px] ${styles.pop}`}
+              style={{ "--v": "0.65s" } as CSSProperties}
+            />
           </span>
         </div>
         <p className={`whitespace-nowrap font-medium leading-[normal] ${lg ? "text-[15px]" : "text-[16px]"}`}>
@@ -139,16 +175,26 @@ function Dashboard({ v }: { v: "lg" | "md" }) {
       <article className={`${GLAS_DONKER} flex flex-col justify-between`} style={pos(m.thermo)}>
         <p className={`text-[17px] ${DIM}`}>ThermoSolutions</p>
         <div className="flex items-end justify-between">
-          <span
+          <Tel
+            waarde={20}
+            na="+"
+            v={0.4}
             className={`font-bold leading-[normal] ${lg ? "text-[72px] tracking-[-2.16px]" : "text-[60px] tracking-[-1.8px]"}`}
-          >
-            20+
-          </span>
+          />
           <span aria-hidden className="flex items-end gap-2">
             {[20, 32, 26, 44].map((h, i) => (
-              <span key={i} className="w-3 rounded-md bg-white/25" style={{ height: h }} />
+              <span
+                key={i}
+                data-staaf
+                className={`w-3 rounded-md bg-white/25 ${styles.staaf}`}
+                style={{ "--h": `${h}px`, "--v": `${0.4 + 0.12 * i}s` } as CSSProperties}
+              />
             ))}
-            <span className={`h-[60px] w-3 rounded-md ${VERLOOP}`} />
+            <span
+              data-staaf
+              className={`w-3 rounded-md ${VERLOOP} ${styles.staaf}`}
+              style={{ "--h": "60px", "--v": "0.88s" } as CSSProperties}
+            />
           </span>
         </div>
         <p className={`whitespace-nowrap font-medium leading-[normal] ${lg ? "text-[15px]" : "text-[14px]"}`}>
@@ -169,7 +215,7 @@ function Dashboard({ v }: { v: "lg" | "md" }) {
         <p
           className={`font-bold leading-[normal] ${lg ? "whitespace-nowrap text-[50px] tracking-[-1.5px]" : "w-[230px] text-[40px] tracking-[-1.2px]"}`}
         >
-          Ruim 3 jaar
+          Ruim <Tel waarde={3} v={0.6} /> jaar
         </p>
         <p
           className={`font-medium leading-[normal] text-[rgba(255,255,255,0.85)] ${lg ? "text-[15px]" : "w-[230px] text-[16px]"}`}
@@ -184,27 +230,35 @@ function Dashboard({ v }: { v: "lg" | "md" }) {
           <p className={`whitespace-nowrap font-medium leading-[normal] text-[#ee7203] ${lg ? "text-[17px]" : "text-[15px]"}`}>
             Connex · kandidaten op gesprek
           </p>
-          <p
+          <Tel
+            waarde={85}
+            na="%"
+            v={0.5}
             className={`font-bold leading-[normal] ${lg ? "text-[80px] tracking-[-3.2px]" : "text-[68px] tracking-[-2.72px]"}`}
-          >
-            85%
-          </p>
+          />
           <p className={`leading-[1.5] ${lg ? "w-[330px] text-[15px]" : "w-[244px] text-[16px]"}`}>
             45 van de 53 kandidaten die we voorstelden, gingen door naar een gesprek.
           </p>
         </div>
         <div className="relative h-[180px] shrink-0 overflow-clip" style={{ width: m.gauge.wrapW }}>
           <img
-            src={asset("gauge.svg")}
+            src={asset("gauge-spoor.svg")}
             alt=""
             className="absolute top-[10px] max-w-none"
             style={{ left: m.gauge.l, width: m.gauge.w, height: m.gauge.h }}
+          />
+          <img
+            data-gauge
+            src={asset("gauge-vul.svg")}
+            alt=""
+            className={`absolute top-[10px] max-w-none ${styles.vul}`}
+            style={{ left: m.gauge.l, width: m.gauge.w, height: m.gauge.h, "--v": "0.5s" } as CSSProperties}
           />
           <p
             className="absolute top-[144px] -translate-x-1/2 whitespace-nowrap text-[30px] font-bold leading-[normal]"
             style={{ left: m.gauge.labelL }}
           >
-            45/53
+            <Tel waarde={45} na="/53" v={0.5} />
           </p>
         </div>
       </article>
@@ -230,10 +284,14 @@ function Dashboard({ v }: { v: "lg" | "md" }) {
 
 export default function Resultaten() {
   return (
-    <section
+    <Onthul
       id="resultaten"
       className="relative overflow-hidden bg-linear-to-b from-black via-[#160904] via-55% to-[#3a1607] py-[72px] text-white"
     >
+      {/* Zonder JavaScript direct de eindstand tonen */}
+      <noscript>
+        <style>{`[data-tel]{--n:var(--tot)!important}[data-bar]{width:var(--w)!important}[data-staaf]{height:var(--h)!important}[data-gauge]{--hoek:154deg!important}`}</style>
+      </noscript>
       <div className={`${CONTAINER_WIDE} flex flex-col gap-6`}>
         <div className="flex flex-col items-start gap-4">
           <p className="flex items-center gap-[10px] rounded-full border border-solid border-white bg-white/80 px-4 py-2 text-base font-semibold leading-[normal] text-[#1d1d1d]">
@@ -253,6 +311,6 @@ export default function Resultaten() {
           <Dashboard v="md" />
         </div>
       </div>
-    </section>
+    </Onthul>
   );
 }
