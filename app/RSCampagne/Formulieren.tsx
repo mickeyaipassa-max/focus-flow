@@ -86,7 +86,7 @@ export default function Formulieren() {
       <form
         id="functiegroepkaart"
         onSubmit={onSubmit}
-        className="flex min-w-0 flex-1 flex-col gap-8 self-stretch overflow-clip rounded-[32px] bg-[#fff2e9] p-8 shadow-[0_30px_60px_rgba(0,0,0,0.08)] min-[1240px]:p-[56px]"
+        className="flex min-w-0 flex-1 flex-col gap-8 self-stretch overflow-clip rounded-[32px] bg-white p-8 shadow-[0_30px_60px_rgba(0,0,0,0.08)] min-[1240px]:p-[56px]"
       >
         <span className={BADGE}>Zelf aan de slag met een invulkaart</span>
         <div className="flex flex-col gap-[14px]">
