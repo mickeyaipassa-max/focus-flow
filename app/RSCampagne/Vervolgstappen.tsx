@@ -3,7 +3,7 @@ import { CONTAINER_HEADER } from "./stijl";
 
 export default function Vervolgstappen() {
   return (
-    <section id="vervolgstappen" className="bg-white py-[140px]">
+    <section id="vervolgstappen" className="bg-linear-to-r from-[#fffaf3] to-[#ffe6d3] py-[140px]">
       <div className={`${CONTAINER_HEADER} flex flex-col gap-16`}>
         <div className="flex flex-col gap-5">
           <p className="text-[22px] font-semibold leading-[normal] text-[#fc682e]">
