@@ -13,6 +13,7 @@ import { CardContact } from "@/components/CardContact";
 import { Footer, type FooterColumn } from "@/components/Footer";
 import {
   ACTUELE_POLISVOORWAARDEN_DOCS,
+  VERGELIJKINGSKAARTEN_DOCS,
   VERZEKERINGSKAARTEN_DOCS,
   actueleDocumentVoorModel,
   documentUrl,
@@ -270,6 +271,26 @@ export default function VoorwaardenPage() {
                 />
                 <LinkList title="Alle verzekeringskaarten" items={VERZEKERINGSKAARTEN} className="flex flex-col items-start gap-2" />
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Vergelijkingskaarten — Figma node 2112:2197: grijs vlak (#f6f6f7, 48px boven en onder), tekst en twee pdf-kaarten, 880px breed, 24px tussen tekst en kaarten. */}
+        <section id="vergelijkingskaarten" className="w-full scroll-mt-6 bg-[#f6f6f7] px-6 py-6 min-[600px]:px-12 min-[600px]:py-12 min-[900px]:px-16 min-[1200px]:px-32">
+          <div className="mx-auto max-w-[1200px]">
+            <div className="flex max-w-[880px] flex-col gap-4 min-[600px]:gap-6">
+              <div className="flex flex-col gap-3">
+                <h2 className="text-black text-[24px] leading-[1.3] min-[600px]:text-[32px]" style={{ fontFamily: "var(--font-memphis-medium)" }}>
+                  Vergelijkingskaarten
+                </h2>
+                <p className="text-black text-sm leading-[1.5] min-[600px]:text-lg" style={{ fontFamily: "var(--font-avenir-book)" }}>
+                  Als je bij a.s.r. een AOV afsluit zonder advies en hulp van een adviseur, dan betaal je bij de Basis AOV en de AOV van a.s.r. eenmalige afsluitkosten. Bij de AOV van a.s.r. betaal je daarnaast ook jaarlijks onderhoudskosten.
+                </p>
+                <p className="text-black text-sm leading-[1.5] min-[600px]:text-lg" style={{ fontFamily: "var(--font-avenir-book)" }}>
+                  In onze vergelijkingskaarten kun je zien hoe hoog deze kosten zijn en welke dienstverlening je van ons kunt verwachten.
+                </p>
+              </div>
+              <FileList items={VERGELIJKINGSKAARTEN_DOCS} tagLabel="PDF-document" className="flex w-full flex-col items-start gap-3" />
             </div>
           </div>
         </section>
