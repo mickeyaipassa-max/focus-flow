@@ -8,13 +8,24 @@
  * onderkant van de sectie, elke rij erboven schuift een kaartjeshoogte plus
  * 14px op. `--s` is de schaal van het podium (zie Stage.tsx): maten in
  * schermpixels worden daardoor gedeeld, kaartjes op vaste schermmaat (onder
- * 1800px) zijn ~44px hoog, in het 2100-frame 47px. Onder 1240px is het podium
- * te laag voor 72px marge; daar volstaat 12px.
+ * 1800px) zijn ~44px hoog (33px tot 719px), in het 2100-frame 47px. Het podium
+ * schaalt niet kleiner dan 0,5 (250px hoog), dus 72px marge past altijd.
  */
+.sectie {
+  --lf: 16px;
+}
+
+/* Tot 719px: kleinere kaartjes (12px tekst). */
+@media (max-width: 719px) {
+  .sectie {
+    --lf: 12px;
+  }
+}
+
 .rij {
   --mr: 72px;
-  --ch: calc(44px / var(--s, 1));
-  --b: calc(var(--mr) / var(--s, 1) + var(--rij, 0) * (var(--ch) + 14px / var(--s, 1)));
+  --ch: calc(var(--lf, 16px) * 2.75 / var(--s, 1));
+  --b: calc(var(--mr) / var(--s, 1) + var(--rij, 0) * (var(--ch) + var(--lf, 16px) * 0.875 / var(--s, 1)));
   bottom: min(var(--b), calc(100% - var(--ch)));
 }
 
@@ -26,12 +37,6 @@
 @media (min-width: 1800px) {
   .rij {
     --ch: 47px;
-  }
-}
-
-@media (max-width: 1239px) {
-  .rij {
-    --mr: 12px;
   }
 }
 

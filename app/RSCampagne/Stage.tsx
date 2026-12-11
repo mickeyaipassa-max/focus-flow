@@ -6,16 +6,20 @@ import { useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode }
  * Houdt een met absolute coördinaten opgebouwd ontwerp (zoals de teamfoto's
  * in de hero of het resultatendashboard) op de ontworpen verhoudingen: het
  * "podium" is `width` × `height` px groot en wordt verkleind zodra de
- * beschikbare breedte smaller is. Breder dan het ontwerp wordt gecentreerd.
+ * beschikbare breedte smaller is (tot `minSchaal`; daaronder wordt het podium
+ * links en rechts bijgesneden). Breder dan het ontwerp wordt gecentreerd.
  */
 export default function Stage({
   width,
   height,
+  minSchaal = 0,
   className = "",
   children,
 }: {
   width: number;
   height: number;
+  /** Ondergrens voor de schaal: smaller dan het ontwerp wordt het podium bijgesneden in plaats van verder verkleind. */
+  minSchaal?: number;
   className?: string;
   children: ReactNode;
 }) {
@@ -27,13 +31,13 @@ export default function Stage({
     if (!el) return;
     const meet = () => {
       if (el.clientWidth === 0) return; // verborgen variant (andere viewport)
-      setSchaal(Math.min(1, el.clientWidth / width));
+      setSchaal(Math.min(1, Math.max(minSchaal, el.clientWidth / width)));
     };
     meet();
     const waarnemer = new ResizeObserver(meet);
     waarnemer.observe(el);
     return () => waarnemer.disconnect();
-  }, [width]);
+  }, [width, minSchaal]);
 
   const s = schaal ?? 1;
 

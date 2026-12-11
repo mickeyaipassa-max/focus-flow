@@ -282,11 +282,140 @@ function Dashboard({ v }: { v: "lg" | "md" }) {
   );
 }
 
+
+const GLAS_FLOW =
+  "overflow-clip rounded-[28px] border border-solid border-white/[0.14] bg-white/[0.07] p-6 backdrop-blur-[15px] min-[720px]:p-[30px]";
+
+/**
+ * Dashboard onder 1240px (Figma "905 - 1239", "720 - 904", "719 -"): zelfde
+ * kaarten als het podium, maar in de normale stroom. De balken zijn percentages
+ * van de balkbreedte (318px in het ontwerp), twee kolommen vanaf 720px en één
+ * kolom daaronder.
+ */
+function DashboardStroom() {
+  const balkBreedte = MAAT.lg.connex.balken[0];
+  return (
+    <div className="flex flex-col gap-4 min-[720px]:gap-6">
+      <article className={`${GLAS_FLOW} flex flex-col gap-5 min-[720px]:gap-6`}>
+        <div className="flex items-center justify-between">
+          <h3 className="text-[24px] font-semibold leading-[normal] tracking-[-0.24px]">Connex</h3>
+          <span className="flex items-center gap-2 rounded-full bg-[rgba(252,104,46,0.2)] px-[14px] py-2 text-xs font-semibold leading-[normal] text-[#fc682e]">
+            <img src={asset("feather-briefcase.svg")} alt="" className="size-[14px]" />
+            Klantcase
+          </span>
+        </div>
+        <div className="flex flex-col gap-5 min-[720px]:grid min-[720px]:grid-cols-2 min-[720px]:gap-x-10 min-[720px]:gap-y-6">
+          {FUNNEL.map((r, i) => (
+            <div key={r.label} className="flex flex-col gap-[10px]">
+              <div className="flex items-center justify-between gap-3">
+                <span className={`${DIM} text-[15px]`}>{r.label}</span>
+                <Tel waarde={r.waarde} v={0.15 * i} className="text-[18px] font-bold leading-[normal]" />
+              </div>
+              <div className="h-[10px] overflow-clip rounded-full bg-white/10">
+                <div
+                  data-bar
+                  className={`h-[10px] rounded-full ${VERLOOP} ${styles.balk}`}
+                  style={{ "--w": `${(MAAT.lg.connex.balken[i] / balkBreedte) * 100}%`, "--v": `${0.15 * i}s` } as CSSProperties}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-col gap-5 min-[720px]:flex-row min-[720px]:items-stretch min-[720px]:gap-6">
+          <div className="flex flex-1 flex-col justify-end gap-[14px]">
+            <blockquote className="text-[16px] font-light italic leading-[1.4] min-[720px]:text-[18px]">
+              “Ik heb het gevoel dat ik een inhouse recruiter heb die echt voor ons werkt.”
+            </blockquote>
+            <p className={`${DIM} text-sm`}>Suzan Boshuizen · People &amp; Culture, Connex</p>
+          </div>
+          <div className="flex flex-col gap-[6px] rounded-[20px] bg-white/[0.06] p-[22px] leading-[normal] min-[720px]:w-[300px] min-[720px]:shrink-0">
+            <p className="text-sm font-medium">De uitdaging bij Connex</p>
+            <p className="flex items-baseline gap-[10px]">
+              <Tel waarde={12} na="+" v={0.7} className="text-[44px] font-bold tracking-[-1.32px] text-[#fc682e]" />
+              <span className="text-[15px] font-medium">vacatures tegelijk open</span>
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <div className="grid grid-cols-1 gap-4 min-[720px]:grid-cols-2 min-[720px]:gap-6">
+        <article className={`${GLAS_FLOW} flex min-h-[220px] flex-col justify-between gap-6`}>
+          <p className={`text-[17px] ${DIM}`}>Openbaar Ministerie</p>
+          <div className="flex items-end justify-between">
+            <Tel waarde={2} v={0.3} className="text-[72px] font-bold leading-[normal] tracking-[-2.16px]" />
+            <span className="flex">
+              <img src={asset("avatar-1.png")} alt="" width={60} height={60} className={`mr-[-14px] size-[60px] ${styles.pop}`} style={{ "--v": "0.5s" } as CSSProperties} />
+              <img src={asset("avatar-2.png")} alt="" width={60} height={60} className={`size-[60px] ${styles.pop}`} style={{ "--v": "0.65s" } as CSSProperties} />
+            </span>
+          </div>
+          <p className="text-[15px] font-medium leading-[normal]">Vaste sourcers die het team en de vacatures kennen</p>
+        </article>
+
+        <article className={`${GLAS_FLOW} flex min-h-[220px] flex-col justify-between gap-6`}>
+          <p className={`text-[17px] ${DIM}`}>ThermoSolutions</p>
+          <div className="flex items-end justify-between">
+            <Tel waarde={20} na="+" v={0.4} className="text-[60px] font-bold leading-[normal] tracking-[-1.8px]" />
+            <span aria-hidden className="flex items-end gap-2">
+              {[20, 32, 26, 44].map((h, i) => (
+                <span key={i} data-staaf className={`w-3 rounded-md bg-white/25 ${styles.staaf}`} style={{ "--h": `${h}px`, "--v": `${0.4 + 0.12 * i}s` } as CSSProperties} />
+              ))}
+              <span data-staaf className={`w-3 rounded-md ${VERLOOP} ${styles.staaf}`} style={{ "--h": "60px", "--v": "0.88s" } as CSSProperties} />
+            </span>
+          </div>
+          <p className="text-[15px] font-medium leading-[normal]">Nieuwe collega&apos;s in 6 maanden, zonder extra recruiters</p>
+        </article>
+
+        <article className={`${GLAS_FLOW} ${VERLOOP} flex min-h-[220px] flex-col justify-between gap-6`}>
+          <p className="text-[17px] font-medium leading-[normal] text-[rgba(255,255,255,0.85)]">Openbaar Ministerie</p>
+          <p className="whitespace-nowrap text-[44px] font-bold leading-[normal] tracking-[-1.32px] min-[720px]:text-[50px] min-[720px]:tracking-[-1.5px]">
+            Ruim <Tel waarde={3} v={0.6} /> jaar
+          </p>
+          <p className="text-[15px] font-medium leading-[normal] text-[rgba(255,255,255,0.85)]">
+            Samenwerking met het recruitmentteam van het OM
+          </p>
+        </article>
+
+        <article className={`${GLAS_FLOW} flex min-h-[220px] flex-col justify-between gap-6`}>
+          <p className="text-[22px] font-bold leading-[1.3] tracking-[-0.22px]">Bereik meer passende kandidaten</p>
+          <a
+            href="#sourcinggesprek"
+            className={`flex w-full items-center justify-between gap-3 rounded-lg px-6 py-[18px] text-base font-semibold leading-[normal] transition-opacity hover:opacity-90 min-[720px]:px-8 min-[720px]:py-5 min-[720px]:text-[18px] ${VERLOOP}`}
+          >
+            <span>Vraag een sourcingcall aan</span>
+            <img src={asset("arrow-wit.svg")} alt="" width={20} height={20} className="size-5 shrink-0" />
+          </a>
+        </article>
+
+        <article className={`${GLAS_FLOW} flex flex-col items-center justify-between gap-6 min-[720px]:col-span-2 min-[720px]:flex-row`}>
+          <div className="flex flex-col gap-[10px]">
+            <p className="text-[15px] font-medium leading-[normal] text-[#ee7203] min-[720px]:text-[17px]">Connex · kandidaten op gesprek</p>
+            <Tel waarde={85} na="%" v={0.5} className="text-[68px] font-bold leading-[normal] tracking-[-2.72px] min-[720px]:text-[80px] min-[720px]:tracking-[-3.2px]" />
+            <p className="max-w-[330px] text-[15px] leading-[1.5]">45 van de 53 kandidaten die we voorstelden, gingen door naar een gesprek.</p>
+          </div>
+          <div className="relative h-[180px] w-[265px] shrink-0 overflow-clip">
+            <img src={asset("gauge-spoor.svg")} alt="" className="absolute top-[10px] max-w-none" style={{ left: MAAT.md.gauge.l, width: MAAT.md.gauge.w, height: MAAT.md.gauge.h }} />
+            <img
+              data-gauge
+              src={asset("gauge-vul.svg")}
+              alt=""
+              className={`absolute top-[10px] max-w-none ${styles.vul}`}
+              style={{ left: MAAT.md.gauge.l, width: MAAT.md.gauge.w, height: MAAT.md.gauge.h, "--v": "0.5s" } as CSSProperties}
+            />
+            <p className="absolute top-[144px] -translate-x-1/2 whitespace-nowrap text-[30px] font-bold leading-[normal]" style={{ left: MAAT.md.gauge.labelL }}>
+              <Tel waarde={45} na="/53" v={0.5} />
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  );
+}
+
 export default function Resultaten() {
   return (
     <Onthul
       id="resultaten"
-      className="relative overflow-hidden bg-linear-to-b from-black via-[#160904] via-55% to-[#3a1607] py-[72px] text-white"
+      className="relative overflow-hidden bg-linear-to-b from-black via-[#160904] via-55% to-[#3a1607] py-12 text-white min-[720px]:py-[72px]"
     >
       {/* Zonder JavaScript direct de eindstand tonen */}
       <noscript>
@@ -298,7 +427,7 @@ export default function Resultaten() {
             <img src={asset("feather-barchart.svg")} alt="" width={14} height={14} className="size-[14px]" />
             Resultaten bij organisaties die jullie voorgingen.
           </p>
-          <h2 className="text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[1.05] tracking-[-0.01em]">
+          <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[1.05] tracking-[-0.01em]">
             <span className="block">Meer kandidaten aan tafel,</span>
             <span className="block text-[#fc682e]">zonder extra recruiters.</span>
           </h2>
@@ -307,8 +436,11 @@ export default function Resultaten() {
         <div className="hidden min-[1800px]:block">
           <Dashboard v="lg" />
         </div>
-        <div className="min-[1800px]:hidden">
+        <div className="hidden min-[1240px]:max-[1799px]:block">
           <Dashboard v="md" />
+        </div>
+        <div className="min-[1240px]:hidden">
+          <DashboardStroom />
         </div>
       </div>
     </Onthul>

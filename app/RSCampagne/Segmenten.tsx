@@ -60,7 +60,7 @@ export default function Segmenten() {
   return (
     <section
       id="segmenten"
-      className="relative overflow-hidden bg-linear-to-r from-[#fffaf3] to-[#ffe6d3] py-[72px]"
+      className="relative overflow-hidden bg-linear-to-r from-[#fffaf3] to-[#ffe6d3] py-12 min-[720px]:py-[72px]"
     >
       {DECOR.map((d) => (
         <div
@@ -120,18 +120,18 @@ export default function Segmenten() {
         </div>
       ))}
 
-      <div className={`${CONTAINER} relative flex flex-col items-center gap-12`}>
+      <div className={`${CONTAINER} relative flex flex-col items-center gap-8 min-[720px]:gap-12`}>
         {/* Kop: 1150px breed, gecentreerd op de kolom (steekt bij 800px aan beide kanten even ver uit) */}
         <div className="flex w-[1150px] max-w-[calc(100vw-48px)] flex-col items-center gap-4 text-center">
           <p className="flex items-center gap-[10px] rounded-full border border-solid border-white bg-white/60 px-4 py-2 text-base font-semibold leading-[normal] text-[#1d1d1d]">
             <img src={asset("search.svg")} alt="" width={14} height={14} className="size-[14px]" />
             Herkenbaar?
           </p>
-          <h2 className="text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[0.96] tracking-[-0.02em] text-[#1d1d1d]">
+          <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[0.96] tracking-[-0.02em] text-[#1d1d1d]">
             <span className="block">Elke keer weer</span>
             <span className="block text-[#fc682e]">dezelfde zoektocht?</span>
           </h2>
-          <p className="max-w-[944px] text-base leading-[1.55] text-black">
+          <p className="max-w-[944px] text-sm leading-[1.4] text-black min-[720px]:text-base min-[720px]:leading-[1.55]">
             Jullie team werft steeds opnieuw voor dezelfde specialistische functies.{" "}
             <br className="hidden min-[1240px]:block" />
             Kies jullie type organisatie en zie welke functies we vaak samen in beeld brengen.
@@ -160,10 +160,10 @@ export default function Segmenten() {
                 </h3>
                 <p className="text-base leading-[1.55] text-[rgba(29,29,29,0.72)]">{k.tekst}</p>
               </div>
-              <div className="mt-auto flex w-full flex-col items-start gap-[10px] whitespace-nowrap leading-[normal] min-[1440px]:items-center">
+              <div className="mt-auto flex w-full flex-col items-center gap-[10px] leading-[normal] min-[720px]:items-start min-[720px]:whitespace-nowrap min-[1440px]:items-center">
                 <a
                   href="#sourcinggesprek"
-                  className="flex h-14 items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#ee7203] to-[#d93b09] pl-5 pr-4 font-semibold text-white transition-opacity hover:opacity-90 min-[1440px]:w-full"
+                  className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#ee7203] to-[#d93b09] py-2 pl-5 pr-4 text-center font-semibold text-white transition-opacity hover:opacity-90 min-[720px]:w-auto min-[1440px]:w-full"
                 >
                   <span className="text-[15px]">{k.knop}</span>
                   <span aria-hidden className="text-[22px]">→</span>

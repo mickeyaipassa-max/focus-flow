@@ -47,10 +47,11 @@ function Teamfoto({ foto }: { foto: Foto }) {
 /**
  * Labels: in het 2100-frame 19px (schalen mee met het podium); in de frames
  * 1440 en 1240 staan ze op vaste schermmaat (16px, padding 20/12, radius 8),
- * ook al schaalt het podium eromheen. `--s` is de schaal van het podium.
+ * ook al schaalt het podium eromheen; tot 719px zijn ze 12px (`--lf`). `--s` is
+ * de schaal van het podium.
  */
 const LABEL =
-  "absolute whitespace-nowrap text-[length:calc(16px/var(--s))] px-[calc(20px/var(--s))] py-[calc(12px/var(--s))] rounded-[calc(8px/var(--s))] min-[1800px]:rounded-lg min-[1800px]:px-5 min-[1800px]:py-3 min-[1800px]:text-[19px] font-bold uppercase leading-[normal] tracking-[0.02em] shadow-[0_8px_20px_rgba(0,0,0,0.14)]";
+  "absolute whitespace-nowrap text-[length:calc(var(--lf,16px)/var(--s))] px-[calc(var(--lf,16px)*1.25/var(--s))] py-[calc(var(--lf,16px)*0.75/var(--s))] rounded-[calc(var(--lf,16px)*0.5/var(--s))] min-[1800px]:rounded-lg min-[1800px]:px-5 min-[1800px]:py-3 min-[1800px]:text-[19px] font-bold uppercase leading-[normal] tracking-[0.02em] shadow-[0_8px_20px_rgba(0,0,0,0.14)]";
 
 const WIT = "bg-white text-[#1d1d1d]";
 const ZACHT = "bg-[#fff2e9] text-[#fc682e]";
@@ -109,23 +110,23 @@ const vars = (o: Record<string, string>) => o as CSSProperties;
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#fffaf3] pt-[clamp(56px,4.76vw,100px)] min-[1240px]:pt-[100px] min-[1800px]:pt-[clamp(56px,4.76vw,100px)]">
-      <div className="mx-auto flex w-full flex-col items-center gap-7 px-6 text-center min-[1240px]:w-[1112px] min-[1240px]:px-0 min-[1440px]:w-[1300px] min-[1800px]:w-[1450px]">
-        <p className="text-[clamp(17px,4.6vw,22px)] font-semibold leading-[normal] text-[#fc682e] min-[1240px]:text-[22px] min-[1800px]:text-[clamp(18px,1.05vw,22px)]">
+    <section className={`${styles.sectie} relative overflow-hidden bg-[#fffaf3] pt-14 min-[720px]:pt-[72px] min-[1240px]:pt-[100px] min-[1800px]:pt-[clamp(56px,4.76vw,100px)]`}>
+      <div className="mx-auto flex w-full flex-col items-center gap-7 px-6 text-center min-[720px]:px-[50px] min-[905px]:px-8 min-[1240px]:w-[1112px] min-[1240px]:px-0 min-[1440px]:w-[1300px] min-[1800px]:w-[1450px]">
+        <p className="text-[18px] font-semibold leading-[normal] text-[#fc682e] min-[720px]:text-[20px] min-[1240px]:text-[22px] min-[1800px]:text-[clamp(18px,1.05vw,22px)]">
           Voor recruitmentteams in de publieke sector
         </p>
-        <h1 className="text-[clamp(32px,6vw,58px)] font-black uppercase leading-none tracking-[-0.02em] min-[1240px]:text-[58px] min-[1440px]:text-[68px] min-[1800px]:text-[clamp(68px,4.8vw,84px)]">
+        <h1 className="text-[26px] font-black uppercase leading-none tracking-[-0.02em] min-[720px]:text-[30px] min-[1240px]:text-[58px] min-[1440px]:text-[68px] min-[1800px]:text-[clamp(68px,4.8vw,84px)]">
           <span className="text-black">Voor welke functies zoeken jullie</span>{" "}
           <span className="text-[#fc682e]">volgend jaar opnieuw?</span>
         </h1>
-        <p className="max-w-[900px] text-[17px] leading-[1.55] text-[rgba(29,29,29,0.72)] min-[1240px]:text-[18px] min-[1800px]:text-[clamp(18px,1vw,21px)]">
+        <p className="max-w-[900px] text-sm leading-[1.4] text-[rgba(29,29,29,0.72)] min-[720px]:text-base min-[720px]:leading-[26px] min-[1240px]:text-[18px] min-[1240px]:leading-[1.55] min-[1800px]:text-[clamp(18px,1vw,21px)]">
           Bouw vandaag aan het netwerk dat je bij de volgende vacature nodig hebt.
           Wij brengen één functiegroep in kaart, benaderen professionals en houden
           contact tot de timing klopt.
         </p>
-        <div className="flex flex-wrap justify-center gap-4">
-          <Knop href="#functiegroepkaart">Ontvang de functiegroepkaart</Knop>
-          <Knop href="#sourcinggesprek" variant="outline">
+        <div className="flex w-full flex-col items-center gap-4 min-[720px]:w-auto min-[720px]:flex-row min-[720px]:flex-wrap min-[720px]:justify-center">
+          <Knop href="#functiegroepkaart" breedMobiel>Ontvang de functiegroepkaart</Knop>
+          <Knop href="#sourcinggesprek" variant="outline" breedMobiel>
             Bespreek jullie wervingsvraag
           </Knop>
         </div>
@@ -134,6 +135,7 @@ export default function Hero() {
       <Stage
         width={2100}
         height={500}
+        minSchaal={0.5}
         className="mt-12 min-[1240px]:mt-[62px] min-[1440px]:mt-[70px] min-[1800px]:mt-12 min-[2000px]:-mt-[13px]"
       >
         <div id="team" className="absolute inset-0">
