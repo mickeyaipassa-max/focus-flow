@@ -7,20 +7,23 @@
  */
 
 /**
+ * Viewports onder 1240px (Figma "905 - 1239", "720 - 904", "719 -"): zijmarge 32px
+ * (905–1239), 50px (720–904) en 24px (tot 719px). Vanaf 1240px geldt onderstaande maat.
+ *
  * Inhoudsbreedte per Figma-viewport: 1600px (frame 2100, vanaf 1800px),
  * 1200px (frame 1440, 1440–1799px) en 800px (frame 1240, 1240–1439px).
  * Onder 1240px valt de pagina terug op een vloeibare variant van de 1240-opzet.
  */
 export const CONTAINER =
-  "mx-auto w-full px-6 min-[1240px]:w-[800px] min-[1240px]:px-0 min-[1440px]:w-[1200px] min-[1800px]:w-[1600px]";
+  "mx-auto w-full px-6 min-[720px]:px-[50px] min-[905px]:px-8 min-[1240px]:w-[800px] min-[1240px]:px-0 min-[1440px]:w-[1200px] min-[1800px]:w-[1600px]";
 
 /** Brede variant (Resultaten): 1600 / 1200 / 1112 (64px marge bij 1240). */
 export const CONTAINER_WIDE =
-  "mx-auto w-full px-6 min-[1240px]:w-[1112px] min-[1240px]:px-0 min-[1440px]:w-[1200px] min-[1800px]:w-[1600px]";
+  "mx-auto w-full px-6 min-[720px]:px-[50px] min-[905px]:px-8 min-[1240px]:w-[1112px] min-[1240px]:px-0 min-[1440px]:w-[1200px] min-[1800px]:w-[1600px]";
 
 /** Breedte van de header: 1600 / 1300 (70px marge) / 1112 (64px marge). */
 export const CONTAINER_HEADER =
-  "mx-auto w-full px-6 min-[1240px]:w-[1112px] min-[1240px]:px-0 min-[1440px]:w-[1300px] min-[1800px]:w-[1600px]";
+  "mx-auto w-full px-6 min-[720px]:px-[50px] min-[905px]:px-8 min-[1240px]:w-[1112px] min-[1240px]:px-0 min-[1440px]:w-[1300px] min-[1800px]:w-[1600px]";
 
 /** Oranje verloop van CTA's en accenten. */
 export const VERLOOP = "bg-linear-to-r from-[#ee7203] to-[#d93b09]";

@@ -38,14 +38,14 @@ function CaseLink({ children }: { children: string }) {
 
 export default function OmCase() {
   return (
-    <section id="om-case" className="bg-white py-[72px]">
-      <div className={`${CONTAINER_WIDE} flex flex-col gap-16`}>
+    <section id="om-case" className="bg-white py-12 min-[720px]:py-[72px]">
+      <div className={`${CONTAINER_WIDE} flex flex-col gap-10 min-[720px]:gap-16`}>
         <div className="flex flex-col items-start gap-4">
           <p className="flex items-center gap-[10px] rounded-full border border-solid border-white/95 bg-linear-to-r from-[#ee7203] to-[#d93b09] px-4 py-2 text-base font-semibold leading-[normal] text-white">
             <img src={asset("feather-briefcase-wit.svg")} alt="" width={14} height={14} className="size-[14px]" />
             In de praktijk
           </p>
-          <h2 className="text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[1.05] tracking-[-0.01em] text-[#fc682e]">
+          <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[1.05] tracking-[-0.01em] text-[#fc682e]">
             <span className="block text-black">Rocketsourcers als onderdeel</span>
             <span className="block">van het recruitmentteam</span>
           </h2>
@@ -53,7 +53,7 @@ export default function OmCase() {
 
         <div className="flex flex-col items-start gap-6">
           <div className="flex w-full max-w-[800px] flex-col items-start gap-8">
-            <h3 className="w-full text-[34px] font-bold leading-[normal] text-[#1d1d1d]">
+            <h3 className="w-full text-[24px] font-bold leading-[normal] text-[#1d1d1d] min-[720px]:text-[34px]">
               De praktijk bij het OM
             </h3>
             <p className="w-full text-base leading-[1.6] text-[rgba(29,29,29,0.72)]">
@@ -81,7 +81,7 @@ export default function OmCase() {
               </div>
               <div className="relative flex w-full flex-col gap-2">
                 <p className="text-[26px] font-semibold leading-[normal] text-[rgba(255,255,255,0.72)]">Ruim</p>
-                <p className="text-[72px] font-black uppercase leading-[0.95] tracking-[-2.16px] text-[#ee7203]">
+                <p className="text-[56px] font-black uppercase leading-[0.95] tracking-[-2.16px] text-[#ee7203] min-[720px]:text-[72px]">
                   3 jaar
                 </p>
                 <p className="text-base font-semibold leading-[1.3] text-white">
@@ -101,7 +101,7 @@ export default function OmCase() {
             </div>
 
             <div className="flex min-w-0 flex-1 flex-col items-start gap-8">
-              <figure className="flex w-full flex-col gap-7 rounded-3xl bg-[#fffaf3] p-11">
+              <figure className="flex w-full flex-col gap-7 rounded-3xl bg-[#fffaf3] p-6 min-[720px]:p-11">
                 <span aria-hidden className="text-[80px] font-black leading-[0.6] text-[#fc682e]">
                   “
                 </span>
@@ -127,7 +127,7 @@ export default function OmCase() {
           {MEER.map((c) => (
             <article
               key={c.naam}
-              className="flex min-w-0 flex-1 flex-col items-start gap-4 self-stretch overflow-clip rounded-3xl border border-solid border-[#e4e4e4] p-10"
+              className="flex min-w-0 flex-1 flex-col items-start gap-4 self-stretch overflow-clip rounded-3xl border border-solid border-[#e4e4e4] p-6 min-[720px]:p-10"
             >
               <p className="text-sm font-semibold uppercase leading-[normal] tracking-[0.84px] text-[#fc682e]">
                 Ook in de praktijk

@@ -32,7 +32,7 @@ const BOGEN = [
   { canvas: 1240, zicht: "hidden min-[1240px]:max-[1439px]:block", b1: [-295.24, 826.667], b2: [-177.14, 590.476] },
 ] as const;
 
-const STAP_KAART = `flex flex-1 flex-col gap-6 overflow-clip rounded-[36px] bg-white/65 p-[34px] backdrop-blur-[20px] ${GLAS_LICHT}`;
+const STAP_KAART = `flex flex-1 flex-col gap-6 overflow-clip rounded-[36px] bg-white/65 p-6 min-[720px]:p-[34px] backdrop-blur-[20px] ${GLAS_LICHT}`;
 const LABEL_KLEIN =
   "flex items-center gap-2 rounded-full bg-white/70 px-3 py-[6px] text-[13px] font-semibold leading-[normal] text-[#1d1d1d]";
 
@@ -40,7 +40,7 @@ export default function Werkwijze() {
   return (
     <section
       id="werkwijze"
-      className="relative overflow-hidden bg-linear-to-r from-[#fffaf3] to-[#ffe6d3] pb-[122px] pt-[72px]"
+      className="relative overflow-hidden bg-linear-to-r from-[#fffaf3] to-[#ffe6d3] pb-16 pt-12 min-[720px]:pb-[96px] min-[720px]:pt-[72px] min-[1240px]:pb-[122px]"
     >
       {BOGEN.map((b) => (
         <div
@@ -72,11 +72,11 @@ export default function Werkwijze() {
             </span>
           </div>
           <div className="flex w-full flex-col items-center text-center">
-            <h2 className="text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[0.96] tracking-[-0.02em] text-[#1d1d1d]">
+            <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[0.96] tracking-[-0.02em] text-[#1d1d1d]">
               <span className="block">Sourcing georganiseerd</span>
               <span className="block text-[#fc682e]">rond jullie team</span>
             </h2>
-            <p className="max-w-[1131px] text-base leading-[1.55] text-[rgba(29,29,29,0.72)]">
+            <p className="max-w-[1131px] text-sm leading-[1.4] text-[rgba(29,29,29,0.72)] min-[720px]:text-base min-[720px]:leading-[1.55]">
               Samen bepalen we welk werk RocketSourcers overneemt en waar jullie
               team het proces oppakt.
             </p>
@@ -91,7 +91,7 @@ export default function Werkwijze() {
                 <span className="text-sm font-medium text-[rgba(29,29,29,0.55)]">Stap {s.nr}</span>
               </div>
               <div className="flex flex-1 flex-col gap-[14px]">
-                <h3 className="text-[30px] font-semibold leading-[1.15] tracking-[-0.6px]">{s.titel}</h3>
+                <h3 className="text-[24px] font-semibold leading-[1.15] tracking-[-0.6px] min-[720px]:text-[30px]">{s.titel}</h3>
                 <p className="text-base leading-[1.55] text-[rgba(29,29,29,0.72)]">{s.tekst}</p>
               </div>
             </li>
@@ -99,7 +99,7 @@ export default function Werkwijze() {
         </ol>
 
         <div
-          className={`flex w-full flex-col items-stretch gap-7 overflow-clip rounded-[36px] bg-white/[0.39] p-[34px] backdrop-blur-[20px] min-[900px]:flex-row min-[900px]:items-center ${GLAS_LICHT}`}
+          className={`flex w-full flex-col items-stretch gap-7 overflow-clip rounded-[36px] bg-white/[0.39] p-6 backdrop-blur-[20px] min-[720px]:p-[34px] min-[900px]:flex-row min-[900px]:items-center ${GLAS_LICHT}`}
         >
           <div className="flex min-w-0 flex-1 flex-col items-start gap-3">
             <span className={LABEL_KLEIN}>
