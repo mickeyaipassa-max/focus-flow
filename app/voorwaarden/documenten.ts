@@ -40,6 +40,15 @@ export const VERZEKERINGSKAARTEN_DOCS: { label: string; href: string }[] = [
   { label: "WIA Excedent", href: "https://verzekeringskaarten.nl/asr/individuele-wia-excedentverzekering" },
 ];
 
+/**
+ * Vergelijkingskaarten (kosten en dienstverlening) van de live pagina, sectie "Vergelijkingskaarten"
+ * (bekeken op 11 december 2026). Volledige adressen op downloads.asr.nl; beide geven een pdf terug.
+ */
+export const VERGELIJKINGSKAARTEN_DOCS: { title: string; href: string }[] = [
+  { title: "Bekijk vergelijkingskaart Basis AOV", href: "https://downloads.asr.nl/pdf/89423.pdf" },
+  { title: "Bekijk vergelijkingskaart AOV", href: "https://downloads.asr.nl/pdf/44202.pdf" },
+];
+
 /** Link naar de actuele voorwaarden van het huidige model (231), voor het resultaatblok. */
 export const HUIDIG_MODEL_DOCUMENT = "/asr/api/asrnl/pod/getpdf?uri=/POD/r/Pdf/44141_2025.pdf";
 
