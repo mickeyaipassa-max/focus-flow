@@ -8,7 +8,7 @@ const MEER = [
   {
     naam: "ThermoSolutions",
     tekst:
-      "We zochten en belden kandidaten, screenden cv’s en planden afspraken. De interne recruiter kon de gesprekken voeren.",
+      "We zochten en belden kandidaten, screenden cv's en planden afspraken. De interne recruiter kon de gesprekken voeren.",
     link: "Bekijk de ThermoSolutions-case",
     href: `${CASE_URL}/case/thermo-solutions`,
   },
