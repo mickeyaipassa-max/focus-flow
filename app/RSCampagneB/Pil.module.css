@@ -1,0 +1,20 @@
+/* Micro-animatie van de intro-pil: twee zachte pulsen (iets groter en weer kleiner). */
+@keyframes puls {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+.aan {
+  animation: puls 0.9s ease-in-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aan {
+    animation: none;
+  }
+}

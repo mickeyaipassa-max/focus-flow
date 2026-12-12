@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Onthul from "./Onthul";
+import Pil from "./Pil";
 import Stage from "./Stage";
 import styles from "./Resultaten.module.css";
 import { CONTAINER_WIDE, VERLOOP, asset } from "./stijl";
@@ -421,10 +422,10 @@ export default function Resultaten() {
       </noscript>
       <div className={`${CONTAINER_WIDE} flex flex-col gap-6`}>
         <div className="flex flex-col items-center gap-4 text-center min-[720px]:items-start min-[720px]:text-left">
-          <p className="flex items-center gap-[10px] rounded-full border border-solid border-white bg-white/80 px-4 py-2 text-xs font-semibold leading-[normal] text-[#1d1d1d] min-[720px]:text-base">
+          <Pil className="flex items-center gap-[10px] rounded-full border border-solid border-white bg-white/80 px-4 py-2 text-xs font-semibold leading-[normal] text-[#1d1d1d] min-[720px]:text-base">
             <img src={asset("feather-barchart.svg")} alt="" width={14} height={14} className="size-[14px]" />
             Resultaten bij onze klanten
-          </p>
+          </Pil>
           <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[0.96] tracking-[-0.02em] min-[720px]:leading-[1.05] min-[720px]:tracking-[-0.01em]">
             <span className="block">Meer kandidaten aan tafel,</span>
             <span className="block text-[#fc682e]">zonder extra recruiters.</span>
