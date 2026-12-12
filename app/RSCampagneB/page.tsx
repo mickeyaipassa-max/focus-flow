@@ -9,7 +9,9 @@ import Vervolgstappen from "./Vervolgstappen";
 import Werkwijze from "./Werkwijze";
 
 export const metadata: Metadata = {
-  title: "RocketSourcers – Voor welke functies zoeken jullie volgend jaar opnieuw?",
+  title: "Sourcing voor publieke recruitmentteams | RocketSourcers",
+  description:
+    "Zoeken jullie vaak dezelfde specialisten? RocketSourcers brengt ze vooraf in kaart en houdt contact tot de timing klopt. Plan een vrijblijvend gesprek.",
   robots: { index: false, follow: false, nocache: true },
 };
 
@@ -19,6 +21,7 @@ export const metadata: Metadata = {
  *
  * Campagne V1 — Landingspagina (Desktop), Figma "Home": drie viewports
  * (1800+ = 11872:2, 1440–1799 = 11928:1835, 1240–1439 = 11928:1704).
+ * Volgorde (contentvoorstel): herkenning, werkwijze, bewijs, cases, slot-CTA, formulieren.
  * De footer staat in Figma op hidden en wordt daarom niet getoond (Footer.tsx blijft staan).
  */
 export default function RSCampagneBPage() {
@@ -28,10 +31,10 @@ export default function RSCampagneBPage() {
       <main>
         <Hero />
         <Segmenten />
-        <Resultaten />
         <Werkwijze />
-        <SlotCta />
+        <Resultaten />
         <OmCase />
+        <SlotCta />
         <Vervolgstappen />
       </main>
     </>

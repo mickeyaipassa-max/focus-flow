@@ -116,13 +116,13 @@ export default function Hero() {
           Voor recruitmentteams in de publieke sector
         </p>
         <h1 className="text-[26px] font-black uppercase leading-none tracking-[-0.02em] min-[720px]:text-[30px] min-[1240px]:text-[58px] min-[1440px]:text-[68px] min-[1800px]:text-[clamp(68px,4.8vw,84px)]">
-          <span className="text-black">Voor welke functies zoeken jullie</span>{" "}
-          <span className="text-[#fc682e]">volgend jaar opnieuw?</span>
+          <span className="text-black">Jullie volgende vacature hoeft</span>{" "}
+          <span className="text-[#fc682e]">niet bij nul te beginnen.</span>
         </h1>
         <p className="max-w-[900px] text-sm leading-[1.4] text-[rgba(29,29,29,0.72)] min-[720px]:text-base min-[720px]:leading-[26px] min-[1240px]:leading-[1.55] min-[1800px]:text-[clamp(18px,1vw,21px)]">
-          Bouw vandaag aan het netwerk dat je bij de volgende vacature nodig hebt.
-          Wij brengen één functiegroep in kaart, benaderen professionals en houden
-          contact tot de timing klopt.
+          Onze sourcers brengen de arbeidsmarkt voor jullie functiegroep in kaart,
+          benaderen professionals persoonlijk en houden het contact warm. Komt er
+          een vacature, dan kijken jullie eerst naar wie al in beeld is.
         </p>
         <div className="flex w-full flex-col items-center gap-4 min-[720px]:w-auto min-[720px]:flex-row min-[720px]:flex-wrap min-[720px]:justify-center">
           <Knop href="#functiegroepkaart" breedMobiel>Ontvang de functiegroepkaart</Knop>

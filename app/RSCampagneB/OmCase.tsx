@@ -1,19 +1,23 @@
 import { CONTAINER_WIDE, asset, donkerVerloop } from "./stijl";
 
-const TAGS = ["Sourcing as a Service", "2 vaste sourcers", "Werken in hun recruitmentsysteem"];
+const TAGS = ["Sourcing as a Service", "2 vaste sourcers", "Werken in het recruitmentsysteem van het OM"];
+
+const CASE_URL = "https://rocketsourcers.nl";
 
 const MEER = [
   {
     naam: "ThermoSolutions",
     tekst:
       "We zochten en belden kandidaten, screenden cv’s en planden afspraken. De interne recruiter kon de gesprekken voeren.",
-    link: "Bekijk de ThermoSolutions case",
+    link: "Bekijk de ThermoSolutions-case",
+    href: `${CASE_URL}/case/thermo-solutions`,
   },
   {
     naam: "Connex",
     tekst:
-      "Samen scherpten we de functie-eisen en zoekstrategie aan op basis van marktfeedback. 45 van 53 voorgestelde kandidaten gingen door naar een interview.",
-    link: "Bekijk de Connex case",
+      "Samen scherpten we de functie-eisen en zoekstrategie aan op basis van marktfeedback. Ondertussen groeit een eigen talentpool voor toekomstige vacatures.",
+    link: "Bekijk de Connex-case",
+    href: `${CASE_URL}/case/connex`,
   },
 ];
 
@@ -24,10 +28,12 @@ const HOEKEN = [
   { hoek: 144.699, zicht: "block min-[1440px]:hidden" },
 ] as const;
 
-function CaseLink({ children }: { children: string }) {
+function CaseLink({ children, href }: { children: string; href: string }) {
   return (
     <a
-      href="#"
+      href={href}
+      target="_blank"
+      rel="noopener"
       className="flex min-h-14 w-full items-center justify-center gap-[10px] rounded-full bg-linear-to-r from-[#ee7203] to-[#d93b09] px-4 py-[18px] text-base font-semibold leading-[normal] text-white transition-opacity hover:opacity-90 min-[720px]:inline-flex min-[720px]:min-h-0 min-[720px]:w-auto min-[720px]:justify-start min-[720px]:whitespace-nowrap min-[720px]:rounded-none min-[720px]:bg-none min-[720px]:p-0 min-[720px]:text-[17px] min-[720px]:text-[#fc682e] min-[720px]:hover:underline min-[720px]:hover:opacity-100"
     >
       {children}
@@ -46,7 +52,7 @@ export default function OmCase() {
             In de praktijk
           </p>
           <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[0.96] tracking-[-0.02em] text-[#fc682e] min-[720px]:leading-[1.05] min-[720px]:tracking-[-0.01em]">
-            <span className="block text-black">Rocketsourcers als onderdeel</span>
+            <span className="block text-black">RocketSourcers als onderdeel</span>
             <span className="block">van het recruitmentteam</span>
           </h2>
         </div>
@@ -54,13 +60,13 @@ export default function OmCase() {
         <div className="flex flex-col items-start gap-6">
           <div className="flex w-full max-w-[800px] flex-col items-start gap-8">
             <h3 className="w-full text-lg font-bold leading-[normal] text-[#1d1d1d] min-[720px]:text-[34px]">
-              De praktijk bij het OM
+              Zo werkt het bij het Openbaar Ministerie
             </h3>
             <p className="w-full text-center text-sm leading-[1.5] text-[rgba(29,29,29,0.72)] min-[720px]:text-left min-[720px]:text-base min-[720px]:leading-[1.6]">
               RocketSourcers nam de actieve marktbenadering op zich, werkte in het
-              recruitmentsysteem, sloot aan bij teamoverleggen en volgde
-              uitnodigingen en gespreksopvolging. Het OM voerde de
-              selectiegesprekken.
+              recruitmentsysteem van het Openbaar Ministerie, sloot aan bij
+              teamoverleggen en volgde uitnodigingen en gespreksopvolging. De
+              recruiters van het OM voerden de selectiegesprekken.
             </p>
           </div>
 
@@ -106,7 +112,7 @@ export default function OmCase() {
                   “
                 </span>
                 <blockquote className="text-sm font-medium leading-[1.5] text-[#1d1d1d] min-[720px]:text-base min-[720px]:leading-[1.55]">
-                  Door de afspraken die we met Rocketsourcers hebben, beschikken we
+                  Door de afspraken die we met RocketSourcers hebben, beschikken we
                   standaard over 2 sourcers die voor ons aan het werk zijn. We
                   hebben een vast contactpersoon en hebben veelal dagelijks contact
                   over welke vacatures het meest urgent zijn.
@@ -118,7 +124,7 @@ export default function OmCase() {
                   </span>
                 </figcaption>
               </figure>
-              <CaseLink>Bekijk de OM Case</CaseLink>
+              <CaseLink href={`${CASE_URL}/case-om`}>Bekijk de OM-case</CaseLink>
             </div>
           </div>
         </div>
@@ -134,7 +140,7 @@ export default function OmCase() {
               </p>
               <h3 className="text-lg font-bold leading-[normal] text-[#1d1d1d] min-[720px]:text-[28px]">{c.naam}</h3>
               <p className="text-sm leading-[1.5] text-[rgba(29,29,29,0.72)] min-[720px]:text-base min-[720px]:leading-[1.55]">{c.tekst}</p>
-              <CaseLink>{c.link}</CaseLink>
+              <CaseLink href={c.href}>{c.link}</CaseLink>
             </article>
           ))}
         </div>

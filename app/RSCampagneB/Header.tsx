@@ -41,9 +41,9 @@ export default function Header() {
         >
           <ul className="flex items-center gap-6 min-[1240px]:gap-10">
             {[
-              { tekst: "Realtime arbeidsmarktdata", zicht: "flex" },
-              { tekst: "Kandidaatbenadering op maat", zicht: "hidden min-[720px]:flex" },
-              { tekst: "Inclusieve werkprocessen", zicht: "hidden min-[905px]:flex" },
+              { tekst: "Sourcers in jullie team", zicht: "flex" },
+              { tekst: "Persoonlijke benadering", zicht: "hidden min-[720px]:flex" },
+              { tekst: "Inclusief sourcen", zicht: "hidden min-[905px]:flex" },
             ].map((usp) => (
               <li
                 key={usp.tekst}
@@ -57,12 +57,12 @@ export default function Header() {
           <div className="hidden items-center gap-2 min-[905px]:flex">
             <ul className="flex items-center gap-6">
               <li>
-                <a href="#" className={NAV_ITEM}>
+                <a href="https://rocketsourcers.nl/blog" className={NAV_ITEM}>
                   Blog
                 </a>
               </li>
               <li className="hidden min-[1240px]:block">
-                <a href="#" className={NAV_ITEM}>
+                <a href="https://rocketsourcers.nl/vacatures" className={NAV_ITEM}>
                   Vacatures
                 </a>
               </li>
@@ -96,17 +96,10 @@ export default function Header() {
           </a>
           <nav className="flex items-center gap-2 min-[1240px]:gap-4" aria-label="Hoofdnavigatie">
             <a href="#segmenten" className={`${NAV_ITEM} hidden min-[905px]:flex`}>
-              Ons platform
+              Functiegroepen
             </a>
             <a href="#werkwijze" className={`${NAV_ITEM} hidden min-[905px]:flex`}>
               Zo werkt het
-            </a>
-            <a
-              href="#"
-              className={`${NAV_ITEM} hidden items-center gap-[10px] min-[905px]:flex`}
-            >
-              Over ons
-              <Chevron />
             </a>
             <a href="#vervolgstappen" className={`${NAV_ITEM} hidden min-[905px]:flex`}>
               Contact
@@ -115,7 +108,7 @@ export default function Header() {
               href="#sourcinggesprek"
               className="hidden items-start whitespace-nowrap rounded-full border border-solid border-[#fc682e] px-4 py-2 text-sm leading-[18px] text-black transition-colors hover:bg-[#fff2e9] min-[720px]:flex min-[1240px]:px-6 min-[1240px]:py-4 min-[1240px]:text-base"
             >
-              Plan een sourcing call
+              Plan een gesprek
             </a>
           </nav>
           <MobielMenu />

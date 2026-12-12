@@ -56,11 +56,24 @@ const BESPREKEN = [
   "Wat haalbaar is in de eerste maanden",
 ];
 
+const PRIVACY_URL = "https://rocketsourcers.nl/privacyverklaring";
+
+function Privacy() {
+  return (
+    <>
+      {" "}
+      <a href={PRIVACY_URL} target="_blank" rel="noopener" className="underline underline-offset-2 hover:no-underline">
+        Lees onze privacyverklaring.
+      </a>
+    </>
+  );
+}
+
 const BADGE =
   "self-center rounded-full bg-[#fc682e] px-[14px] py-[7px] text-xs font-semibold leading-[normal] text-white min-[720px]:self-start min-[720px]:text-base";
 
 const KNOP_PIL =
-  "flex w-full items-center justify-center gap-3 rounded-full px-8 py-5 text-[18px] font-semibold leading-[normal] text-white transition-opacity hover:opacity-90 bg-linear-to-r from-[#ee7203] to-[#d93b09] min-[720px]:text-base min-[1800px]:text-[18px]";
+  "flex w-full items-center justify-center gap-3 rounded-full px-6 py-5 text-base font-semibold leading-[normal] text-white transition-opacity hover:opacity-90 bg-linear-to-r from-[#ee7203] to-[#d93b09] min-[720px]:px-8 min-[1800px]:text-[18px]";
 
 /** Tweede formulier: op mobiel 16px met 24px zijpadding (Figma 12013:908). */
 const KNOP_PIL_KLEIN =
@@ -92,29 +105,31 @@ export default function Formulieren() {
         onSubmit={onSubmit}
         className="flex min-w-0 flex-1 flex-col gap-8 self-stretch overflow-clip rounded-[32px] bg-white px-4 py-6 min-[720px]:p-8 shadow-[0_30px_60px_rgba(0,0,0,0.08)] min-[1240px]:p-[56px]"
       >
-        <span className={BADGE}>Zelf aan de slag met een invulkaart</span>
+        <span className={BADGE}>Zelf aan de slag met de functiegroepkaart</span>
         <div className="flex flex-col gap-[14px] text-center min-[720px]:text-left">
           <h3 className="text-base font-bold leading-[27.6px] text-[#1d1d1d] min-[720px]:text-2xl min-[720px]:leading-[1.15]">
             Bereid jullie volgende vacature voor
           </h3>
           <p className="text-sm leading-[1.6] text-[rgba(29,29,29,0.72)] min-[720px]:text-base min-[720px]:leading-[1.55]">
-            Na het invullen hebben jullie voor één functiegroep op een rij wie
-            jullie zoeken, hoeveel kandidaten jullie kunnen bereiken en hoe
-            jullie contact houden.
+            Neem één functiegroep waarvoor jullie steeds opnieuw zoeken en
+            beantwoord vier vragen. Zo hebben jullie op een rij wie jullie
+            zoeken, hoe vaak dat terugkomt en hoe jullie het contact met
+            kandidaten warm houden.
           </p>
         </div>
         <Checklijst items={CHECKS} />
         <div className="flex flex-col gap-[18px]">
           <Veld naam="werkmail" label="Werkmail" placeholder="naam@organisatie.nl" type="email" />
           <Veld naam="organisatie" label="Organisatie" placeholder="Bijv. uitvoeringsorganisatie of gemeente" />
-          <Veld naam="functiegroep" label="Functiegroep (optioneel)" placeholder="Bijv. informatiebeveiliging" />
+          <Veld naam="functiegroep" label="Welke functiegroep komt steeds terug? (optioneel)" placeholder="Bijv. informatiebeveiliging" />
         </div>
         <button type="submit" className={KNOP_PIL}>
-          Ontvang de invulkaart
+          Ontvang de functiegroepkaart
           <KnopPijl />
         </button>
         <p className="text-center text-xs italic leading-[1.6] text-black min-[720px]:text-base min-[720px]:not-italic min-[720px]:leading-[1.5]">
-          Je ontvangt de PDF per e-mail
+          De PDF komt per e-mail binnen.
+          <Privacy />
         </p>
       </form>
 
@@ -123,13 +138,14 @@ export default function Formulieren() {
         onSubmit={onSubmit}
         className="flex min-w-0 flex-1 flex-col gap-8 self-stretch overflow-clip rounded-[32px] bg-white px-4 py-6 min-[720px]:bg-black min-[720px]:p-8 shadow-[0_30px_60px_rgba(0,0,0,0.08)] min-[1240px]:p-[56px]"
       >
-        <span className={BADGE}>Gratis Sourcinggesprek</span>
+        <span className={BADGE}>Vrijblijvend gesprek</span>
         <div className="flex flex-col gap-[14px] text-center text-[#1d1d1d] min-[720px]:text-left min-[720px]:text-white">
           <h3 className="text-base font-bold leading-[27.6px] min-[720px]:text-2xl min-[720px]:leading-[1.15]">Bespreek jullie wervingsvraag</h3>
           <div className="text-sm leading-[1.6] min-[720px]:text-base min-[720px]:leading-[1.55]">
             <p>
-              In het gratis gesprek kijken we samen waar jullie hulp bij nodig
-              hebben en wat we in de eerste maanden kunnen doen.
+              In dit gesprek kijken we samen waar jullie hulp bij nodig hebben
+              en wat we in de eerste maanden kunnen doen. Geen pitch, wel een
+              concreet beeld van wat mogelijk is.
             </p>
             <p>Dit bespreken we:</p>
           </div>
@@ -141,11 +157,12 @@ export default function Formulieren() {
           <Veld donker naam="organisatie" label="Organisatie" placeholder="Naam organisatie" />
         </div>
         <button type="submit" className={KNOP_PIL_KLEIN}>
-          Plan een gratis sourcinggesprek
+          Plan een vrijblijvend gesprek
           <KnopPijl />
         </button>
         <p className="text-center text-xs italic leading-[1.6] text-black min-[720px]:text-base min-[720px]:not-italic min-[720px]:leading-[1.5] min-[720px]:text-white">
-          Binnen 2 werkdagen nemen we contact op om het gratis gesprek in te plannen
+          Binnen 2 werkdagen nemen we contact op om het gesprek in te plannen.
+          <Privacy />
         </p>
       </form>
     </div>

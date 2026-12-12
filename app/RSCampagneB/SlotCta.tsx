@@ -70,11 +70,11 @@ export default function SlotCta() {
           </h2>
           <p className="text-sm leading-[1.6] min-[720px]:text-base min-[720px]:leading-[1.55]">
             Denk aan één functie waarvoor jullie vaak mensen zoeken. In een
-            vrijblijvend gesprek kijken we samen wat veel tijd kost, welk
-            zoekwerk wij kunnen overnemen en wanneer jullie het contact met
-            kandidaten overnemen.
+            vrijblijvend gesprek bepalen we samen welk zoekwerk wij kunnen
+            overnemen en vanaf welk moment jullie team de gesprekken met
+            kandidaten voert.
           </p>
-          <Knop href="#sourcinggesprek" breedMobiel>Vraag een vrijblijvend gesprek aan</Knop>
+          <Knop href="#sourcinggesprek" breedMobiel>Bespreek jullie wervingsvraag</Knop>
         </div>
 
         <div
