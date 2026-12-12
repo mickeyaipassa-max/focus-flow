@@ -61,7 +61,7 @@ export default function MobielMenu() {
           <a
             href="#sourcinggesprek"
             onClick={() => setOpen(false)}
-            className="mt-3 flex items-center justify-center rounded-[90px] border border-solid border-[#fc682e] px-6 py-4 text-base leading-[18px] text-black"
+            className="mt-3 flex items-center justify-center rounded-full border border-solid border-[#fc682e] px-6 py-4 text-base leading-[18px] text-black"
           >
             Plan een sourcing call
           </a>

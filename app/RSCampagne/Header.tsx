@@ -113,7 +113,7 @@ export default function Header() {
             </a>
             <a
               href="#sourcinggesprek"
-              className="hidden items-start whitespace-nowrap rounded-[90px] border border-solid border-[#fc682e] px-4 py-2 text-sm leading-[18px] text-black transition-colors hover:bg-[#fff2e9] min-[720px]:flex min-[1240px]:px-6 min-[1240px]:py-4 min-[1240px]:text-base"
+              className="hidden items-start whitespace-nowrap rounded-full border border-solid border-[#fc682e] px-4 py-2 text-sm leading-[18px] text-black transition-colors hover:bg-[#fff2e9] min-[720px]:flex min-[1240px]:px-6 min-[1240px]:py-4 min-[1240px]:text-base"
             >
               Plan een sourcing call
             </a>

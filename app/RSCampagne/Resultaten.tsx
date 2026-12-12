@@ -104,7 +104,7 @@ function Dashboard({ v }: { v: "lg" | "md" }) {
           <div key={r.label} className="flex flex-col gap-[10px]">
             <div className="flex items-center justify-between whitespace-nowrap">
               <span className={`${DIM} ${lg ? "text-[15px]" : "text-[16px]"}`}>{r.label}</span>
-              <Tel waarde={r.waarde} v={0.15 * i} className="text-[18px] font-bold leading-[normal]" />
+              <Tel waarde={r.waarde} v={0.15 * i} className={`font-bold leading-[normal] ${lg ? "text-[18px]" : "text-base"}`} />
             </div>
             <div className="h-[10px] overflow-clip rounded-full bg-white/10">
               <div
@@ -272,9 +272,9 @@ function Dashboard({ v }: { v: "lg" | "md" }) {
         </p>
         <a
           href="#sourcinggesprek"
-          className={`flex w-full items-center gap-3 rounded-lg text-[18px] font-semibold leading-[normal] transition-opacity hover:opacity-90 ${VERLOOP} ${lg ? "px-8 py-5" : "p-5"}`}
+          className={`flex w-full items-center gap-3 rounded-full font-semibold leading-[normal] transition-opacity hover:opacity-90 ${VERLOOP} ${lg ? "px-8 py-5 text-[18px]" : "p-5 text-base"}`}
         >
-          <span className={lg ? "" : "flex-1"}>Vraag een sourcingcall aan</span>
+          <span className={lg ? "" : "flex-1"}>Plan een call</span>
           <img src={asset("arrow-wit.svg")} alt="" width={20} height={20} className="size-5 shrink-0" />
         </a>
       </article>
@@ -309,7 +309,7 @@ function DashboardStroom() {
             <div key={r.label} className="flex flex-col gap-[10px]">
               <div className="flex items-center justify-between gap-3">
                 <span className={`${DIM} text-[15px]`}>{r.label}</span>
-                <Tel waarde={r.waarde} v={0.15 * i} className="text-[18px] font-bold leading-[normal]" />
+                <Tel waarde={r.waarde} v={0.15 * i} className="text-[18px] font-bold leading-[normal] min-[720px]:text-base" />
               </div>
               <div className="h-[10px] overflow-clip rounded-full bg-white/10">
                 <div
@@ -323,7 +323,7 @@ function DashboardStroom() {
         </div>
         <div className="flex flex-col gap-5 min-[720px]:flex-row min-[720px]:items-stretch min-[720px]:gap-6">
           <div className="flex flex-1 flex-col justify-end gap-[14px]">
-            <blockquote className="text-[16px] font-light italic leading-[1.4] min-[720px]:text-[18px]">
+            <blockquote className="text-[16px] font-light italic leading-[1.4] min-[720px]:leading-[25.2px]">
               “Ik heb het gevoel dat ik een inhouse recruiter heb die echt voor ons werkt.”
             </blockquote>
             <p className={`${DIM} text-sm`}>Suzan Boshuizen · People &amp; Culture, Connex</p>
@@ -379,9 +379,9 @@ function DashboardStroom() {
           <p className="text-[22px] font-bold leading-[1.3] tracking-[-0.22px]">Bereik meer passende kandidaten</p>
           <a
             href="#sourcinggesprek"
-            className={`flex w-full items-center justify-between gap-3 rounded-lg px-6 py-[18px] text-base font-semibold leading-[normal] transition-opacity hover:opacity-90 min-[720px]:px-8 min-[720px]:py-5 min-[720px]:text-[18px] ${VERLOOP}`}
+            className={`flex w-full items-center justify-between gap-3 rounded-full px-6 py-[18px] text-base font-semibold leading-[normal] transition-opacity hover:opacity-90 min-[720px]:px-8 min-[720px]:py-5 ${VERLOOP}`}
           >
-            <span>Vraag een sourcingcall aan</span>
+            <span>Plan een call</span>
             <img src={asset("arrow-wit.svg")} alt="" width={20} height={20} className="size-5 shrink-0" />
           </a>
         </article>
@@ -422,12 +422,12 @@ export default function Resultaten() {
         <style>{`[data-tel]{--n:var(--tot)!important}[data-bar]{width:var(--w)!important}[data-staaf]{height:var(--h)!important}[data-gauge]{--hoek:154deg!important}`}</style>
       </noscript>
       <div className={`${CONTAINER_WIDE} flex flex-col gap-6`}>
-        <div className="flex flex-col items-start gap-4">
-          <p className="flex items-center gap-[10px] rounded-full border border-solid border-white bg-white/80 px-4 py-2 text-base font-semibold leading-[normal] text-[#1d1d1d]">
+        <div className="flex flex-col items-center gap-4 text-center min-[720px]:items-start min-[720px]:text-left">
+          <p className="flex items-center gap-[10px] rounded-full border border-solid border-white bg-white/80 px-4 py-2 text-xs font-semibold leading-[normal] text-[#1d1d1d] min-[720px]:text-base">
             <img src={asset("feather-barchart.svg")} alt="" width={14} height={14} className="size-[14px]" />
             Resultaten bij organisaties die jullie voorgingen.
           </p>
-          <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[1.05] tracking-[-0.01em]">
+          <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[0.96] tracking-[-0.02em] min-[720px]:leading-[1.05] min-[720px]:tracking-[-0.01em]">
             <span className="block">Meer kandidaten aan tafel,</span>
             <span className="block text-[#fc682e]">zonder extra recruiters.</span>
           </h2>

@@ -119,7 +119,7 @@ export default function Hero() {
           <span className="text-black">Voor welke functies zoeken jullie</span>{" "}
           <span className="text-[#fc682e]">volgend jaar opnieuw?</span>
         </h1>
-        <p className="max-w-[900px] text-sm leading-[1.4] text-[rgba(29,29,29,0.72)] min-[720px]:text-base min-[720px]:leading-[26px] min-[1240px]:text-[18px] min-[1240px]:leading-[1.55] min-[1800px]:text-[clamp(18px,1vw,21px)]">
+        <p className="max-w-[900px] text-sm leading-[1.4] text-[rgba(29,29,29,0.72)] min-[720px]:text-base min-[720px]:leading-[26px] min-[1240px]:leading-[1.55] min-[1800px]:text-[clamp(18px,1vw,21px)]">
           Bouw vandaag aan het netwerk dat je bij de volgende vacature nodig hebt.
           Wij brengen één functiegroep in kaart, benaderen professionals en houden
           contact tot de timing klopt.
