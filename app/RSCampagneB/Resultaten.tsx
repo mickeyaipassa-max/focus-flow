@@ -272,10 +272,9 @@ function Dashboard({ v }: { v: "lg" | "md" }) {
         </p>
         <a
           href="#sourcinggesprek"
-          className={`flex w-full items-center gap-3 rounded-full font-semibold leading-[normal] transition-opacity hover:opacity-90 ${VERLOOP} ${lg ? "px-8 py-5 text-[18px]" : "p-5 text-base"}`}
+          className={`flex w-full items-center justify-center gap-3 rounded-full font-semibold leading-[normal] transition-opacity hover:opacity-90 ${VERLOOP} ${lg ? "px-8 py-5 text-[18px]" : "p-5 text-base"}`}
         >
-          <span className={lg ? "" : "flex-1"}>Plan een gesprek</span>
-          <img src={asset("arrow-wit.svg")} alt="" width={20} height={20} className="size-5 shrink-0" />
+          Plan een gesprek
         </a>
       </article>
     </Stage>
@@ -379,10 +378,9 @@ function DashboardStroom() {
           <p className="text-[22px] font-bold leading-[1.3] tracking-[-0.22px]">Bereik meer passende kandidaten</p>
           <a
             href="#sourcinggesprek"
-            className={`flex w-full items-center justify-between gap-3 rounded-full px-6 py-[18px] text-base font-semibold leading-[normal] transition-opacity hover:opacity-90 min-[720px]:px-8 min-[720px]:py-5 ${VERLOOP}`}
+            className={`flex w-full items-center justify-center gap-3 rounded-full px-6 py-[18px] text-base font-semibold leading-[normal] transition-opacity hover:opacity-90 min-[720px]:px-8 min-[720px]:py-5 ${VERLOOP}`}
           >
-            <span>Plan een gesprek</span>
-            <img src={asset("arrow-wit.svg")} alt="" width={20} height={20} className="size-5 shrink-0" />
+            Plan een gesprek
           </a>
         </article>
 
