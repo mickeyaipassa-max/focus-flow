@@ -5,7 +5,7 @@ const KAARTEN = [
   {
     titel: "Rijksdiensten & uitvoerders",
     tekst:
-      "Werven jullie IT- en informatiespecialisten voor meerdere directies tegelijk? Wij benaderen ze actief, zodat jullie team de gesprekken kan voeren.",
+      "Werven jullie IT- en informatiespecialisten voor meerdere directies tegelijk? Wij benaderen die professionals actief en houden het contact warm, zodat jullie team niet bij elke directie opnieuw hoeft te beginnen.",
     chips: ["Informatiebeveiliging", "Informatiebeheer", "IT-architectuur", "Adviseur informatievoorziening"],
     knop: "Bespreek jullie IT-functies",
     achtergrond: "bg-white/[0.42]",
@@ -13,7 +13,7 @@ const KAARTEN = [
   {
     titel: "Gemeenten & provincies",
     tekst:
-      "Steeds opnieuw op zoek naar privacy-, data- of informatiespecialisten? We bouwen een netwerk dat klaarstaat, ook voor samenwerkingsorganisaties.",
+      "Steeds opnieuw op zoek naar privacy-, data- of informatiespecialisten? Wij bouwen een netwerk dat klaarstaat, zodat jullie bij de volgende vacature weten wie er al in beeld is.",
     chips: ["Privacy & AVG", "Data & BI", "Informatiehuishouding", "Data steward"],
     knop: "Bespreek jullie privacy- en datarollen",
     achtergrond: "bg-white/60",
@@ -128,11 +128,13 @@ export default function Segmenten() {
             Herkenbaar?
           </p>
           <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[0.96] tracking-[-0.02em] text-[#1d1d1d]">
-            <span className="block">Elke keer weer</span>
-            <span className="block text-[#fc682e]">dezelfde zoektocht?</span>
+            Dezelfde functies, <span className="text-[#fc682e]">steeds opnieuw dezelfde zoektocht.</span>
           </h2>
           <p className="max-w-[944px] text-sm leading-[1.4] text-black min-[720px]:text-base min-[720px]:leading-[1.55]">
-            Jullie team werft steeds opnieuw voor dezelfde specialistische functies.{" "}
+            Jullie team werft steeds opnieuw voor dezelfde specialistische functies.
+            Veel vacatures, weinig tijd om zelf actief de markt te benaderen: dan
+            blijft sourcing liggen, raken interessante kandidaten uit beeld en begint
+            de volgende zoektocht weer van voren af aan.{" "}
             <br className="hidden min-[1240px]:block" />
             Kies jullie type organisatie en zie welke functies we vaak samen in beeld brengen.
           </p>
@@ -168,7 +170,7 @@ export default function Segmenten() {
                   <span className="text-[15px]">{k.knop}</span>
                   <span aria-hidden className="hidden text-[22px] min-[720px]:inline">→</span>
                 </a>
-                <p className="text-center text-sm italic leading-6 text-black min-[720px]:text-base min-[720px]:not-italic min-[720px]:leading-[normal] min-[720px]:text-[#1d1d1d]">Vrijblijvende sourcingcall</p>
+                <p className="text-center text-sm italic leading-6 text-black min-[720px]:text-base min-[720px]:not-italic min-[720px]:leading-[normal] min-[720px]:text-[#1d1d1d]">Vrijblijvend gesprek</p>
               </div>
             </article>
           ))}

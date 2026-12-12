@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react";
 
 const LINKS = [
-  { href: "#segmenten", tekst: "Ons platform" },
+  { href: "#segmenten", tekst: "Functiegroepen" },
   { href: "#werkwijze", tekst: "Zo werkt het" },
-  { href: "#om-case", tekst: "Over ons" },
   { href: "#vervolgstappen", tekst: "Contact" },
 ];
 
@@ -63,7 +62,7 @@ export default function MobielMenu() {
             onClick={() => setOpen(false)}
             className="mt-3 flex items-center justify-center rounded-full border border-solid border-[#fc682e] px-6 py-4 text-base leading-[18px] text-black"
           >
-            Plan een sourcing call
+            Plan een gesprek
           </a>
         </nav>
       )}

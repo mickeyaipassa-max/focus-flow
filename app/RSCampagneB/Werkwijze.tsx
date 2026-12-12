@@ -3,21 +3,21 @@ import { CONTAINER_WIDE, GLAS_LICHT, asset } from "./stijl";
 const STAPPEN = [
   {
     nr: "01",
-    titel: "Zoekvraag bepalen",
+    titel: "Functiegroep in kaart brengen",
     tekst:
-      "We stemmen het profiel met jullie af en brengen in kaart waar relevante professionals werken. Reacties uit de markt helpen om de search bij te sturen.",
+      "We stemmen af welke functies bij jullie steeds terugkomen en welk profiel erbij hoort. Daarna brengen we in kaart welke professionals relevant zijn, waar ze werken en of ze openstaan voor een volgende stap. Jullie weten zo waar het talent zit, ook zonder open vacature.",
   },
   {
     nr: "02",
-    titel: "Benaderen",
+    titel: "Persoonlijk benaderen",
     tekst:
-      "Onze sourcers verkennen interesse en ambities. Klopt de timing nog niet, dan houden we gericht contact voor een volgende kans.",
+      "Onze sourcers nemen zelf contact op, over iemands ambitie en situatie en niet over een vacature. Wat de markt terugkoppelt gebruiken we om jullie profiel en zoekstrategie scherper te maken. Jullie hoeven niet te wachten op sollicitanten.",
   },
   {
     nr: "03",
     titel: "Voortbouwen",
     tekst:
-      "Bij een nieuwe vacature kijken we eerst wie al bekend is en opnieuw relevant kan zijn. Waar nodig zoeken we nieuwe professionals.",
+      "Klopt de timing nog niet, dan houden we gericht contact. Bij een nieuwe vacature kijken we eerst naar professionals die al in beeld zijn en zoeken we daarna pas verder. Zo bouwt iedere zoektocht voort op de vorige.",
   },
 ];
 
@@ -73,8 +73,8 @@ export default function Werkwijze() {
           </div>
           <div className="flex w-full flex-col items-center gap-4 text-center min-[720px]:gap-0">
             <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[0.96] tracking-[-0.02em] text-[#1d1d1d]">
-              <span className="block">Sourcing georganiseerd</span>
-              <span className="block text-[#fc682e]">rond jullie team</span>
+              <span className="block">Wij bouwen het netwerk.</span>
+              <span className="block text-[#fc682e]">Jullie voeren de gesprekken.</span>
             </h2>
             <p className="max-w-[1131px] text-sm leading-[1.4] text-[rgba(29,29,29,0.72)] min-[720px]:text-base min-[720px]:leading-[1.55]">
               Samen bepalen we welk werk RocketSourcers overneemt en waar jullie
@@ -107,7 +107,7 @@ export default function Werkwijze() {
               RocketSourcers
             </span>
             <h3 className="text-lg font-semibold leading-[27.6px] tracking-[-0.6px] min-[720px]:text-[24px] min-[720px]:leading-[normal] min-[720px]:tracking-[-0.24px]">
-              RocketSourcers bereidt voor
+              Kandidaten in beeld en voorgesteld
             </h3>
             <p className="text-sm leading-[1.6] text-[rgba(29,29,29,0.72)] min-[720px]:text-base min-[720px]:leading-[1.55]">
               We dragen geïnteresseerde kandidaten voor. Afhankelijk van de
@@ -126,7 +126,7 @@ export default function Werkwijze() {
               Jullie team
             </span>
             <h3 className="text-lg font-semibold leading-[27.6px] tracking-[-0.6px] min-[720px]:text-[24px] min-[720px]:leading-[normal] min-[720px]:tracking-[-0.24px]">
-              Jullie team voert de gesprekken
+              Selectie en aanname
             </h3>
             <p className="text-sm leading-[1.6] text-[rgba(29,29,29,0.72)] min-[720px]:text-base min-[720px]:leading-[1.55]">
               Recruiters voeren de selectiegesprekken, stemmen af met

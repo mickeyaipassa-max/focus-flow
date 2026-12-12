@@ -118,11 +118,11 @@ function Dashboard({ v }: { v: "lg" | "md" }) {
         <div className={`flex flex-col justify-end gap-[14px] ${lg ? "h-[149px]" : ""}`}>
           {lg ? (
             <blockquote className="text-[20px] font-semibold leading-[1.4]">
-              “Ik heb het gevoel dat ik een inhouse recruiter heb die echt voor ons werkt.”
+              “Ik heb het gevoel dat ik een in-house recruiter heb die echt voor ons werkt.”
             </blockquote>
           ) : (
             <blockquote className="text-[16px] font-light italic leading-[1.4]">
-              “Ik heb het gevoel dat ik een inhouse recruiter heb die echt voor ons werkt.”
+              “Ik heb het gevoel dat ik een in-house recruiter heb die echt voor ons werkt.”
             </blockquote>
           )}
           <p className={`${DIM} ${lg ? "text-sm" : "text-[16px]"}`}>
@@ -220,7 +220,7 @@ function Dashboard({ v }: { v: "lg" | "md" }) {
         <p
           className={`font-medium leading-[normal] text-[rgba(255,255,255,0.85)] ${lg ? "text-[15px]" : "w-[230px] text-[16px]"}`}
         >
-          Samenwerking met het recruitmentteam van het OM
+          Samenwerking met het recruitmentteam
         </p>
       </article>
 
@@ -274,7 +274,7 @@ function Dashboard({ v }: { v: "lg" | "md" }) {
           href="#sourcinggesprek"
           className={`flex w-full items-center gap-3 rounded-full font-semibold leading-[normal] transition-opacity hover:opacity-90 ${VERLOOP} ${lg ? "px-8 py-5 text-[18px]" : "p-5 text-base"}`}
         >
-          <span className={lg ? "" : "flex-1"}>Plan een call</span>
+          <span className={lg ? "" : "flex-1"}>Plan een gesprek</span>
           <img src={asset("arrow-wit.svg")} alt="" width={20} height={20} className="size-5 shrink-0" />
         </a>
       </article>
@@ -324,7 +324,7 @@ function DashboardStroom() {
         <div className="flex flex-col gap-5 min-[720px]:flex-row min-[720px]:items-stretch min-[720px]:gap-6">
           <div className="flex flex-1 flex-col justify-end gap-[14px]">
             <blockquote className="text-[16px] font-light italic leading-[1.4] min-[720px]:leading-[25.2px]">
-              “Ik heb het gevoel dat ik een inhouse recruiter heb die echt voor ons werkt.”
+              “Ik heb het gevoel dat ik een in-house recruiter heb die echt voor ons werkt.”
             </blockquote>
             <p className={`${DIM} text-sm`}>Suzan Boshuizen · People &amp; Culture, Connex</p>
           </div>
@@ -371,7 +371,7 @@ function DashboardStroom() {
             Ruim <Tel waarde={3} v={0.6} /> jaar
           </p>
           <p className="text-[15px] font-medium leading-[normal] text-[rgba(255,255,255,0.85)]">
-            Samenwerking met het recruitmentteam van het OM
+            Samenwerking met het recruitmentteam
           </p>
         </article>
 
@@ -381,7 +381,7 @@ function DashboardStroom() {
             href="#sourcinggesprek"
             className={`flex w-full items-center justify-between gap-3 rounded-full px-6 py-[18px] text-base font-semibold leading-[normal] transition-opacity hover:opacity-90 min-[720px]:px-8 min-[720px]:py-5 ${VERLOOP}`}
           >
-            <span>Plan een call</span>
+            <span>Plan een gesprek</span>
             <img src={asset("arrow-wit.svg")} alt="" width={20} height={20} className="size-5 shrink-0" />
           </a>
         </article>
@@ -425,7 +425,7 @@ export default function Resultaten() {
         <div className="flex flex-col items-center gap-4 text-center min-[720px]:items-start min-[720px]:text-left">
           <p className="flex items-center gap-[10px] rounded-full border border-solid border-white bg-white/80 px-4 py-2 text-xs font-semibold leading-[normal] text-[#1d1d1d] min-[720px]:text-base">
             <img src={asset("feather-barchart.svg")} alt="" width={14} height={14} className="size-[14px]" />
-            Resultaten bij organisaties die jullie voorgingen.
+            Resultaten bij onze klanten
           </p>
           <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[0.96] tracking-[-0.02em] min-[720px]:leading-[1.05] min-[720px]:tracking-[-0.01em]">
             <span className="block">Meer kandidaten aan tafel,</span>
@@ -442,6 +442,9 @@ export default function Resultaten() {
         <div className="min-[1240px]:hidden">
           <DashboardStroom />
         </div>
+        <p className="text-center text-xs leading-[1.5] text-[rgba(255,255,255,0.62)] min-[720px]:text-left min-[720px]:text-sm">
+          Cijfers uit de klantcases van Connex, het Openbaar Ministerie en ThermoSolutions.
+        </p>
       </div>
     </Onthul>
   );
