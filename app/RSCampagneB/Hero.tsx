@@ -113,7 +113,8 @@ export default function Hero() {
     <section className={`${styles.sectie} relative overflow-hidden bg-[#fffaf3] pt-14 min-[720px]:pt-[72px] min-[1240px]:pt-[100px] min-[1800px]:pt-[clamp(56px,4.76vw,100px)]`}>
       <div className="mx-auto flex w-full flex-col items-center gap-7 px-6 text-center min-[720px]:px-[50px] min-[905px]:px-8 min-[1240px]:w-[1112px] min-[1240px]:px-0 min-[1440px]:w-[1300px] min-[1800px]:w-[1450px]">
         <p className="text-[18px] font-semibold leading-[normal] text-[#fc682e] min-[720px]:text-[20px] min-[1240px]:text-[22px] min-[1800px]:text-[clamp(18px,1.05vw,22px)]">
-          Voor recruitmentteams in de publieke sector
+          Voor recruitmentteams in <br className="min-[720px]:hidden" />
+          de publieke sector
         </p>
         <h1 className="text-[26px] font-black uppercase leading-none tracking-[-0.02em] min-[720px]:text-[30px] min-[1240px]:text-[58px] min-[1440px]:text-[68px] min-[1800px]:text-[clamp(68px,4.8vw,84px)]">
           <span className="text-black">Jullie volgende vacature hoeft</span>{" "}
