@@ -1,0 +1,91 @@
+/*
+ * Raket + rook in "Segmenten": pure CSS-animatie, alleen transform/opacity
+ * (GPU-compositing, geen layout/paint per frame) en geen JavaScript.
+ * Alle lagen staan in % van de originele foto (2400 x 1351) en schalen dus mee.
+ */
+
+/* Raket + uitlaat zweven samen; de uitlaat hangt eraan vast. */
+.vlucht {
+  transform-origin: 50% 100%;
+  animation: zweef 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Uitlaat: flakkert licht in lengte en breedte, vastgezet aan de raket. */
+.uitlaat {
+  transform-origin: 50% 0;
+  animation: flakker 0.9s ease-in-out infinite;
+  will-change: transform;
+}
+
+/*
+ * Wolken zetten uit en trekken weer samen vanuit de plek waar de uitlaat in de
+ * wolken verdwijnt. Daardoor blijft de uitlaat aansluiten, en omdat de schaal
+ * nooit onder 1 komt ontstaan er geen gaten aan de randen. De twee lagen lopen
+ * uit fase (verschillende duur).
+ */
+.wolkWit {
+  transform-origin: 76.5% 15%;
+  animation: adem-wit 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.wolkBlauw {
+  transform-origin: 76.5% 15%;
+  animation: adem-blauw 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes zweef {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translate3d(0, -3.5%, 0) rotate(1.2deg);
+  }
+}
+
+/* Schaal blijft >= 1 zodat de uitlaat altijd onder de wolken doorloopt. */
+@keyframes flakker {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  35% {
+    transform: scale(0.94, 1.07);
+  }
+  70% {
+    transform: scale(1.06, 1.02);
+  }
+}
+
+@keyframes adem-wit {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes adem-blauw {
+  0%,
+  100% {
+    transform: scale(1.08);
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vlucht,
+  .uitlaat,
+  .wolkWit,
+  .wolkBlauw {
+    animation: none;
+    will-change: auto;
+  }
+}
