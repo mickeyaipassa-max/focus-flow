@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Faq from "./Faq";
 import Header from "./Header";
 import Hero from "./Hero";
 import OmCase from "./OmCase";
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
  *
  * Campagne V1 — Landingspagina (Desktop), Figma "Home": drie viewports
  * (1800+ = 11872:2, 1440–1799 = 11928:1835, 1240–1439 = 11928:1704).
- * Volgorde (contentvoorstel): herkenning, werkwijze, bewijs, cases, slot-CTA, formulieren.
+ * Volgorde (contentvoorstel): herkenning, werkwijze, bewijs, cases, slot-CTA, veelgestelde vragen, formulieren.
  * De footer staat in Figma op hidden en wordt daarom niet getoond (Footer.tsx blijft staan).
  */
 export default function RSCampagneBPage() {
@@ -35,6 +36,7 @@ export default function RSCampagneBPage() {
         <Resultaten />
         <OmCase />
         <SlotCta />
+        <Faq />
         <Vervolgstappen />
       </main>
     </>
