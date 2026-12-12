@@ -4,8 +4,12 @@ import type { FormEvent } from "react";
 
 /**
  * Twee aanvraagformulieren. Er is (nog) geen backend of formulierdienst
- * gekoppeld: versturen doet voorlopig niets.
+ * gekoppeld. Het eerste formulier start direct de download van de
+ * functiegroepkaart (PDF in /public); er wordt niets opgeslagen of verstuurd.
+ * Het tweede formulier doet voorlopig niets.
  */
+const KAART_PDF = "/RSCampagne/functiegroepkaart.pdf";
+const KAART_BESTAND = "Functiegroepkaart-RocketSourcers.pdf";
 function Veld({
   naam,
   label,
@@ -97,11 +101,21 @@ function Checklijst({ items, donker = false }: { items: string[]; donker?: boole
 export default function Formulieren() {
   const onSubmit = (e: FormEvent<HTMLFormElement>) => e.preventDefault();
 
+  const downloadKaart = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const a = document.createElement("a");
+    a.href = KAART_PDF;
+    a.download = KAART_BESTAND;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+
   return (
     <div className="flex flex-col gap-6 min-[1000px]:flex-row">
       <form
         id="functiegroepkaart"
-        onSubmit={onSubmit}
+        onSubmit={downloadKaart}
         className="flex min-w-0 flex-1 flex-col gap-8 self-stretch overflow-clip rounded-[32px] bg-white px-4 py-6 min-[720px]:p-8 shadow-[0_30px_60px_rgba(0,0,0,0.08)] min-[1240px]:p-[56px]"
       >
         <span className={BADGE}>Zelf aan de slag met de functiegroepkaart</span>
@@ -126,7 +140,7 @@ export default function Formulieren() {
           Ontvang de functiegroepkaart
         </button>
         <p className="text-center text-xs italic leading-[1.6] text-black min-[720px]:text-base min-[720px]:not-italic min-[720px]:leading-[1.5]">
-          De PDF komt per e-mail binnen.
+          De PDF wordt direct gedownload.
           <Privacy />
         </p>
       </form>
