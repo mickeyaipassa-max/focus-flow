@@ -123,7 +123,7 @@ export default function Segmenten() {
       <div className={`${CONTAINER} relative flex flex-col items-center gap-8 min-[720px]:gap-12`}>
         {/* Kop: 1150px breed, gecentreerd op de kolom (steekt bij 800px aan beide kanten even ver uit) */}
         <div className="flex w-[1150px] max-w-[calc(100vw-48px)] flex-col items-center gap-4 text-center">
-          <p className="flex items-center gap-[10px] rounded-full border border-solid border-white bg-white/60 px-4 py-2 text-base font-semibold leading-[normal] text-[#1d1d1d]">
+          <p className="flex items-center gap-[10px] rounded-full border border-solid border-white bg-white/60 px-4 py-2 text-xs font-semibold leading-[normal] text-[#1d1d1d] min-[720px]:text-base">
             <img src={asset("search.svg")} alt="" width={14} height={14} className="size-[14px]" />
             Herkenbaar?
           </p>
@@ -142,23 +142,23 @@ export default function Segmenten() {
           {KAARTEN.map((k) => (
             <article
               key={k.titel}
-              className={`flex min-w-0 flex-1 flex-col items-start gap-6 overflow-clip rounded-[36px] px-6 py-9 shadow-[0_30px_60px_rgba(0,0,0,0.08)] backdrop-blur-[18px] border-[1.5px] border-solid border-white/95 ${k.achtergrond}`}
+              className={`flex min-w-0 flex-1 flex-col items-center gap-6 overflow-clip rounded-[36px] px-4 py-9 min-[720px]:items-start min-[720px]:px-6 shadow-[0_30px_60px_rgba(0,0,0,0.08)] backdrop-blur-[18px] border-[1.5px] border-solid border-white/95 ${k.achtergrond}`}
             >
-              <div className="flex w-full flex-col gap-4">
-                <ul className="flex flex-wrap content-start gap-1">
+              <div className="flex w-full flex-col gap-4 text-center min-[720px]:text-left">
+                <ul className="flex flex-wrap content-start justify-center gap-1 min-[720px]:justify-start">
                   {k.chips.map((c) => (
                     <li
                       key={c}
-                      className="whitespace-nowrap rounded-full border border-solid border-[rgba(29,29,29,0.12)] bg-white/55 px-[14px] py-2 text-xs font-medium leading-[normal] text-[#1d1d1d]"
+                      className="whitespace-nowrap rounded-full border border-solid border-[rgba(29,29,29,0.12)] bg-white/55 px-[14px] py-2 text-[10px] font-medium leading-[normal] text-[#1d1d1d] min-[720px]:text-xs"
                     >
                       {c}
                     </li>
                   ))}
                 </ul>
-                <h3 className="text-2xl font-semibold leading-[1.15] tracking-[-0.48px] text-[#1d1d1d]">
+                <h3 className="text-lg font-semibold leading-[21px] tracking-[-0.48px] text-[#1d1d1d] min-[720px]:text-2xl min-[720px]:leading-[1.15]">
                   {k.titel}
                 </h3>
-                <p className="text-base leading-[1.55] text-[rgba(29,29,29,0.72)]">{k.tekst}</p>
+                <p className="text-sm leading-[1.6] text-[rgba(29,29,29,0.72)] min-[720px]:text-base min-[720px]:leading-[1.55]">{k.tekst}</p>
               </div>
               <div className="mt-auto flex w-full flex-col items-center gap-[10px] leading-[normal] min-[720px]:items-start min-[720px]:whitespace-nowrap min-[1440px]:items-center">
                 <a
@@ -166,9 +166,9 @@ export default function Segmenten() {
                   className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#ee7203] to-[#d93b09] py-2 pl-5 pr-4 text-center font-semibold text-white transition-opacity hover:opacity-90 min-[720px]:w-auto min-[1440px]:w-full"
                 >
                   <span className="text-[15px]">{k.knop}</span>
-                  <span aria-hidden className="text-[22px]">→</span>
+                  <span aria-hidden className="hidden text-[22px] min-[720px]:inline">→</span>
                 </a>
-                <p className="text-base text-[#1d1d1d]">Vrijblijvende sourcingcall</p>
+                <p className="text-sm italic leading-6 text-black min-[720px]:text-base min-[720px]:not-italic min-[720px]:leading-[normal] min-[720px]:text-[#1d1d1d]">Vrijblijvende sourcingcall</p>
               </div>
             </article>
           ))}

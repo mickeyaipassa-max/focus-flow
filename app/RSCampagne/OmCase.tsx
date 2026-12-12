@@ -40,12 +40,12 @@ export default function OmCase() {
   return (
     <section id="om-case" className="bg-white py-12 min-[720px]:py-[72px]">
       <div className={`${CONTAINER_WIDE} flex flex-col gap-10 min-[720px]:gap-16`}>
-        <div className="flex flex-col items-start gap-4">
-          <p className="flex items-center gap-[10px] rounded-full border border-solid border-white/95 bg-linear-to-r from-[#ee7203] to-[#d93b09] px-4 py-2 text-base font-semibold leading-[normal] text-white">
+        <div className="flex flex-col items-center gap-4 text-center min-[720px]:items-start min-[720px]:text-left">
+          <p className="flex items-center gap-[10px] rounded-full border border-solid border-white/95 bg-linear-to-r from-[#ee7203] to-[#d93b09] px-4 py-2 text-xs font-semibold leading-[normal] text-white min-[720px]:text-base">
             <img src={asset("feather-briefcase-wit.svg")} alt="" width={14} height={14} className="size-[14px]" />
             In de praktijk
           </p>
-          <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[1.05] tracking-[-0.01em] text-[#fc682e]">
+          <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[0.96] tracking-[-0.02em] text-[#fc682e] min-[720px]:leading-[1.05] min-[720px]:tracking-[-0.01em]">
             <span className="block text-black">Rocketsourcers als onderdeel</span>
             <span className="block">van het recruitmentteam</span>
           </h2>

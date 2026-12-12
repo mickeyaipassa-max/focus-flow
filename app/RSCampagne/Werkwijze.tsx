@@ -64,14 +64,14 @@ export default function Werkwijze() {
       ))}
 
       <div className={`${CONTAINER_WIDE} relative flex flex-col items-center gap-6`}>
-        <div className="flex w-full flex-col items-center gap-6">
+        <div className="flex w-full flex-col items-center gap-4 min-[720px]:gap-6">
           <div className="flex items-center gap-[10px] rounded-full border border-solid border-white/95 bg-white/60 px-4 py-2">
             <img src={asset("feather-users.svg")} alt="" width={14} height={14} className="size-[14px]" />
-            <span className="whitespace-nowrap text-base font-semibold leading-[normal]">
+            <span className="whitespace-nowrap text-xs font-semibold leading-[normal] min-[720px]:text-base">
               Zo werkt de samenwerking
             </span>
           </div>
-          <div className="flex w-full flex-col items-center text-center">
+          <div className="flex w-full flex-col items-center gap-4 text-center min-[720px]:gap-0">
             <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[0.96] tracking-[-0.02em] text-[#1d1d1d]">
               <span className="block">Sourcing georganiseerd</span>
               <span className="block text-[#fc682e]">rond jullie team</span>
@@ -91,8 +91,8 @@ export default function Werkwijze() {
                 <span className="text-sm font-medium text-[rgba(29,29,29,0.55)]">Stap {s.nr}</span>
               </div>
               <div className="flex flex-1 flex-col gap-[14px]">
-                <h3 className="text-[24px] font-semibold leading-[1.15] tracking-[-0.6px] min-[720px]:text-[30px]">{s.titel}</h3>
-                <p className="text-base leading-[1.55] text-[rgba(29,29,29,0.72)]">{s.tekst}</p>
+                <h3 className="text-lg font-semibold leading-[27.6px] tracking-[-0.6px] min-[720px]:text-[30px] min-[720px]:leading-[1.15]">{s.titel}</h3>
+                <p className="text-sm leading-[1.6] text-[rgba(29,29,29,0.72)] min-[720px]:text-base min-[720px]:leading-[1.55]">{s.tekst}</p>
               </div>
             </li>
           ))}
@@ -106,10 +106,10 @@ export default function Werkwijze() {
               <img src={asset("feather-clipboard.svg")} alt="" width={14} height={14} className="size-[14px]" />
               RocketSourcers
             </span>
-            <h3 className="text-[24px] font-semibold leading-[normal] tracking-[-0.24px]">
+            <h3 className="text-lg font-semibold leading-[27.6px] tracking-[-0.6px] min-[720px]:text-[24px] min-[720px]:leading-[normal] min-[720px]:tracking-[-0.24px]">
               RocketSourcers bereidt voor
             </h3>
-            <p className="text-base leading-[1.55] text-[rgba(29,29,29,0.72)]">
+            <p className="text-sm leading-[1.6] text-[rgba(29,29,29,0.72)] min-[720px]:text-base min-[720px]:leading-[1.55]">
               We dragen geïnteresseerde kandidaten voor. Afhankelijk van de
               afspraken verzorgen we ook cv-screening en gespreksplanning.
             </p>
@@ -125,10 +125,10 @@ export default function Werkwijze() {
               <img src={asset("feather-message.svg")} alt="" width={14} height={14} className="size-[14px]" />
               Jullie team
             </span>
-            <h3 className="text-[24px] font-semibold leading-[normal] tracking-[-0.24px]">
+            <h3 className="text-lg font-semibold leading-[27.6px] tracking-[-0.6px] min-[720px]:text-[24px] min-[720px]:leading-[normal] min-[720px]:tracking-[-0.24px]">
               Jullie team voert de gesprekken
             </h3>
-            <p className="text-base leading-[1.55] text-[rgba(29,29,29,0.72)]">
+            <p className="text-sm leading-[1.6] text-[rgba(29,29,29,0.72)] min-[720px]:text-base min-[720px]:leading-[1.55]">
               Recruiters voeren de selectiegesprekken, stemmen af met
               vacaturehouders en begeleiden de selectie en aanname.
             </p>
