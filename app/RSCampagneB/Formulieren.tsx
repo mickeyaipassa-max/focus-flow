@@ -24,7 +24,7 @@ function Veld({
     <div className="flex flex-col gap-2">
       <label
         htmlFor={id}
-        className={`text-[15px] font-medium leading-[normal] ${donker ? "text-[#1d1d1d] min-[720px]:text-white" : "text-[#1d1d1d]"}`}
+        className={`text-[15px] font-medium leading-[normal] ${donker ? "text-white" : "text-[#1d1d1d]"}`}
       >
         {label}
       </label>
@@ -34,7 +34,7 @@ function Veld({
         type={type}
         placeholder={placeholder}
         className={`w-full rounded-lg bg-white px-[18px] py-4 text-sm leading-[1.6] text-[#1d1d1d] outline-none placeholder:text-[#757575] min-[720px]:text-base min-[720px]:leading-[normal] min-[720px]:placeholder:text-[rgba(29,29,29,0.72)] focus-visible:ring-2 focus-visible:ring-[#fc682e] ${
-          donker ? "border border-solid border-[#e4e4e4] min-[720px]:border-0" : "border border-solid border-[#e4e4e4]"
+          donker ? "border-0" : "border border-solid border-[#e4e4e4]"
         }`}
       />
     </div>
@@ -84,7 +84,7 @@ function Checklijst({ items, donker = false }: { items: string[]; donker?: boole
       {items.map((c) => (
         <li
           key={c}
-          className={`flex items-center gap-3 text-sm font-medium leading-[1.6] min-[720px]:text-base min-[720px]:leading-[normal] ${donker ? "text-[#1d1d1d] min-[720px]:text-white" : "text-[#1d1d1d]"}`}
+          className={`flex items-center gap-3 text-sm font-medium leading-[1.6] min-[720px]:text-base min-[720px]:leading-[normal] ${donker ? "text-white" : "text-[#1d1d1d]"}`}
         >
           <img src="/RSCampagne/check.svg" alt="" width={22} height={22} className="size-[22px] shrink-0" />
           {c}
@@ -134,10 +134,10 @@ export default function Formulieren() {
       <form
         id="sourcinggesprek"
         onSubmit={onSubmit}
-        className="flex min-w-0 flex-1 flex-col gap-8 self-stretch overflow-clip rounded-[32px] bg-white px-4 py-6 min-[720px]:bg-black min-[720px]:p-8 shadow-[0_30px_60px_rgba(0,0,0,0.08)] min-[1240px]:p-[56px]"
+        className="flex min-w-0 flex-1 flex-col gap-8 self-stretch overflow-clip rounded-[32px] bg-black px-4 py-6 min-[720px]:p-8 shadow-[0_30px_60px_rgba(0,0,0,0.08)] min-[1240px]:p-[56px]"
       >
         <span className={BADGE}>Vrijblijvend gesprek</span>
-        <div className="flex flex-col gap-[14px] text-center text-[#1d1d1d] min-[720px]:text-left min-[720px]:text-white">
+        <div className="flex flex-col gap-[14px] text-center text-white min-[720px]:text-left">
           <h3 className="text-base font-bold leading-[27.6px] min-[720px]:text-2xl min-[720px]:leading-[1.15]">Bespreek jullie wervingsvraag</h3>
           <div className="text-sm leading-[1.6] min-[720px]:text-base min-[720px]:leading-[1.55]">
             <p>
@@ -157,7 +157,7 @@ export default function Formulieren() {
         <button type="submit" className={KNOP_PIL_KLEIN}>
           Plan een vrijblijvend gesprek
         </button>
-        <p className="text-center text-xs italic leading-[1.6] text-black min-[720px]:text-base min-[720px]:not-italic min-[720px]:leading-[1.5] min-[720px]:text-white">
+        <p className="text-center text-xs italic leading-[1.6] text-white min-[720px]:text-base min-[720px]:not-italic min-[720px]:leading-[1.5]">
           Binnen 2 werkdagen nemen we contact op om het gesprek in te plannen.
           <Privacy />
         </p>
