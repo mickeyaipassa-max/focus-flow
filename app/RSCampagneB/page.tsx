@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Faq from "./Faq";
-import Header from "./Header";
 import Hero from "./Hero";
 import OmCase from "./OmCase";
 import Resultaten from "./Resultaten";
@@ -24,11 +23,11 @@ export const metadata: Metadata = {
  * (1800+ = 11872:2, 1440–1799 = 11928:1835, 1240–1439 = 11928:1704).
  * Volgorde (contentvoorstel): herkenning, bewijs, werkwijze, cases, slot-CTA, veelgestelde vragen, formulieren.
  * De footer staat in Figma op hidden en wordt daarom niet getoond (Footer.tsx blijft staan).
+ * Topbalk, header en navigatie zijn bewust weggelaten: de pagina is een campagnepagina zonder menu.
  */
 export default function RSCampagneBPage() {
   return (
     <>
-      <Header />
       <main>
         <Hero />
         <Segmenten />
