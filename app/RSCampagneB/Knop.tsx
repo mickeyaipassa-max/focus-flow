@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { VERLOOP, asset } from "./stijl";
+import { VERLOOP } from "./stijl";
 
 type Variant = "primair" | "outline";
 
@@ -12,18 +12,6 @@ export function knopKlassen(variant: Variant = "primair", breed = false, breedMo
       ? `${VERLOOP} text-white`
       : "border-[1.5px] border-solid border-[#fc682e] bg-white text-[#1d1d1d]";
   return `${basis} ${kleur}${breed ? " w-full justify-center" : ""}${breedMobiel ? " w-full justify-center min-[720px]:w-auto" : ""}`;
-}
-
-export function KnopPijl({ variant = "primair" }: { variant?: Variant }) {
-  return (
-    <img
-      src={asset(variant === "primair" ? "arrow-wit.svg" : "arrow-donker.svg")}
-      alt=""
-      width={20}
-      height={20}
-      className="hidden size-5 shrink-0 min-[720px]:block"
-    />
-  );
 }
 
 export default function Knop({
@@ -43,7 +31,6 @@ export default function Knop({
   return (
     <a href={href} className={knopKlassen(variant, breed, breedMobiel)}>
       {children}
-      <KnopPijl variant={variant} />
     </a>
   );
 }

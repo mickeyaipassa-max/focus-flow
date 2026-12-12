@@ -37,7 +37,6 @@ function CaseLink({ children, href }: { children: string; href: string }) {
       className="flex min-h-14 w-full items-center justify-center gap-[10px] rounded-full bg-linear-to-r from-[#ee7203] to-[#d93b09] px-4 py-[18px] text-base font-semibold leading-[normal] text-white transition-opacity hover:opacity-90 min-[720px]:inline-flex min-[720px]:min-h-0 min-[720px]:w-auto min-[720px]:justify-start min-[720px]:whitespace-nowrap min-[720px]:rounded-none min-[720px]:bg-none min-[720px]:p-0 min-[720px]:text-[17px] min-[720px]:text-[#fc682e] min-[720px]:hover:underline min-[720px]:hover:opacity-100"
     >
       {children}
-      <img src={asset("arrow-link.svg")} alt="" width={20} height={20} className="hidden size-5 min-[720px]:block" />
     </a>
   );
 }

@@ -168,7 +168,6 @@ export default function Segmenten() {
                   className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#ee7203] to-[#d93b09] py-2 pl-5 pr-4 text-center font-semibold text-white transition-opacity hover:opacity-90 min-[720px]:w-auto min-[1440px]:w-full"
                 >
                   <span className="text-[15px]">{k.knop}</span>
-                  <span aria-hidden className="hidden text-[22px] min-[720px]:inline">→</span>
                 </a>
                 <p className="text-center text-sm italic leading-6 text-black min-[720px]:text-base min-[720px]:not-italic min-[720px]:leading-[normal] min-[720px]:text-[#1d1d1d]">Vrijblijvend gesprek</p>
               </div>

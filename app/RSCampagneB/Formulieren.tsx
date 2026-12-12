@@ -1,7 +1,6 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { KnopPijl } from "./Knop";
 
 /**
  * Twee aanvraagformulieren. Er is (nog) geen backend of formulierdienst
@@ -125,7 +124,6 @@ export default function Formulieren() {
         </div>
         <button type="submit" className={KNOP_PIL}>
           Ontvang de functiegroepkaart
-          <KnopPijl />
         </button>
         <p className="text-center text-xs italic leading-[1.6] text-black min-[720px]:text-base min-[720px]:not-italic min-[720px]:leading-[1.5]">
           De PDF komt per e-mail binnen.
@@ -158,7 +156,6 @@ export default function Formulieren() {
         </div>
         <button type="submit" className={KNOP_PIL_KLEIN}>
           Plan een vrijblijvend gesprek
-          <KnopPijl />
         </button>
         <p className="text-center text-xs italic leading-[1.6] text-black min-[720px]:text-base min-[720px]:not-italic min-[720px]:leading-[1.5] min-[720px]:text-white">
           Binnen 2 werkdagen nemen we contact op om het gesprek in te plannen.
