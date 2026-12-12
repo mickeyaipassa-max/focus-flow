@@ -168,7 +168,7 @@ export default function Segmenten() {
                   <span className="text-[15px]">{k.knop}</span>
                   <span aria-hidden className="hidden text-[22px] min-[720px]:inline">→</span>
                 </a>
-                <p className="text-sm italic leading-6 text-black min-[720px]:text-base min-[720px]:not-italic min-[720px]:leading-[normal] min-[720px]:text-[#1d1d1d]">Vrijblijvende sourcingcall</p>
+                <p className="text-center text-sm italic leading-6 text-black min-[720px]:text-base min-[720px]:not-italic min-[720px]:leading-[normal] min-[720px]:text-[#1d1d1d]">Vrijblijvende sourcingcall</p>
               </div>
             </article>
           ))}

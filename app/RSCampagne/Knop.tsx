@@ -21,7 +21,7 @@ export function KnopPijl({ variant = "primair" }: { variant?: Variant }) {
       alt=""
       width={20}
       height={20}
-      className="size-5 shrink-0"
+      className="hidden size-5 shrink-0 min-[720px]:block"
     />
   );
 }

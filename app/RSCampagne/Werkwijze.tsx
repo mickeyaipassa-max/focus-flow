@@ -101,7 +101,7 @@ export default function Werkwijze() {
         <div
           className={`flex w-full flex-col items-stretch gap-7 overflow-clip rounded-[36px] bg-white/[0.39] p-6 backdrop-blur-[20px] min-[720px]:p-[34px] min-[900px]:flex-row min-[900px]:items-center ${GLAS_LICHT}`}
         >
-          <div className="flex min-w-0 flex-1 flex-col items-start gap-3">
+          <div className="flex min-w-0 flex-1 flex-col items-center gap-3 text-center min-[720px]:items-start min-[720px]:text-left">
             <span className={LABEL_KLEIN}>
               <img src={asset("feather-clipboard.svg")} alt="" width={14} height={14} className="size-[14px]" />
               RocketSourcers
@@ -120,7 +120,7 @@ export default function Werkwijze() {
           >
             <img src={asset("uitwisseling.svg")} alt="" width={28} height={28} className="size-[28px]" />
           </span>
-          <div className="flex min-w-0 flex-1 flex-col items-start gap-3">
+          <div className="flex min-w-0 flex-1 flex-col items-center gap-3 text-center min-[720px]:items-start min-[720px]:text-left">
             <span className={LABEL_KLEIN}>
               <img src={asset("feather-message.svg")} alt="" width={14} height={14} className="size-[14px]" />
               Jullie team

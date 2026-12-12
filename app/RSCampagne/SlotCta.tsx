@@ -63,18 +63,18 @@ export default function SlotCta() {
       <div
         className={`${CONTAINER_WIDE} relative flex flex-col items-start gap-12 min-[1240px]:flex-row min-[1240px]:items-center min-[1240px]:gap-8`}
       >
-        <div className="flex min-w-0 flex-1 flex-col items-start gap-8">
+        <div className="flex min-w-0 flex-1 flex-col items-center gap-8 text-center min-[720px]:items-start min-[720px]:text-left">
           <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-none tracking-[-0.56px]">
             Welke functie <br className="hidden min-[1240px]:block" />
             komt bij jullie <span className="text-[#fc682e]">steeds terug?</span>
           </h2>
-          <p className="text-sm leading-[1.4] min-[720px]:text-base min-[720px]:leading-[1.55]">
+          <p className="text-sm leading-[1.6] min-[720px]:text-base min-[720px]:leading-[1.55]">
             Denk aan één functie waarvoor jullie vaak mensen zoeken. In een
             vrijblijvend gesprek kijken we samen wat veel tijd kost, welk
             zoekwerk wij kunnen overnemen en wanneer jullie het contact met
             kandidaten overnemen.
           </p>
-          <Knop href="#sourcinggesprek">Vraag een gesprek aan</Knop>
+          <Knop href="#sourcinggesprek" breedMobiel>Vraag een vrijblijvend gesprek aan</Knop>
         </div>
 
         <div
