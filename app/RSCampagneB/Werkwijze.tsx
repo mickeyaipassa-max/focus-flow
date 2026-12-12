@@ -1,3 +1,4 @@
+import Pil from "./Pil";
 import { CONTAINER_WIDE, GLAS_LICHT, asset } from "./stijl";
 
 const STAPPEN = [
@@ -65,12 +66,12 @@ export default function Werkwijze() {
 
       <div className={`${CONTAINER_WIDE} relative flex flex-col items-center gap-6`}>
         <div className="flex w-full flex-col items-center gap-4 min-[720px]:gap-6">
-          <div className="flex items-center gap-[10px] rounded-full border border-solid border-white/95 bg-white/60 px-4 py-2">
+          <Pil className="flex items-center gap-[10px] rounded-full border border-solid border-white/95 bg-white/60 px-4 py-2">
             <img src={asset("feather-users.svg")} alt="" width={14} height={14} className="size-[14px]" />
             <span className="whitespace-nowrap text-xs font-semibold leading-[normal] min-[720px]:text-base">
               Zo werkt de samenwerking
             </span>
-          </div>
+          </Pil>
           <div className="flex w-full flex-col items-center gap-4 text-center min-[720px]:gap-0">
             <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[0.96] tracking-[-0.02em] text-[#1d1d1d]">
               <span className="block">Wij bouwen het netwerk.</span>

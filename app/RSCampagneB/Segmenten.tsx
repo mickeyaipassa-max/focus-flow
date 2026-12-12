@@ -1,3 +1,4 @@
+import Pil from "./Pil";
 import { CONTAINER, asset } from "./stijl";
 import styles from "./Segmenten.module.css";
 
@@ -123,10 +124,10 @@ export default function Segmenten() {
       <div className={`${CONTAINER} relative flex flex-col items-center gap-8 min-[720px]:gap-12`}>
         {/* Kop: 1150px breed, gecentreerd op de kolom (steekt bij 800px aan beide kanten even ver uit) */}
         <div className="flex w-[1150px] max-w-[calc(100vw-48px)] flex-col items-center gap-4 text-center">
-          <p className="flex items-center gap-[10px] rounded-full border border-solid border-white bg-white/60 px-4 py-2 text-xs font-semibold leading-[normal] text-[#1d1d1d] min-[720px]:text-base">
+          <Pil className="flex items-center gap-[10px] rounded-full border border-solid border-white bg-white/60 px-4 py-2 text-xs font-semibold leading-[normal] text-[#1d1d1d] min-[720px]:text-base">
             <img src={asset("search.svg")} alt="" width={14} height={14} className="size-[14px]" />
             Herkenbaar?
-          </p>
+          </Pil>
           <h2 className="text-[20px] min-[720px]:text-[28px] min-[1240px]:text-[clamp(34px,4.5vw,56px)] font-black uppercase leading-[0.96] tracking-[-0.02em] text-[#1d1d1d]">
             Dezelfde functies, <span className="text-[#fc682e]">steeds opnieuw dezelfde zoektocht.</span>
           </h2>

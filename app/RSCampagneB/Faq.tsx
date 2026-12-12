@@ -1,4 +1,5 @@
 import Knop from "./Knop";
+import Pil from "./Pil";
 import { CONTAINER_WIDE, asset } from "./stijl";
 
 /**
@@ -61,10 +62,10 @@ export default function Faq() {
         className={`${CONTAINER_WIDE} flex flex-col gap-8 min-[720px]:gap-12 min-[1240px]:grid min-[1240px]:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] min-[1240px]:items-start min-[1240px]:gap-16`}
       >
         <div className="flex flex-col items-center gap-4 text-center min-[720px]:items-start min-[720px]:text-left min-[1240px]:gap-6">
-          <p className="flex items-center gap-[10px] rounded-full bg-[#fff2e9] px-4 py-2 text-xs font-semibold leading-[normal] text-[#1d1d1d] min-[720px]:text-base">
+          <Pil className="flex items-center gap-[10px] rounded-full bg-[#fff2e9] px-4 py-2 text-xs font-semibold leading-[normal] text-[#1d1d1d] min-[720px]:text-base">
             <img src={asset("feather-message.svg")} alt="" width={14} height={14} className="size-[14px]" />
             Veelgestelde vragen
-          </p>
+          </Pil>
           <h2
             id="faq-kop"
             className="text-[20px] font-black uppercase leading-[0.96] tracking-[-0.02em] text-[#1d1d1d] min-[720px]:text-[28px] min-[1240px]:text-[clamp(32px,3.2vw,52px)]"
