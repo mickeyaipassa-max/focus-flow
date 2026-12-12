@@ -3,13 +3,9 @@
 import type { FormEvent } from "react";
 
 /**
- * Twee blokken. Het eerste is een directe download van de functiegroepkaart
- * (PDF in /public, zonder formulier of gegevens). Het tweede is een
- * aanvraagformulier; er is (nog) geen backend of formulierdienst gekoppeld,
- * dus versturen doet voorlopig niets.
+ * Twee aanvraagformulieren. Er is (nog) geen backend of formulierdienst
+ * gekoppeld: versturen doet voorlopig niets.
  */
-const KAART_PDF = "/RSCampagne/functiegroepkaart.pdf";
-const KAART_BESTAND = "Functiegroepkaart-RocketSourcers.pdf";
 function Veld({
   naam,
   label,
@@ -103,8 +99,9 @@ export default function Formulieren() {
 
   return (
     <div className="flex flex-col gap-6 min-[1000px]:flex-row">
-      <div
+      <form
         id="functiegroepkaart"
+        onSubmit={onSubmit}
         className="flex min-w-0 flex-1 flex-col gap-8 self-stretch overflow-clip rounded-[32px] bg-white px-4 py-6 min-[720px]:p-8 shadow-[0_30px_60px_rgba(0,0,0,0.08)] min-[1240px]:p-[56px]"
       >
         <span className={BADGE}>Zelf aan de slag met de functiegroepkaart</span>
@@ -120,10 +117,19 @@ export default function Formulieren() {
           </p>
         </div>
         <Checklijst items={CHECKS} />
-        <a href={KAART_PDF} download={KAART_BESTAND} className={`${KNOP_PIL} mt-auto`}>
-          Download de functiegroepkaart
-        </a>
-      </div>
+        <div className="flex flex-col gap-[18px]">
+          <Veld naam="werkmail" label="Werkmail" placeholder="naam@organisatie.nl" type="email" />
+          <Veld naam="organisatie" label="Organisatie" placeholder="Bijv. uitvoeringsorganisatie of gemeente" />
+          <Veld naam="functiegroep" label="Welke functiegroep komt steeds terug? (optioneel)" placeholder="Bijv. informatiebeveiliging" />
+        </div>
+        <button type="submit" className={KNOP_PIL}>
+          Ontvang de functiegroepkaart
+        </button>
+        <p className="text-center text-xs italic leading-[1.6] text-black min-[720px]:text-base min-[720px]:not-italic min-[720px]:leading-[1.5]">
+          De PDF komt per e-mail binnen.
+          <Privacy />
+        </p>
+      </form>
 
       <form
         id="sourcinggesprek"
