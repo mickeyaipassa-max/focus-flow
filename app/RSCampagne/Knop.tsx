@@ -6,7 +6,7 @@ type Variant = "primair" | "outline";
 /** Klassen van de Figma-component "Button" (Campagne V1 knop). */
 export function knopKlassen(variant: Variant = "primair", breed = false, breedMobiel = false) {
   const basis =
-    "inline-flex h-14 items-center gap-3 rounded-full px-6 py-[18px] text-base font-semibold leading-[normal] transition-opacity hover:opacity-90 min-[720px]:h-auto min-[720px]:px-8 min-[720px]:py-5 min-[720px]:text-[18px]";
+    "inline-flex h-14 items-center gap-3 rounded-full px-6 py-[18px] text-base font-semibold leading-[normal] transition-opacity hover:opacity-90 min-[720px]:h-auto min-[720px]:px-8 min-[720px]:py-5 min-[720px]:text-base min-[1800px]:text-[18px]";
   const kleur =
     variant === "primair"
       ? `${VERLOOP} text-white`

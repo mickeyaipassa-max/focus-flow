@@ -60,11 +60,11 @@ const BADGE =
   "self-center rounded-full bg-[#fc682e] px-[14px] py-[7px] text-xs font-semibold leading-[normal] text-white min-[720px]:self-start min-[720px]:text-base";
 
 const KNOP_PIL =
-  "flex w-full items-center justify-center gap-3 rounded-full px-8 py-5 text-[18px] font-semibold leading-[normal] text-white transition-opacity hover:opacity-90 bg-linear-to-r from-[#ee7203] to-[#d93b09]";
+  "flex w-full items-center justify-center gap-3 rounded-full px-8 py-5 text-[18px] font-semibold leading-[normal] text-white transition-opacity hover:opacity-90 bg-linear-to-r from-[#ee7203] to-[#d93b09] min-[720px]:text-base min-[1800px]:text-[18px]";
 
 /** Tweede formulier: op mobiel 16px met 24px zijpadding (Figma 12013:908). */
 const KNOP_PIL_KLEIN =
-  "flex w-full items-center justify-center gap-3 rounded-full px-6 py-5 text-base font-semibold leading-[normal] text-white transition-opacity hover:opacity-90 bg-linear-to-r from-[#ee7203] to-[#d93b09] min-[720px]:px-8 min-[720px]:text-[18px]";
+  "flex w-full items-center justify-center gap-3 rounded-full px-6 py-5 text-base font-semibold leading-[normal] text-white transition-opacity hover:opacity-90 bg-linear-to-r from-[#ee7203] to-[#d93b09] min-[720px]:px-8 min-[1800px]:text-[18px]";
 
 function Checklijst({ items, donker = false }: { items: string[]; donker?: boolean }) {
   return (
