@@ -293,7 +293,7 @@ export function Vinder() {
                   type="button"
                   aria-pressed={actief}
                   onClick={() => setPersoon(index)}
-                  className={`rounded-full border px-4 py-2 text-base leading-[1.5] text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
+                  className={`inline-flex h-10 items-center rounded-full border px-[15px] text-base leading-[1.5] text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
                     actief ? "border-[#0f865d] bg-[#eef4e3]" : "border-[#0000001f] bg-white hover:border-black"
                   }`}
                   style={actief ? AVENIR_BOLD : AVENIR}
