@@ -7,7 +7,8 @@ import { Alert } from "@/components/Alert";
 import { Button } from "@/components/Button";
 import { Icon } from "@/components/Icon";
 import { List } from "@/components/List";
-import { VERZEKERINGEN, VOORWAARDEN, type Verzekering } from "./data";
+import { useInlogstatus } from "@/lib/inlogstatus";
+import { PERSONEN, VERZEKERINGEN, VOORWAARDEN, type Verzekering } from "./data";
 
 const MEMPHIS = { fontFamily: "var(--font-memphis-medium)" } as const;
 const AVENIR = { fontFamily: "var(--font-avenir-book)" } as const;
@@ -185,12 +186,21 @@ function Tab({
  * zoals in het mobiele frame; daar is geen keuze nodig.
  */
 export function Vinder() {
-  const [gekozen, setGekozen] = useState(0);
+  const { ingelogd } = useInlogstatus();
+  const [persoon, setPersoon] = useState(0);
+  const [gekozenNaam, setGekozenNaam] = useState(VERZEKERINGEN[0].naam);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
+  /* Uitgelogd: alle verzekeringen. Ingelogd: de lijst van de gekozen pill (Figma 1441/1442/1443). */
+  const zichtbaar = ingelogd
+    ? PERSONEN[persoon].verzekeringen.flatMap((naam) => VERZEKERINGEN.find((v) => v.naam === naam) ?? [])
+    : VERZEKERINGEN;
+  /* Staat de gekozen verzekering niet in de lijst van de nieuwe pill, dan valt de keuze terug op de eerste (Basisverzekering). */
+  const gekozen = Math.max(0, zichtbaar.findIndex((v) => v.naam === gekozenNaam));
+
   function kies(index: number) {
-    const volgende = (index + VERZEKERINGEN.length) % VERZEKERINGEN.length;
-    setGekozen(volgende);
+    const volgende = (index + zichtbaar.length) % zichtbaar.length;
+    setGekozenNaam(zichtbaar[volgende].naam);
     tabs.current[volgende]?.focus();
   }
 
@@ -198,7 +208,7 @@ export function Vinder() {
     if (event.key === "ArrowDown") kies(index + 1);
     else if (event.key === "ArrowUp") kies(index - 1);
     else if (event.key === "Home") kies(0);
-    else if (event.key === "End") kies(VERZEKERINGEN.length - 1);
+    else if (event.key === "End") kies(zichtbaar.length - 1);
     else return;
     event.preventDefault();
   }
@@ -213,19 +223,40 @@ export function Vinder() {
         <h2 id="vinder-titel" className="text-black text-[40px] leading-[1.2]" style={MEMPHIS}>
           Kijk wat je vergoed krijgt:
         </h2>
+        {ingelogd && (
+          <div role="group" aria-label="Voor wie wil je de vergoeding zien?" className="flex flex-wrap items-center gap-4">
+            {PERSONEN.map((p, index) => {
+              const actief = persoon === index;
+              return (
+                <button
+                  key={p.naam}
+                  type="button"
+                  aria-pressed={actief}
+                  onClick={() => setPersoon(index)}
+                  className={`rounded-full border px-4 py-2 text-base leading-[1.5] text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
+                    actief ? "border-[#0f865d] bg-[#eef4e3]" : "border-[#0000001f] bg-white hover:border-black"
+                  }`}
+                  style={actief ? AVENIR_BOLD : AVENIR}
+                >
+                  {p.naam}
+                </button>
+              );
+            })}
+          </div>
+        )}
         <div className="flex w-full items-start gap-8">
           <div className="flex w-[min(384px,40%)] shrink-0 flex-col gap-2">
             <p id="tabs-label" className="text-black text-base leading-[1.5]" style={AVENIR}>
               Kies je (aanvullende) verzekering:
             </p>
             <div role="tablist" aria-orientation="vertical" aria-labelledby="tabs-label" className="flex flex-col gap-2">
-              {VERZEKERINGEN.map((v, index) => (
+              {zichtbaar.map((v, index) => (
                 <Tab
                   key={v.naam}
                   v={v}
                   id={`tab-${index}`}
                   geselecteerd={gekozen === index}
-                  onSelect={() => setGekozen(index)}
+                  onSelect={() => setGekozenNaam(v.naam)}
                   onKeyDown={(event) => toets(event, index)}
                   refCallback={(element) => {
                     tabs.current[index] = element;
@@ -236,7 +267,7 @@ export function Vinder() {
             <InfoKaart titel="Heb je een a.s.r. Doorgaan verzekering?" tekst="Heb je een a.s.r. Doorgaan verzekering? Bekijk je vergoeding." knop="Naar a.s.r. Doorgaan" icoon="chevron-right-md" />
             <InfoKaart titel="Heb je een VvAA verzekering?" tekst="Heb je een VvAA verzekering? Bekijk je vergoeding." knop="Naar VvAA" icoon="chevron-right-md" />
           </div>
-          <Uitkomst v={VERZEKERINGEN[gekozen]} tabId={`tab-${gekozen}`} />
+          <Uitkomst v={zichtbaar[gekozen]} tabId={`tab-${gekozen}`} />
         </div>
       </section>
 

@@ -76,6 +76,25 @@ export const VERZEKERINGEN: Verzekering[] = [
   },
 ];
 
+/**
+ * Ingelogde omgeving: Figma "Vergoedingenvinder — desktop 1441/1442/1443" (node 36:2109, 37:2880, 37:3253) toont boven de
+ * verzekeringskeuze een pillgroep met drie keuzes. Per keuze verschilt de lijst met verzekeringen, in de volgorde van
+ * die frames (ZorgInstap staat bij "Alle vergoedingen" onderaan). Figma legt de logica per persoon niet uit en markeert
+ * geen "eigen" verzekering; de lijsten zijn daarom letterlijk overgenomen en de namen zijn voorbeeldnamen.
+ */
+export type Persoon = { naam: string; verzekeringen: string[] };
+
+const ZORG_REEKS = ["Basisverzekering", "ZorgBasis", "ZorgBewust", "ZorgGoed", "ZorgBeter", "ZorgBest"];
+
+export const PERSONEN: Persoon[] = [
+  { naam: "Mickey Aipassa", verzekeringen: [...ZORG_REEKS, "Aanvulling Optimaal"] },
+  { naam: "Naam Partner", verzekeringen: ZORG_REEKS },
+  {
+    naam: "Alle vergoedingen",
+    verzekeringen: [...ZORG_REEKS, "Aanvulling Start", "Aanvulling Extra", "Aanvulling Uitgebreid", "Aanvulling Optimaal", "ZorgInstap"],
+  },
+];
+
 export const VOORWAARDEN = [
   "Je hebt een chronische indicatie van je huisarts of medisch specialist.",
   "Je wordt gescreend en behandeld door een fysiotherapeut, psychosomatisch fysiotherapeut, (psychosomatisch) oefentherapeut Cesar of Mensendieck, bekkenfysiotherapeut, oedeemtherapeut, manueel therapeut of geriatrisch fysiotherapeut.",
