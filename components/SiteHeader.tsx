@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useInlogstatus } from "@/lib/inlogstatus";
 import { Icon } from "./Icon";
 
 /**
@@ -35,6 +36,7 @@ import { Icon } from "./Icon";
  * daar ook niet-functioneel, exact zoals op desktop).
  */
 export function SiteHeader() {
+  const { ingelogd, inloggen, uitloggen } = useInlogstatus();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
 
@@ -111,11 +113,26 @@ export function SiteHeader() {
               </button>
             </nav>
 
+            {/* Ingelogd: zwarte knop "Uitloggen" (Figma "Vergoedingenvinder — desktop 1441", node 36:2110). Uitgelogd: icoon + "Inloggen". */}
             <div className="flex w-40 shrink-0 items-center justify-end gap-2">
-              <img src="/icons/user.svg" alt="" className="size-6" />
-              <span className="whitespace-nowrap text-black text-lg leading-[1.5]" style={{ fontFamily: "var(--font-avenir-medium)" }}>
-                Inloggen
-              </span>
+              {ingelogd ? (
+                <button
+                  type="button"
+                  onClick={uitloggen}
+                  className="flex items-center justify-center gap-2 rounded-[3px] bg-black px-6 py-3 hover:bg-[#292929] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                >
+                  <span className="whitespace-nowrap text-white text-lg leading-[1.5]" style={{ fontFamily: "var(--font-avenir-medium)" }}>
+                    Uitloggen
+                  </span>
+                </button>
+              ) : (
+                <button type="button" onClick={inloggen} className="flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
+                  <img src="/icons/user.svg" alt="" className="size-6" />
+                  <span className="whitespace-nowrap text-black text-lg leading-[1.5]" style={{ fontFamily: "var(--font-avenir-medium)" }}>
+                    Inloggen
+                  </span>
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -134,10 +151,11 @@ export function SiteHeader() {
         </div>
 
         <div className="flex items-center gap-6">
-          <button type="button" className="flex flex-col items-center gap-1">
+          {/* Figma heeft geen ingelogd mobiel frame: alleen het label wisselt, de knop blijft zoals in het uitgelogde mobiele frame. */}
+          <button type="button" onClick={ingelogd ? uitloggen : inloggen} className="flex flex-col items-center gap-1">
             <img src="/icons/user.svg" alt="" className="size-6" />
             <span className="text-[12px] text-black leading-[1.5]" style={{ fontFamily: "var(--font-avenir-medium)" }}>
-              Inloggen
+              {ingelogd ? "Uitloggen" : "Inloggen"}
             </span>
           </button>
           <button
@@ -176,10 +194,10 @@ export function SiteHeader() {
             </div>
 
             <div className="flex items-center gap-6">
-              <button type="button" className="flex flex-col items-center gap-1">
+              <button type="button" onClick={ingelogd ? uitloggen : inloggen} className="flex flex-col items-center gap-1">
                 <img src="/icons/user.svg" alt="" className="size-6" />
                 <span className="text-[12px] text-black leading-[1.5]" style={{ fontFamily: "var(--font-avenir-medium)" }}>
-                  Inloggen
+                  {ingelogd ? "Uitloggen" : "Inloggen"}
                 </span>
               </button>
               <button type="button" onClick={() => setMenuOpen(false)} className="flex flex-col items-center gap-1">
