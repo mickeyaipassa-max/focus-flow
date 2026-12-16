@@ -186,7 +186,7 @@ const LAADTIJD_MS = 900;
 /**
  * Laadstaat van de finder (zelfde twee kolommen als het echte resultaat: links het label en de verzekeringen, rechts de
  * uitkomst). De hoogtes zijn gemeten aan Figma "Vergoedingenvinder — desktop 1441" (tab 80 px, uitkomstblok 249 px,
- * infokaarten 214 px), zodat de pagina niet verspringt als de vergoedingen verschijnen.
+ * infokaarten 214 px, onderste kaarten 159 en 183 px), zodat de pagina niet verspringt als de vergoedingen verschijnen.
  */
 function FinderSkeleton({ tabs }: { tabs: number }) {
   return (
@@ -215,6 +215,10 @@ function FinderSkeleton({ tabs }: { tabs: number }) {
           <div className={`${BLOK} h-[31px] w-[160px]`} />
           <div className={`${BLOK} h-[116px] w-full`} />
         </div>
+        <div className={`${BLOK} h-px w-full`} />
+        <div className={`${BLOK} h-6 w-[239px]`} />
+        <div className={`${BLOK} h-[159px] w-full`} />
+        <div className={`${BLOK} h-[183px] w-full`} />
       </div>
     </div>
   );
