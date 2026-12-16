@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { Accordion } from "@/components/Accordion";
 import { Alert } from "@/components/Alert";
@@ -179,6 +179,51 @@ function Tab({
   );
 }
 
+const BLOK = "motion-safe:animate-pulse rounded-[3px] bg-[rgba(0,0,0,0.08)]";
+/** Hoe lang de laadstaat zichtbaar blijft na inloggen en na elke pillwissel (de vergoedingen zijn al in het geheugen; dit toont alleen dat ze "worden opgehaald"). */
+const LAADTIJD_MS = 900;
+
+/**
+ * Laadstaat van de finder (zelfde twee kolommen als het echte resultaat: links het label en de verzekeringen, rechts de
+ * uitkomst). De hoogtes zijn gemeten aan Figma "Vergoedingenvinder — desktop 1441" (tab 80 px, uitkomstblok 249 px,
+ * infokaarten 214 px, onderste kaarten 159 en 183 px), zodat de pagina niet verspringt als de vergoedingen verschijnen.
+ */
+function FinderSkeleton({ tabs }: { tabs: number }) {
+  return (
+    <div role="status" className="flex w-full items-start gap-8">
+      <span className="sr-only">Vergoedingen worden geladen</span>
+      <div aria-hidden="true" className="flex w-[min(384px,40%)] shrink-0 flex-col gap-2">
+        <div className={`${BLOK} h-6 w-[260px]`} />
+        {Array.from({ length: tabs }, (_, index) => (
+          <div key={index} className={`${BLOK} h-20 w-full`} />
+        ))}
+        <div className={`${BLOK} h-[214px] w-full`} />
+        <div className={`${BLOK} h-[214px] w-full`} />
+      </div>
+      <div aria-hidden="true" className="flex min-w-0 flex-1 flex-col gap-6">
+        <div className={`${BLOK} h-6 w-[520px] max-w-full`} />
+        <div className={`${BLOK} h-[249px] w-full`} />
+        <div className="flex flex-col gap-2">
+          <div className={`${BLOK} h-[31px] w-[200px]`} />
+          <div className={`${BLOK} h-[27px] w-[420px] max-w-full`} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <div className={`${BLOK} h-[31px] w-[280px]`} />
+          <div className={`${BLOK} h-[81px] w-full`} />
+        </div>
+        <div className="flex flex-col gap-2">
+          <div className={`${BLOK} h-[31px] w-[160px]`} />
+          <div className={`${BLOK} h-[116px] w-full`} />
+        </div>
+        <div className={`${BLOK} h-px w-full`} />
+        <div className={`${BLOK} h-6 w-[239px]`} />
+        <div className={`${BLOK} h-[159px] w-full`} />
+        <div className={`${BLOK} h-[183px] w-full`} />
+      </div>
+    </div>
+  );
+}
+
 /**
  * "Kijk wat je vergoed krijgt:" — Figma "Vergoedingenvinder (finder)".
  * Desktop (vanaf 900 px): links de lijst met verzekeringen als tabs, rechts de uitkomst van de gekozen verzekering.
@@ -197,6 +242,21 @@ export function Vinder() {
     : VERZEKERINGEN;
   /* Staat de gekozen verzekering niet in de lijst van de nieuwe pill, dan valt de keuze terug op de eerste (Basisverzekering). */
   const gekozen = Math.max(0, zichtbaar.findIndex((v) => v.naam === gekozenNaam));
+
+  /* Laadstaat: na inloggen en bij elke andere pill. De sleutel verandert dan; uitloggen (-1) laadt niets. Tijdens het wachten
+     verandert een nieuwe pillkeuze de sleutel opnieuw, waardoor de timer opnieuw begint. */
+  const sleutel = ingelogd ? persoon : -1;
+  const [vorigeSleutel, setVorigeSleutel] = useState(sleutel);
+  const [laden, setLaden] = useState(false);
+  if (vorigeSleutel !== sleutel) {
+    setVorigeSleutel(sleutel);
+    setLaden(sleutel !== -1);
+  }
+  useEffect(() => {
+    if (!laden) return;
+    const timer = setTimeout(() => setLaden(false), LAADTIJD_MS);
+    return () => clearTimeout(timer);
+  }, [laden, sleutel]);
 
   function kies(index: number) {
     const volgende = (index + zichtbaar.length) % zichtbaar.length;
@@ -244,31 +304,35 @@ export function Vinder() {
             })}
           </div>
         )}
-        <div className="flex w-full items-start gap-8">
-          <div className="flex w-[min(384px,40%)] shrink-0 flex-col gap-2">
-            <p id="tabs-label" className="text-black text-base leading-[1.5]" style={AVENIR}>
-              Kies je (aanvullende) verzekering:
-            </p>
-            <div role="tablist" aria-orientation="vertical" aria-labelledby="tabs-label" className="flex flex-col gap-2">
-              {zichtbaar.map((v, index) => (
-                <Tab
-                  key={v.naam}
-                  v={v}
-                  id={`tab-${index}`}
-                  geselecteerd={gekozen === index}
-                  onSelect={() => setGekozenNaam(v.naam)}
-                  onKeyDown={(event) => toets(event, index)}
-                  refCallback={(element) => {
-                    tabs.current[index] = element;
-                  }}
-                />
-              ))}
+        {laden ? (
+          <FinderSkeleton tabs={zichtbaar.length} />
+        ) : (
+          <div className="flex w-full items-start gap-8">
+            <div className="flex w-[min(384px,40%)] shrink-0 flex-col gap-2">
+              <p id="tabs-label" className="text-black text-base leading-[1.5]" style={AVENIR}>
+                Kies je (aanvullende) verzekering:
+              </p>
+              <div role="tablist" aria-orientation="vertical" aria-labelledby="tabs-label" className="flex flex-col gap-2">
+                {zichtbaar.map((v, index) => (
+                  <Tab
+                    key={v.naam}
+                    v={v}
+                    id={`tab-${index}`}
+                    geselecteerd={gekozen === index}
+                    onSelect={() => setGekozenNaam(v.naam)}
+                    onKeyDown={(event) => toets(event, index)}
+                    refCallback={(element) => {
+                      tabs.current[index] = element;
+                    }}
+                  />
+                ))}
+              </div>
+              <InfoKaart titel="Heb je een a.s.r. Doorgaan verzekering?" tekst="Heb je een a.s.r. Doorgaan verzekering? Bekijk je vergoeding." knop="Naar a.s.r. Doorgaan" icoon="chevron-right-md" />
+              <InfoKaart titel="Heb je een VvAA verzekering?" tekst="Heb je een VvAA verzekering? Bekijk je vergoeding." knop="Naar VvAA" icoon="chevron-right-md" />
             </div>
-            <InfoKaart titel="Heb je een a.s.r. Doorgaan verzekering?" tekst="Heb je een a.s.r. Doorgaan verzekering? Bekijk je vergoeding." knop="Naar a.s.r. Doorgaan" icoon="chevron-right-md" />
-            <InfoKaart titel="Heb je een VvAA verzekering?" tekst="Heb je een VvAA verzekering? Bekijk je vergoeding." knop="Naar VvAA" icoon="chevron-right-md" />
+            <Uitkomst v={zichtbaar[gekozen]} tabId={`tab-${gekozen}`} />
           </div>
-          <Uitkomst v={zichtbaar[gekozen]} tabId={`tab-${gekozen}`} />
-        </div>
+        )}
       </section>
 
       {/* Mobiel */}
