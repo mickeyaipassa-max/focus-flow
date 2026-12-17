@@ -91,7 +91,7 @@ function Jaarkeuze({ jaar, onChange }: { jaar: number; onChange: (jaar: number) 
 /** Kernfeit onder het antwoord: icoon, korte kop en één regel uitleg. */
 function Feit({ icoon, kop, children }: { icoon: string; kop: string; children: ReactNode }) {
   return (
-    <div className="flex flex-1 items-start gap-3 border-t border-[rgba(0,0,0,0.08)] pt-4 min-[900px]:border-t-0 min-[900px]:border-l min-[900px]:pt-0 min-[900px]:pl-4 min-[900px]:first:border-l-0 min-[900px]:first:pl-0">
+    <div className="flex flex-1 items-start gap-3 border-t border-[rgba(0,0,0,0.08)] pt-4 min-[1200px]:border-t-0 min-[1200px]:border-l min-[1200px]:pt-0 min-[1200px]:pl-4 min-[1200px]:first:border-l-0 min-[1200px]:first:pl-0">
       <Icon name={icoon} size="md" />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className="text-black text-base leading-[1.5]" style={AVENIR_BOLD}>
@@ -120,7 +120,7 @@ function Antwoord({ jaar }: { jaar: number }) {
           </Tekst>
         </div>
       </div>
-      <div className="flex flex-col gap-4 px-6 py-5 min-[900px]:flex-row min-[900px]:gap-4">
+      <div className="flex flex-col gap-4 px-6 py-5 min-[1200px]:flex-row">
         <Feit icoon="euro" kop="Je betaalt eigen risico">
           Niet voor het verkennend gesprek.
         </Feit>
@@ -435,7 +435,7 @@ export function GgzVergoeding() {
         <Breadcrumb items={[{ label: "home" }, { label: "zorgverzekering" }, { label: "Vergoedingen" }, { label: "GGZ" }]} className="w-full" />
 
         <header className="flex w-full flex-col gap-4">
-          <Tag text="zorg" />
+          <div className="self-start"><Tag text="zorg" /></div>
           <h1 className="text-black text-[32px] leading-[1.3] min-[900px]:text-[40px] min-[900px]:leading-[1.2]" style={MEMPHIS}>
             Geestelijke gezondheidszorg (GGZ)
           </h1>
